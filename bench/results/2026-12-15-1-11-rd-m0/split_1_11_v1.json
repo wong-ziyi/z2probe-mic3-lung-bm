@@ -1,0 +1,679 @@
+{
+  "calibration": {
+    "max_abs_diff_nm_per_px": 0.0,
+    "n_frames": 53,
+    "never_used_for_scale": [
+      "pdf_pixel_size_nm (TEM_metadata.pdf, 10x locale bug)",
+      "annotated Photoshop export resolution (72 DPI overwrite)"
+    ],
+    "nxs_section_thickness_nm_values": [
+      50.0
+    ],
+    "sources": [
+      "nxs_pixel_size_nm",
+      "tiff_trs_pixel_size_nm (TEM, required) / tiff_res_pixel_size_nm (SBF-SEM only)"
+    ],
+    "tol_nm_per_px": 0.0001
+  },
+  "calibration_raw": {
+    "max_rel_diff_nxs_axis_i": 1.33e-07,
+    "max_rel_diff_tif_tag_40022": 1.33e-07,
+    "n_frames_nxs": 53,
+    "n_tem_tif": 46,
+    "pixels_decoded": 0,
+    "rel_tol": 0.002,
+    "sources": [
+      "raw .nxs entry1/measurement/event1/image1/image_2d/axis_i median step (all frames)",
+      "raw TEM .TIF tag 40022 (pixel size in mm, all TEM frames)"
+    ]
+  },
+  "challenge": "1.11",
+  "date_jst": "2026-12-15",
+  "detection_only_note": "Os80_IIb_05 is 15.61 nm/px: cross-magnification detection stress only, never thickness",
+  "detection_only_reviewed_tem": [
+    "Os80_IIb_05"
+  ],
+  "fold_locked_unlabelled": {
+    "Os80_IIb_19": "F1",
+    "Os80_IIb_20": "F1",
+    "Os80_IIb_37": "F3"
+  },
+  "frame_counts": {
+    "fold_locked_unlabelled": 3,
+    "rd_m2_pool": 26,
+    "reserved": 8,
+    "reviewed_tem": 9,
+    "sbfsem": 7,
+    "tem": 46,
+    "unlabelled_tem": 37
+  },
+  "freshness_audit": {
+    "calibration_read_all_53": true,
+    "calibration_read_all_53_source": "bench/results/2026-12-15-pilot-1-11-dev/NOTES.md:80",
+    "classification": "dev-prospective (unlabelled, non-strictly-fresh; zero prior design/tuning/label access)",
+    "eligible_le_7_35_nm_per_px": {
+      "2.54755": [
+        "Os80_IIb_16"
+      ],
+      "3.37705": [
+        "Os80_IIb_25"
+      ],
+      "4.18787": [
+        "Os80_IIb_03",
+        "Os80_IIb_04",
+        "Os80_IIb_06",
+        "Os80_IIb_07",
+        "Os80_IIb_35",
+        "Os80_IIb_36",
+        "Os80_IIb_42"
+      ],
+      "5.51034": [
+        "Os80_IIb_09",
+        "Os80_IIb_15",
+        "Os80_IIb_27",
+        "Os80_IIb_30",
+        "Os80_IIb_31"
+      ],
+      "7.34515": [
+        "Os80_IIb_34"
+      ]
+    },
+    "excluded_from_reserved": {
+      "overlap_cluster_members": [
+        "Os80_IIb_11",
+        "Os80_IIb_12",
+        "Os80_IIb_13",
+        "Os80_IIb_14",
+        "Os80_IIb_19",
+        "Os80_IIb_20",
+        "Os80_IIb_21",
+        "Os80_IIb_22",
+        "Os80_IIb_23",
+        "Os80_IIb_37",
+        "Os80_IIb_38"
+      ],
+      "pilot_1_11_design_unlabelled_tem": [
+        "Os80_IIb_08",
+        "Os80_IIb_18",
+        "Os80_IIb_22",
+        "Os80_IIb_24",
+        "Os80_IIb_29",
+        "Os80_IIb_37",
+        "Os80_IIb_43",
+        "Os80_IIb_45"
+      ],
+      "public_handoff_drive_review_tem": [
+        "Os80_IIb_02"
+      ],
+      "reviewed_tem": [
+        "Os80_IIb_05",
+        "Os80_IIb_11",
+        "Os80_IIb_17",
+        "Os80_IIb_26",
+        "Os80_IIb_28",
+        "Os80_IIb_38",
+        "Os80_IIb_39",
+        "Os80_IIb_44",
+        "Os80_IIb_46"
+      ]
+    },
+    "n_eligible_le_7_35_nm_per_px": 15,
+    "rd_m0_pixel_access": "load_and_validate_manifest decodes and SHA-256-hashes all 53 grey images (no visual inspection, no fitting, no scoring); raw .nxs axis_i and TEM .TIF tag 40022 headers are read for calibration only (no pixel decode); bg audit reads only the 10 reviewed frames",
+    "untouched_non_cluster_singletons": [
+      "Os80_IIb_01",
+      "Os80_IIb_03",
+      "Os80_IIb_04",
+      "Os80_IIb_06",
+      "Os80_IIb_07",
+      "Os80_IIb_09",
+      "Os80_IIb_10",
+      "Os80_IIb_15",
+      "Os80_IIb_16",
+      "Os80_IIb_25",
+      "Os80_IIb_27",
+      "Os80_IIb_30",
+      "Os80_IIb_31",
+      "Os80_IIb_32",
+      "Os80_IIb_33",
+      "Os80_IIb_34",
+      "Os80_IIb_35",
+      "Os80_IIb_36",
+      "Os80_IIb_40",
+      "Os80_IIb_41",
+      "Os80_IIb_42"
+    ]
+  },
+  "inputs": {
+    "calibration_audit_sha256": "1a37109b852801fd7ef62108b5ce8c6811448965b1ddf734775fd7c37757be42",
+    "manifest": "data/challenges_2026/1.11/index/manifest_mic_1_11.csv",
+    "manifest_loader": "scripts/mic_1_11_eval.py:load_and_validate_manifest(method=classical, target_split=dev)",
+    "manifest_sha256": "c7e91276d016928b10864e6bc87b9e98f0774b945816f6844f40e5bc1547f659",
+    "payloads_hash_verified": true,
+    "tem_grouping_audit_sha256": "e75f081c44b136543c2eb8bba979ef05aa73fa0213fdf4d275d0dc7de8cc9fd9"
+  },
+  "member1_compat_6_3": {
+    "role": "secondary comparison bridge only (F0+F1+F2 vs F3+05); promotion decisions use F0..F3",
+    "train": [
+      "Os80_IIb_17",
+      "Os80_IIb_39",
+      "Os80_IIb_26",
+      "Os80_IIb_11",
+      "Os80_IIb_44",
+      "Os80_IIb_28"
+    ],
+    "val": [
+      "Os80_IIb_46",
+      "Os80_IIb_38",
+      "Os80_IIb_05"
+    ]
+  },
+  "overlap_clusters": {
+    "clusters": [
+      [
+        "Os80_IIb_11",
+        "Os80_IIb_19",
+        "Os80_IIb_20"
+      ],
+      [
+        "Os80_IIb_12",
+        "Os80_IIb_13",
+        "Os80_IIb_14"
+      ],
+      [
+        "Os80_IIb_21",
+        "Os80_IIb_22",
+        "Os80_IIb_23"
+      ],
+      [
+        "Os80_IIb_37",
+        "Os80_IIb_38"
+      ]
+    ],
+    "n_pairs": 8,
+    "pairs_touching_Os80_IIb_17": 0,
+    "threshold_ncc": 0.45
+  },
+  "rd_m2_unlabelled_pool": {
+    "allocation": "allocated_fold = sorted(folds)[int(sha256(\"mic3_1_11_rd_m0_v1:\" + group_id), 16) % 4]",
+    "frames": [
+      "Os80_IIb_01",
+      "Os80_IIb_02",
+      "Os80_IIb_06",
+      "Os80_IIb_07",
+      "Os80_IIb_08",
+      "Os80_IIb_10",
+      "Os80_IIb_12",
+      "Os80_IIb_13",
+      "Os80_IIb_14",
+      "Os80_IIb_15",
+      "Os80_IIb_16",
+      "Os80_IIb_18",
+      "Os80_IIb_21",
+      "Os80_IIb_22",
+      "Os80_IIb_23",
+      "Os80_IIb_24",
+      "Os80_IIb_29",
+      "Os80_IIb_31",
+      "Os80_IIb_32",
+      "Os80_IIb_33",
+      "Os80_IIb_35",
+      "Os80_IIb_40",
+      "Os80_IIb_41",
+      "Os80_IIb_42",
+      "Os80_IIb_43",
+      "Os80_IIb_45"
+    ],
+    "groups": [
+      {
+        "allocated_fold": "F2",
+        "group_id": "Os80_IIb_01",
+        "members": [
+          "Os80_IIb_01"
+        ],
+        "tiers_nm_per_px": [
+          "19.97963"
+        ]
+      },
+      {
+        "allocated_fold": "F0",
+        "group_id": "Os80_IIb_02",
+        "members": [
+          "Os80_IIb_02"
+        ],
+        "tiers_nm_per_px": [
+          "4.18787"
+        ]
+      },
+      {
+        "allocated_fold": "F3",
+        "group_id": "Os80_IIb_06",
+        "members": [
+          "Os80_IIb_06"
+        ],
+        "tiers_nm_per_px": [
+          "4.18787"
+        ]
+      },
+      {
+        "allocated_fold": "F1",
+        "group_id": "Os80_IIb_07",
+        "members": [
+          "Os80_IIb_07"
+        ],
+        "tiers_nm_per_px": [
+          "4.18787"
+        ]
+      },
+      {
+        "allocated_fold": "F3",
+        "group_id": "Os80_IIb_08",
+        "members": [
+          "Os80_IIb_08"
+        ],
+        "tiers_nm_per_px": [
+          "5.51034"
+        ]
+      },
+      {
+        "allocated_fold": "F3",
+        "group_id": "Os80_IIb_10",
+        "members": [
+          "Os80_IIb_10"
+        ],
+        "tiers_nm_per_px": [
+          "19.97963"
+        ]
+      },
+      {
+        "allocated_fold": "F2",
+        "group_id": "Os80_IIb_15",
+        "members": [
+          "Os80_IIb_15"
+        ],
+        "tiers_nm_per_px": [
+          "5.51034"
+        ]
+      },
+      {
+        "allocated_fold": "F3",
+        "group_id": "Os80_IIb_16",
+        "members": [
+          "Os80_IIb_16"
+        ],
+        "tiers_nm_per_px": [
+          "2.54755"
+        ]
+      },
+      {
+        "allocated_fold": "F1",
+        "group_id": "Os80_IIb_18",
+        "members": [
+          "Os80_IIb_18"
+        ],
+        "tiers_nm_per_px": [
+          "3.37705"
+        ]
+      },
+      {
+        "allocated_fold": "F0",
+        "group_id": "Os80_IIb_24",
+        "members": [
+          "Os80_IIb_24"
+        ],
+        "tiers_nm_per_px": [
+          "3.37705"
+        ]
+      },
+      {
+        "allocated_fold": "F0",
+        "group_id": "Os80_IIb_29",
+        "members": [
+          "Os80_IIb_29"
+        ],
+        "tiers_nm_per_px": [
+          "5.51034"
+        ]
+      },
+      {
+        "allocated_fold": "F0",
+        "group_id": "Os80_IIb_31",
+        "members": [
+          "Os80_IIb_31"
+        ],
+        "tiers_nm_per_px": [
+          "5.51034"
+        ]
+      },
+      {
+        "allocated_fold": "F3",
+        "group_id": "Os80_IIb_32",
+        "members": [
+          "Os80_IIb_32"
+        ],
+        "tiers_nm_per_px": [
+          "25.73488"
+        ]
+      },
+      {
+        "allocated_fold": "F3",
+        "group_id": "Os80_IIb_33",
+        "members": [
+          "Os80_IIb_33"
+        ],
+        "tiers_nm_per_px": [
+          "15.61003"
+        ]
+      },
+      {
+        "allocated_fold": "F0",
+        "group_id": "Os80_IIb_35",
+        "members": [
+          "Os80_IIb_35"
+        ],
+        "tiers_nm_per_px": [
+          "4.18787"
+        ]
+      },
+      {
+        "allocated_fold": "F0",
+        "group_id": "Os80_IIb_40",
+        "members": [
+          "Os80_IIb_40"
+        ],
+        "tiers_nm_per_px": [
+          "12.13286"
+        ]
+      },
+      {
+        "allocated_fold": "F0",
+        "group_id": "Os80_IIb_41",
+        "members": [
+          "Os80_IIb_41"
+        ],
+        "tiers_nm_per_px": [
+          "12.13286"
+        ]
+      },
+      {
+        "allocated_fold": "F2",
+        "group_id": "Os80_IIb_42",
+        "members": [
+          "Os80_IIb_42"
+        ],
+        "tiers_nm_per_px": [
+          "4.18787"
+        ]
+      },
+      {
+        "allocated_fold": "F1",
+        "group_id": "Os80_IIb_43",
+        "members": [
+          "Os80_IIb_43"
+        ],
+        "tiers_nm_per_px": [
+          "5.51034"
+        ]
+      },
+      {
+        "allocated_fold": "F0",
+        "group_id": "Os80_IIb_45",
+        "members": [
+          "Os80_IIb_45"
+        ],
+        "tiers_nm_per_px": [
+          "3.37705"
+        ]
+      },
+      {
+        "allocated_fold": "F1",
+        "group_id": "cluster_12_13_14",
+        "members": [
+          "Os80_IIb_12",
+          "Os80_IIb_13",
+          "Os80_IIb_14"
+        ],
+        "tiers_nm_per_px": [
+          "5.51034"
+        ]
+      },
+      {
+        "allocated_fold": "F0",
+        "group_id": "cluster_21_22_23",
+        "members": [
+          "Os80_IIb_21",
+          "Os80_IIb_22",
+          "Os80_IIb_23"
+        ],
+        "tiers_nm_per_px": [
+          "3.37705"
+        ]
+      }
+    ],
+    "rule": "an unlabelled frame assigned to fold Fk (fold_locked_unlabelled or allocated_fold) is excluded from training whenever Fk is the validation fold; overlap clusters move whole"
+  },
+  "reserved_prospective_pool": {
+    "frames": [
+      "Os80_IIb_03",
+      "Os80_IIb_04",
+      "Os80_IIb_09",
+      "Os80_IIb_25",
+      "Os80_IIb_27",
+      "Os80_IIb_30",
+      "Os80_IIb_34",
+      "Os80_IIb_36"
+    ],
+    "frames_by_tier": {
+      "3.37705": [
+        "Os80_IIb_25"
+      ],
+      "4.18787": [
+        "Os80_IIb_03",
+        "Os80_IIb_04",
+        "Os80_IIb_36"
+      ],
+      "5.51034": [
+        "Os80_IIb_09",
+        "Os80_IIb_27",
+        "Os80_IIb_30"
+      ],
+      "7.34515": [
+        "Os80_IIb_34"
+      ]
+    },
+    "label": "dev-prospective (unlabelled, non-strictly-fresh; zero prior design/tuning/label access)",
+    "quota_by_tier": {
+      "3.37705": 1,
+      "4.18787": 3,
+      "5.51034": 3,
+      "7.34515": 1
+    },
+    "rank_keys": {
+      "Os80_IIb_03": "13ec071e74eb7f5c45db56b70b43b013ea31527170bf946b137dc02e500958a9",
+      "Os80_IIb_04": "83b862cb8819781ef8a2c69ca03d18e5cb3169e105eccf06d1253a2b2d8fba1c",
+      "Os80_IIb_09": "08dca1b91f2e3b26ac9a6094f04a38542874a3e482643c7b308264e7bff1b207",
+      "Os80_IIb_25": "8a9f3c2e23fd9361664a6c6a5351090d0b4413798c99acd072c3f9cba9b8b428",
+      "Os80_IIb_27": "703dbd6d090986f4fc40f6ece96816e39bf9c5c61d78c84673ba1d651b6aa81e",
+      "Os80_IIb_30": "09784c88734398b3e83c114d5a851ac86d063568d597d59201d92725cc0d2de4",
+      "Os80_IIb_34": "fb0e5c1695129c9707750fc1687dab9b8c08d08181402ded867c9179c16f2311",
+      "Os80_IIb_36": "17af87e776f46a17372ee3c420bf16e27d9e2fcb26d83acceeecc7d605610414"
+    },
+    "salt": "mic3_1_11_rd_m0_v1:",
+    "selection": "per tier, smallest sha256(\"mic3_1_11_rd_m0_v1:\" + frame_id) hex digest",
+    "use": "RD-M4 H1-2b only (and optional human blind review if newly authorized); excluded from RD-M2 pseudo-labelling, L2 fitting, dev inference and model selection"
+  },
+  "sbfsem_0031_spatial_split": {
+    "foreground_px": {
+      "guard_fg_px": 4811,
+      "train_fg_px": 46925,
+      "val_fg_px": 84443
+    },
+    "guard_band_nm": 1008.0,
+    "guard_band_px": [
+      2247,
+      2391
+    ],
+    "guard_half_px": 72,
+    "guard_min_nm": 1000.0,
+    "label": "spatial_dev_validation",
+    "mid_x": 2319,
+    "min_fg_px_per_half": 40000,
+    "note": "left half trains, right half is spatial dev-validation; never held-out, no independent generalization claim",
+    "pixel_size_nm": 7.0,
+    "shape_hw": [
+      4068,
+      4638
+    ],
+    "train_cols": [
+      0,
+      2247
+    ],
+    "val_cols": [
+      2391,
+      4638
+    ]
+  },
+  "schema_version": "split_1_11/v1",
+  "spec": "SPEC-1.11-RD-01 (knowledge/handoff/plan_1_11_redesigned_roadmap.md section 6.3)",
+  "specimen": "Os80_IIb (single human lung specimen; all frames dev)",
+  "tem_cv_folds": {
+    "F0": {
+      "overlap_neighbors": [],
+      "val": [
+        "Os80_IIb_17",
+        "Os80_IIb_39"
+      ],
+      "val_tiers_nm_per_px": [
+        "3.37705",
+        "5.51034"
+      ]
+    },
+    "F1": {
+      "overlap_neighbors": [
+        "Os80_IIb_19",
+        "Os80_IIb_20"
+      ],
+      "val": [
+        "Os80_IIb_26",
+        "Os80_IIb_11"
+      ],
+      "val_tiers_nm_per_px": [
+        "3.37705",
+        "5.51034"
+      ]
+    },
+    "F2": {
+      "overlap_neighbors": [],
+      "val": [
+        "Os80_IIb_44",
+        "Os80_IIb_28"
+      ],
+      "val_tiers_nm_per_px": [
+        "3.37705",
+        "5.51034"
+      ]
+    },
+    "F3": {
+      "overlap_neighbors": [
+        "Os80_IIb_37"
+      ],
+      "val": [
+        "Os80_IIb_46",
+        "Os80_IIb_38"
+      ],
+      "val_tiers_nm_per_px": [
+        "3.37705",
+        "5.51034"
+      ]
+    }
+  },
+  "tem_shapes": {
+    "n_tem": 46,
+    "raw_shape_hw": [
+      2099,
+      2048
+    ],
+    "shape_hw": [
+      2048,
+      2048
+    ],
+    "trs_bar_rows_cropped": 51
+  },
+  "tem_tiers_nm_per_px": {
+    "12.13286": [
+      "Os80_IIb_40",
+      "Os80_IIb_41"
+    ],
+    "15.61003": [
+      "Os80_IIb_05",
+      "Os80_IIb_33"
+    ],
+    "19.97963": [
+      "Os80_IIb_01",
+      "Os80_IIb_10"
+    ],
+    "2.54755": [
+      "Os80_IIb_16"
+    ],
+    "25.73488": [
+      "Os80_IIb_32"
+    ],
+    "3.37705": [
+      "Os80_IIb_17",
+      "Os80_IIb_18",
+      "Os80_IIb_21",
+      "Os80_IIb_22",
+      "Os80_IIb_23",
+      "Os80_IIb_24",
+      "Os80_IIb_25",
+      "Os80_IIb_26",
+      "Os80_IIb_44",
+      "Os80_IIb_45",
+      "Os80_IIb_46"
+    ],
+    "4.18787": [
+      "Os80_IIb_02",
+      "Os80_IIb_03",
+      "Os80_IIb_04",
+      "Os80_IIb_06",
+      "Os80_IIb_07",
+      "Os80_IIb_35",
+      "Os80_IIb_36",
+      "Os80_IIb_42"
+    ],
+    "5.51034": [
+      "Os80_IIb_08",
+      "Os80_IIb_09",
+      "Os80_IIb_11",
+      "Os80_IIb_12",
+      "Os80_IIb_13",
+      "Os80_IIb_14",
+      "Os80_IIb_15",
+      "Os80_IIb_19",
+      "Os80_IIb_20",
+      "Os80_IIb_27",
+      "Os80_IIb_28",
+      "Os80_IIb_29",
+      "Os80_IIb_30",
+      "Os80_IIb_31",
+      "Os80_IIb_37",
+      "Os80_IIb_38",
+      "Os80_IIb_39",
+      "Os80_IIb_43"
+    ],
+    "7.34515": [
+      "Os80_IIb_34"
+    ]
+  },
+  "z_pitch": {
+    "candidates_nm": [
+      50.0,
+      70.0
+    ],
+    "rule": "every 3D thickness is emitted as the pair {50 nm, 70 nm}; never pick one silently",
+    "sources": {
+      "nxs_sample_thickness_nm": 50.0,
+      "readme_approx_nm": 70.0
+    },
+    "status": "UNRESOLVED"
+  }
+}

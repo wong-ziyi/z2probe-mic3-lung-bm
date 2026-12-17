@@ -1,0 +1,689 @@
+--- infer_931ea3ca:scripts/bm_1_11_e4_sam2_sbfsem.py
++++ score_head:scripts/bm_1_11_e4_sam2_sbfsem.py
+@@ -21,8 +21,9 @@
+ Prompts exist on the conditioning frame ``0031`` only (temporal index 0 of ``[0031, 0030, ..., 0025]``); the outputs
+ are put back in natural order ``[0025..0031]`` before the frozen Part B continuity panel is computed.
+ 
+-Strategies (frozen before the full run; ``PRIMARY_STRATEGY`` is the headline, the others are disclosed variants that
+-each change exactly one factor):
++Strategies (frozen before the full run; ``PRIMARY_STRATEGY`` is the headline, the others are disclosed variants;
++``tiled_native_1024_union`` changes the prompt granularity on the same tiles, ``fullframe_1024_cc`` is a combined
++full-frame vs tiled comparison that does not isolate resolution alone):
+ 
+ * ``tiled_native_1024_cc`` (primary): 1024 x 1024 native crops (7.0 nm/px, no resampling), stride 512, every
+   8-connected component of the prompt inside a tile is one SAM 2 object; Hann-blended tile probabilities.
+@@ -43,12 +44,15 @@
+ from __future__ import annotations
+ 
+ import argparse
++import ast
+ import csv
++import difflib
+ import hashlib
+ import json
+ import math
+ import multiprocessing as mp
+ import os
++import shlex
+ import subprocess
+ import sys
+ import tarfile
+@@ -151,8 +155,43 @@
+                        'masks is reported only as a secondary diagnostic',
+     'rgb_rule': 'uint8 = rint(255 * (clip(z, -3, 3) + 3) / 6) of the Part B normalised aligned slice '
+                 '(z = (img - median) / (1.4826 MAD) per slice), replicated to 3 channels',
+-    'variants': 'tiled_native_1024_union changes only the prompt granularity; fullframe_1024_cc changes only the '
+-                'internal resolution. Every variant is reported; none replaces the primary after the run'}
++    'variants': 'tiled_native_1024_union keeps the tiles and the blend and changes the prompt granularity (one object '
++                'per tile instead of one per connected component, hence fewer submitted objects). fullframe_1024_cc is '
++                'a combined full-frame vs tiled comparison (simultaneously changing internal spatial resolution, '
++                'spatial context, connected-component partitioning, overlap blending, and submitted object count; '
++                'does not isolate resolution alone). Every variant is reported; none replaces the primary after the '
++                'run',
++    'variants_wording_amended': 'Round 2 (SF-1): only this description was reworded after the run; the strategies, '
++                                'the primary choice and every number are unchanged. The earlier text said that '
++                                'fullframe_1024_cc changes only the internal resolution, which overstated the '
++                                'isolation'}
++FULLFRAME_SCOPE = ('combined full-frame vs tiled comparison (simultaneously changing internal spatial resolution, '
++                   'spatial context, connected-component partitioning, overlap blending, and submitted object count; '
++                   'does not isolate resolution alone)')
++INFER_DIFF_NAME = 'e4_infer_vs_score_diff.patch'
++# MF-1: definitions whose source must be identical between the executed inference script and this file.
++INFERENCE_FUNCTIONS = ('load_sbf_inputs', 'build_vfm_prompt', 'arm_prompts', 'Sam2Backend', 'propagate_stack',
++                       'masks_from_prob')
++INFERENCE_HELPERS = ('manifest_rows', 'prepare_part_b', 'isolation_report', 'load_vfm_prompt', 'to_rgb_gray_u8',
++                     'stack_to_temporal', 'temporal_to_stack', 'prompt_objects', 'sigmoid', 'strategy_regions',
++                     'region_weight', 'save_mask_stack', 'load_mask_stack', 'mask_sha256', 'run_key', 'sha_file',
++                     'sha_bytes', 'source_hashes', 'forbidden_modules_absent', 'canonical_json_bytes', 'write_json',
++                     'build_parser', 'main')
++INFERENCE_CONSTANTS = ('MODEL_ID', 'MODEL_REVISION', 'MODEL_WEIGHTS_FILE', 'MODEL_WEIGHTS_SHA256', 'SAM2_INTERNAL_PX',
++                       'SAM2_MASK_GRID_PX', 'VFM_PROMPT_ARM', 'VFM_PROMPT_THRESHOLD', 'VFM_PROMPT_NAME', 'ARM_PROMPTED',
++                       'ARM_CHAINED', 'ARMS', 'STRATEGIES', 'PRIMARY_STRATEGY', 'TILE_PX', 'TILE_STRIDE',
++                       'PROB_THRESHOLD', 'LOGIT_CLAMP', 'RGB_CLIP_SIGMA', 'CC_STRUCTURE', 'PROPAGATION_ORDER', 'ORDERS',
++                       'SMOKE_ROI', 'PX', 'DEFAULT_BATCH')
++LICENCE_CHRONOLOGY_DISCLOSURE = (
++    'R-5: for the Colab infer run the claim that this row existed before the first download is NOT machine-verified. '
++    'submission/LICENSING.md was uncommitted at infer time and was not part of colab_payload.tar, and the infer stage '
++    'of that script version did not check it. The ordering rests on the self-reported pre-registration note of the '
++    'authoring session (a coordinator progress note recorded 2026-12-16T17:38:59Z, before the Colab runtime was '
++    'created) and on that session\'s own account that the row was written before its first Hugging Face snapshot '
++    'download. Verified here: the row is present at scoring, with the file SHA-256 recorded')
++LICENCE_ENFORCEMENT = ('stage_infer() now calls licensing_row_present() and stops before Sam2Backend / from_pretrained '
++                       'when the pinned Apache-2.0 row is absent; pack_colab_payload() ships submission/LICENSING.md '
++                       'so the same guard runs offline on a remote runtime')
+ 
+ DEFAULT_BATCH = 32
+ BATCH_NOTE = ('--batch = maximum number of SAM 2 objects per inference session (memory bound only). SAM 2 tracks every '
+@@ -696,6 +735,7 @@
+     files.append((man_path, 'data/index/manifest_mic_1_11.csv'))
+     files.append((runs_dir / 'prompts' / VFM_PROMPT_NAME, f'prompts/{VFM_PROMPT_NAME}'))
+     files.append((runs_dir / 'prompts' / 'vfm_prompt_manifest.json', 'prompts/vfm_prompt_manifest.json'))
++    files.append((REPO / LICENSING_MD, LICENSING_MD))           # MF-3: the infer-stage licence guard needs it remotely
+     listing = []
+     for src, arc in files:
+         if not src.is_file():
+@@ -717,6 +757,10 @@
+ 
+ 
+ def stage_infer(args, runs_dir: Path) -> dict[str, Any]:
++    licence_precheck = licensing_row_present(LICENSING_MD)      # MF-3 (L-2): before any frame read or model download
++    if not licence_precheck['present']:
++        raise SystemExit(f'HARD STOP (L-2): {LICENSING_MD} lacks the pinned {MODEL_ID}@{MODEL_REVISION} '
++                         f'{MODEL_LICENCE} row; refusing to initialise or download the model')
+     smoke = bool(args.smoke)
+     t_start = time.time()
+     src_sha = source_hashes()
+@@ -787,6 +831,7 @@
+            'strategies_run': strategies, 'arms_run': arms,
+            'forbidden_modules_absent_after_run': forbidden_modules_absent(),
+            'data_root_is_repo_default': Path(args.data_root).resolve() == (REPO / DATA_REL).resolve()}
++    man['licensing_md_precheck'] = licence_precheck             # MF-3: recorded before the model was initialised
+     write_json(runs_dir / 'infer_manifest.json', man)
+     log(f'infer done: SAM 2 wall {backend.gpu_s:.1f} s ({man["gpu_hours"]} h); manifest '
+         f'{rel(runs_dir / "infer_manifest.json")}')
+@@ -854,25 +899,58 @@
+     return out
+ 
+ 
++def _json_diff(a: Any, b: Any, path: str = '') -> list[dict[str, Any]]:
++    """Leaf-by-leaf differences of two JSON-like values (``abs_diff`` for numbers)."""
++    if isinstance(a, Mapping) and isinstance(b, Mapping):
++        out = []
++        for k in sorted(set(a) | set(b)):
++            out += _json_diff(a.get(k), b.get(k), f'{path}.{k}' if path else str(k))
++        return out
++    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
++        out = []
++        for i, (x, y) in enumerate(zip(a, b)):
++            out += _json_diff(x, y, f'{path}[{i}]')
++        return out
++    if a == b:
++        return []
++    num = all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (a, b))
++    return [{'path': path, 'e4_scorer': a, 'summary_m3': b, 'abs_diff': S3._r(abs(a - b), 6) if num else None}]
++
++
++PARITY_PANEL_KEYS = ('inter_slice_iou', 'inter_slice_cl_f1_50nm', 'z_persistence', 'mean_run_length_slices',
++                     'pred_fg_frac_per_slice', 'thickness_3d',
++                     'share_of_slice_centreline_within_50nm_of_registered_copy')
++
++
+ def parity_check(recomputed: Mapping[str, Any], m3: Mapping[str, Any]) -> dict[str, Any]:
+-    """This script's scorer vs the committed RD-M3 numbers, on the same saved logits and frozen thresholds."""
+-    out: dict[str, Any] = {'arms': {}, 'tolerance': 0.0}
++    """This script's scorer vs the committed RD-M3 numbers, on the same saved logits and the committed (6-decimal)
++    thresholds. ``headline_parity``: every headline number equal; ``exact_parity``: every panel field equal."""
++    out: dict[str, Any] = {'arms': {}}
+     keys = ('inter_slice_iou', 'inter_slice_cl_f1_50nm', 'persist_ge3_slices', 'persist_ge3_shifted_null',
+             'mean_run_length_slices', 'n_sites_0031', 'apparent_width_3d_normal_median_nm_50nm_pitch',
+             'apparent_width_3d_normal_median_nm_70nm_pitch', 'apparent_width_n_sites',
+             'share_within_50nm_of_registered_copy_mean')
+-    ok = True
++    head_ok, full_ok, worst = True, True, 0.0
+     for arm, panel in recomputed.items():
+-        a, b = headline(panel), headline(m3['part_b']['arms'][arm])
+-        diff = {k: {'e4_scorer': a[k], 'summary_m3': b[k], 'equal': a[k] == b[k]} for k in keys}
+-        full = all(json.loads(canonical_json_bytes(panel[k])) == m3['part_b']['arms'][arm][k] for k in (
+-            'inter_slice_iou', 'inter_slice_cl_f1_50nm', 'z_persistence', 'mean_run_length_slices',
+-            'pred_fg_frac_per_slice', 'thickness_3d', 'share_of_slice_centreline_within_50nm_of_registered_copy'))
+-        out['arms'][arm] = {'headline': diff, 'full_panel_json_equal': bool(full)}
+-        ok = ok and full and all(v['equal'] for v in diff.values())
+-    out['exact_parity'] = bool(ok)
+-    out['method'] = ('qc_panel of this script applied to the saved RD-M3 Part B seed-mean logits at the committed '
+-                     'thresholds, compared field by field with the immutable summary_m3.json')
++        ref = m3['part_b']['arms'][arm]
++        a, b = headline(panel), headline(ref)
++        head = {k: {'e4_scorer': a[k], 'summary_m3': b[k], 'equal': a[k] == b[k]} for k in keys}
++        got = json.loads(canonical_json_bytes({k: panel[k] for k in PARITY_PANEL_KEYS}))
++        diffs = _json_diff(got, {k: ref[k] for k in PARITY_PANEL_KEYS})
++        out['arms'][arm] = {'headline': head, 'headline_equal': all(v['equal'] for v in head.values()),
++                            'full_panel_json_equal': not diffs, 'n_differing_fields': len(diffs),
++                            'differing_fields': diffs[:20], 'threshold_logit_used': ref.get('threshold_logit')}
++        head_ok = head_ok and out['arms'][arm]['headline_equal']
++        full_ok = full_ok and not diffs
++        worst = max([worst] + [d['abs_diff'] for d in diffs if d['abs_diff'] is not None])
++    out.update({'headline_parity': bool(head_ok), 'exact_parity': bool(full_ok),
++                'max_abs_numeric_diff': S3._r(worst, 6),
++                'method': 'qc_panel of this script applied to the saved RD-M3 Part B seed-mean logits at the committed '
++                          'thresholds, compared field by field with the immutable summary_m3.json',
++                'note': 'summary_m3.json stores each decision threshold rounded to 6 decimals while RD-M3 applied the '
++                        'unrounded quantile. The 1e-4 differences listed in differing_fields are consistent with the '
++                        '6-decimal threshold rounding in summary_m3.json; exclusive causation was not re-tested '
++                        'against the unrounded threshold mask'})
+     return out
+ 
+ 
+@@ -974,9 +1052,23 @@
+         raise SystemExit('infer manifest mode differs from the requested mode')
+     if inf['model']['revision'] != MODEL_REVISION or inf['model']['weights_sha256'] != MODEL_WEIGHTS_SHA256:
+         raise SystemExit('HARD STOP: infer manifest model pin differs from this script')
+-    licence_row = licensing_row_present()
++    licence_row = licensing_row_present(LICENSING_MD)
+     if not licence_row['present']:
+         raise SystemExit('HARD STOP (L-2): submission/LICENSING.md lacks the pinned SAM 2.1 Apache-2.0 row')
++    licence_row.update({
++        'verified': 'row present at scoring; file SHA-256 recorded in sha256',
++        'chronology': {'machine_verified_before_first_download': False, 'status': 'UNVERIFIED_SELF_REPORTED',
++                       'infer_stage_precheck_recorded': 'licensing_md_precheck' in inf,
++                       'disclosure': LICENCE_CHRONOLOGY_DISCLOSURE, 'enforcement_now': LICENCE_ENFORCEMENT}})
++    src_score = source_hashes()
++    ivs = infer_vs_score_record(runs_dir, (runs_dir / 'smoke_report' if smoke else out_dir) / INFER_DIFF_NAME, inf)
++    if ivs['score_stage_sha256'] != src_score[SELF_REL]:
++        raise SystemExit('HARD STOP: the runner changed on disk while scoring')
++    commands = {'infer': command_string(inf['argv']), 'score': command_string(sys.argv[1:])}
++    commands_check = {'infer': check_command(commands['infer'], inf['argv']),
++                      'score': check_command(commands['score'], sys.argv[1:])}
++    if any(not v['shlex_round_trip'] or v['bash_n_returncode'] != 0 for v in commands_check.values()):
++        raise SystemExit(f'HARD STOP (MF-2): a recorded command is not shell-safe: {commands_check}')
+     split = json.loads((REPO / SPLIT_JSON).read_text(encoding='utf-8'))
+     ledger = S3.SbfReadLedger(S3.SBF_FRAMES, REPO)
+     D = load_sbf_inputs(REPO / DATA_REL, ledger)
+@@ -1007,11 +1099,7 @@
+     grid_parity['infer_stage_rgb_stack_bit_identical'] = (grid_parity['infer_stage_rgb_stack_sha256'] ==
+                                                           grid_parity['local_rgb_stack_sha256'])
+     if not smoke:
+-        bad = [k for k in ('part_b_stats_equal_summary_m3', 'alignment_shifts_equal_summary_m3',
+-                           'infer_stage_part_b_stats_equal') if not grid_parity[k]]
+-        if bad or grid_parity['volume_shape'] != grid_parity['summary_m3_volume_shape'] or \
+-                grid_parity['brush_px'] != grid_parity['summary_m3_brush_px']:
+-            raise SystemExit(f'HARD STOP: Part B grid / input parity with summary_m3.json failed: {bad}')
++        check_input_parity(grid_parity)
+     vfm_full, vfm_meta = load_vfm_prompt(runs_dir.parent / 'prompts' if smoke else runs_dir / 'prompts')
+     prompts = arm_prompts(PB['brush'], vfm_full[box[0]:box[2], box[1]:box[3]])
+     for arm in ARMS:
+@@ -1057,8 +1145,11 @@
+             parity_arms[k.split('::', 1)[1]] = qc.pop(k)
+     parity = parity_check(parity_arms, m3) if parity_arms and not smoke else {
+         'exact_parity': None, 'status': 'NOT_RUN (smoke ROI or --skip-parity)'}
+-    if not smoke and not args.skip_parity and not parity['exact_parity']:
+-        log('WARNING: scorer parity with summary_m3.json is not exact; see scorer_parity in the summary')
++    if not smoke and not args.skip_parity:
++        log(f'scorer parity: headline {parity["headline_parity"]}, every field {parity["exact_parity"]}, max abs '
++            f'numeric diff {parity["max_abs_numeric_diff"]}')
++        if not parity['headline_parity']:
++            raise SystemExit('HARD STOP: the E4 scorer does not reproduce the summary_m3.json headline numbers')
+ 
+     # ---- per arm / strategy records -----------------------------------------------------------------------------
+     arms_out: dict[str, Any] = {}
+@@ -1134,25 +1225,59 @@
+     disclosure = internal_resize_disclosure((box[2] - box[0], box[3] - box[1]), PX, inf['tile_px'],
+                                             inf['tile_stride_px'], inf['model']['model_image_size_px'])
+     disclosure['runtime_processor_size_px'] = inf['model']['processor_size_px']
++    disclosure['strategies']['fullframe_1024_cc']['comparison_scope'] = FULLFRAME_SCOPE
+     disclosure['runtime_processor_resample'] = inf['model']['processor_resample']
++    internal = int(inf['model']['model_image_size_px'])
+     for strategy in strategies:
+-        disclosure['strategies'][strategy]['prompt_px'] = {
+-            arm: {'native': inf['runs'][run_key(strategy, arm, 'natural')]['prompt_px_native'],
+-                  'internal_grid': inf['runs'][run_key(strategy, arm, 'natural')]['prompt_px_internal_grid'],
+-                  'n_objects': inf['runs'][run_key(strategy, arm, 'natural')]['n_objects'],
+-                  'n_objects_empty_after_internal_resize':
+-                      inf['runs'][run_key(strategy, arm, 'natural')]['n_objects_empty_after_internal_resize'],
+-                  'cond_frame_echo_iou': inf['runs'][run_key(strategy, arm, 'natural')]['cond_frame_echo_iou']}
+-            for arm in arms}
++        regions = strategy_regions(PB['brush'].shape, strategy, inf['tile_px'], inf['tile_stride_px'])
++        area_native = sum((r1 - r0) * (c1 - c0) for r0, c0, r1, c1 in regions)
++        recs = {}
++        for arm in arms:
++            run = inf['runs'][run_key(strategy, arm, 'natural')]
++            native_sum = int(sum(int(prompts[arm][r0:r1, c0:c1].sum()) for r0, c0, r1, c1 in regions))
++            frac_native = native_sum / area_native
++            frac_internal = run['prompt_px_internal_grid'] / (len(regions) * internal * internal)
++            present = run['n_objects_present_per_temporal_frame']
++            recs[arm] = {
++                'prompt_px_native': run['prompt_px_native'],
++                'prompt_px_native_summed_over_regions': native_sum,
++                'prompt_px_internal_grid_summed_over_regions': run['prompt_px_internal_grid'],
++                'prompt_area_ratio_internal_over_native': S3._r(frac_internal / frac_native) if frac_native else None,
++                'n_objects_submitted': run['n_objects'],
++                'n_objects_empty_after_internal_resize': run['n_objects_empty_after_internal_resize'],
++                'cond_frame_echo_iou': run['cond_frame_echo_iou'],
++                'n_objects_with_positive_object_score_at_0031': present[0],
++                'n_objects_with_positive_object_score_at_0025': present[-1],
++                'note': 'tiles overlap, so pixel and object counts of the tiled strategies are sums over tiles'}
++        disclosure['strategies'][strategy]['prompt_px'] = recs
+ 
+     gpu_h = float(inf['gpu_hours'])
++    smoke_man = runs_dir / 'colab_out' / 'extracted' / 'out_smoke' / 'infer_manifest.json'
++    gpu_smoke = None
++    if not smoke and smoke_man.is_file():               # GPU smoke run on the same runtime, before the full run
++        sm = json.loads(smoke_man.read_text(encoding='utf-8'))
++        gpu_smoke = {'gpu_hours': float(sm['gpu_hours']), 'sam2_wall_s': sm['sam2_wall_s_total'],
++                     'box_native_rc': sm['box_native_rc'], 'manifest': rel(smoke_man),
++                     'note': 'functional ROI smoke on the same runtime before the full run; no number of it is '
++                             'reported as a result'}
+     summary: dict[str, Any] = {
+         'schema_version': SCHEMA_VERSION, 'decision': 'DEC-41e (E4), LLM-Wiki/decisions.md',
+         'plan': 'knowledge/strategy_1_11/DEC41E_MORPHOMETRY_ATLAS_AND_EXTENSION_PLAN.md', 'date_jst': DATE_JST,
+         'mode': 'smoke' if smoke else 'full', 'git_head': git('rev-parse', 'HEAD'),
+-        'commands': {'infer': 'python scripts/bm_1_11_e4_sam2_sbfsem.py ' + ' '.join(inf['argv']),
+-                     'score': 'python scripts/bm_1_11_e4_sam2_sbfsem.py ' + ' '.join(sys.argv[1:])},
+-        'source_sha256': {'score_stage': source_hashes(), 'infer_stage': inf['source_sha256']},
++        'commands': commands, 'commands_check': commands_check,
++        'commands_format': 'shlex.join (shell-safe); checked with shlex.split and bash -n',
++        'source_sha256': {'score_stage': src_score, 'infer_stage': inf['source_sha256']},
++        'infer_vs_score_diff': ivs,
++        'review': {'round_1': 'runs/1_11_rd/reviews/dec41e_p1_e4_r1_gpt63.md (REJECT; MF-1..MF-3, SF-1..SF-3)',
++                   'round_2_closeout': 'CPU re-score only, 0.0 GPU-h, no Colab runtime; the masks, the infer manifest '
++                                       'and every Part B number are those of the original run',
++                   'fixes': {'MF-1': 'infer_vs_score_diff + tracked e4_infer_vs_score_diff.patch',
++                             'MF-2': 'commands recorded with shlex.join; commands_check',
++                             'MF-3': 'model.licensing_md.chronology disclosure; licence guard in stage_infer; '
++                                     'LICENSING.md shipped in the Colab payload',
++                             'SF-1': 'pre_registration.variants reworded (combined comparison)',
++                             'SF-2': 'scorer_parity.note qualified',
++                             'SF-3': 'infer_stage_rgb_stack_bit_identical enforced (check_input_parity, validator)'}},
+         'label': S3.PART_B_LABEL,
+         'scope': 'qualitative propagation QC on unlabelled 0025..0030 of one specimen stack (dev); no labels exist '
+                  'there, so every number is a Z-continuity measurement, not a segmentation accuracy',
+@@ -1191,6 +1316,9 @@
+                     'files': {k: v['sha256'] for k, v in fig_man['files'].items()}, 'metadata_stripped': True},
+         'compute': {'device': inf['model']['device_name'], 'where': args.where or 'not recorded',
+                     'sam2_wall_s': inf['sam2_wall_s_total'], 'gpu_hours': gpu_h, 'colab_cu': args.colab_cu,
++                    'gpu_smoke_on_same_runtime': gpu_smoke,
++                    'gpu_hours_total_incl_smoke': round(gpu_h + (gpu_smoke['gpu_hours'] if gpu_smoke else 0.0), 4),
++                    'plan_estimate_gpu_hours': 0.4,
+                     'infer_wall_s': inf['wall_s'], 'gpu_ledger': LEDGER_REL, 'ledger_written': False,
+                     'parts_s': {k: v['sam2_wall_s'] for k, v in inf['runs'].items()},
+                     'measure': 'torch.cuda.synchronize()-bracketed wall time of the SAM 2 sessions and mask '
+@@ -1219,12 +1347,186 @@
+     return summary
+ 
+ 
+-def licensing_row_present() -> dict[str, Any]:
+-    text = (REPO / LICENSING_MD).read_text(encoding='utf-8')
+-    rows = [ln for ln in text.splitlines() if MODEL_ID in ln and ln.lstrip().startswith('|')]
+-    ok = any(MODEL_REVISION in ln and MODEL_LICENCE in ln for ln in rows)
+-    return {'path': LICENSING_MD, 'present': bool(ok), 'model_id': MODEL_ID, 'revision': MODEL_REVISION,
+-            'licence': MODEL_LICENCE}
++def licensing_row_present(path: str | Path | None = None) -> dict[str, Any]:
++    """Is the pinned ``MODEL_ID`` / ``MODEL_REVISION`` / Apache-2.0 table row in ``submission/LICENSING.md`` (or
++    ``path``)? Returns the check with the file SHA-256; a missing file is ``present = False``."""
++    p = REPO / (path or LICENSING_MD)
++    out = {'path': rel(p), 'present': False, 'model_id': MODEL_ID, 'revision': MODEL_REVISION,
++           'licence': MODEL_LICENCE, 'sha256': None}
++    if not p.is_file():
++        return out
++    raw = p.read_bytes()
++    rows = [ln for ln in raw.decode('utf-8').splitlines() if MODEL_ID in ln and ln.lstrip().startswith('|')]
++    out['present'] = bool(any(MODEL_REVISION in ln and MODEL_LICENCE in ln for ln in rows))
++    out['sha256'] = sha_bytes(raw)
++    return out
++
++
++# ================================================================================================ R2 receipts ==
++def command_string(argv: Sequence[str]) -> str:
++    """Shell-safe record of one invocation of this runner (MF-2): ``shlex.join``, never a raw string join."""
++    return shlex.join(['python', SELF_REL, *[str(a) for a in argv]])
++
++
++def check_command(cmd: str, argv: Sequence[str]) -> dict[str, Any]:
++    """``shlex.split`` round trip and ``bash -n`` syntax check of a recorded command."""
++    r = subprocess.run(['bash', '-n', '-c', cmd], capture_output=True, text=True, timeout=30)
++    return {'shlex_round_trip': shlex.split(cmd) == ['python', SELF_REL, *[str(a) for a in argv]],
++            'bash_n_returncode': int(r.returncode)}
++
++
++def check_input_parity(grid_parity: Mapping[str, Any]) -> None:
++    """Full-run hard stop (SF-3): Part B grid, normalisation, alignment and brush parity with ``summary_m3.json``, and
++    the infer-stage RGB stack must be bit-identical to the one rebuilt at scoring."""
++    bad = [k for k in ('part_b_stats_equal_summary_m3', 'alignment_shifts_equal_summary_m3',
++                       'infer_stage_part_b_stats_equal', 'infer_stage_rgb_stack_bit_identical')
++           if grid_parity.get(k) is not True]
++    if grid_parity.get('infer_stage_rgb_stack_sha256') != grid_parity.get('local_rgb_stack_sha256') and \
++            'infer_stage_rgb_stack_bit_identical' not in bad:
++        bad.append('infer_stage_rgb_stack_bit_identical')
++    if grid_parity['volume_shape'] != grid_parity['summary_m3_volume_shape']:
++        bad.append('volume_shape')
++    if grid_parity['brush_px'] != grid_parity['summary_m3_brush_px']:
++        bad.append('brush_px')
++    if bad:
++        raise SystemExit(f'HARD STOP: Part B grid / input parity failed: {bad}')
++
++
++def _top_level_definitions(src: str) -> dict[str, dict[str, Any]]:
++    """``name -> {start, end, source, ast}`` of every top-level function, class and simple assignment."""
++    out: dict[str, dict[str, Any]] = {}
++    for node in ast.parse(src).body:
++        names = []
++        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
++            names = [node.name]
++        elif isinstance(node, ast.Assign):
++            names = [t.id for t in node.targets if isinstance(t, ast.Name)]
++        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
++            names = [node.target.id]
++        start = min([node.lineno] + [d.lineno for d in getattr(node, 'decorator_list', [])])
++        for name in names:
++            out[name] = {'start': int(start), 'end': int(node.end_lineno),
++                         'source': ast.get_source_segment(src, node), 'ast': ast.dump(node)}
++    return out
++
++
++def compare_inference_source(old_src: str, new_src: str) -> dict[str, Any]:
++    """MF-1: does ``new_src`` (the scoring-time script) change anything the inference run executed in ``old_src``?
++
++    Changed line blocks come from ``difflib.SequenceMatcher`` (no context lines). A block counts against a definition
++    when it touches that definition's line range in either file. ``stage_infer`` is reported separately: only pure
++    insertions are tolerated there (the Round 2 licence guard)."""
++    old, new = _top_level_definitions(old_src), _top_level_definitions(new_src)
++    ol, nl = old_src.splitlines(), new_src.splitlines()
++    ops = [o for o in difflib.SequenceMatcher(None, ol, nl, autojunk=False).get_opcodes() if o[0] != 'equal']
++
++    def touches(name: str) -> int:
++        n = 0
++        for tag, i1, i2, j1, j2 in ops:
++            hit = False
++            if name in old and tag in ('replace', 'delete'):
++                hit = i1 + 1 <= old[name]['end'] and i2 >= old[name]['start']
++            if name in new and tag in ('replace', 'insert') and not hit:
++                hit = j1 + 1 <= new[name]['end'] and j2 >= new[name]['start']
++            n += int(hit)
++        return n
++
++    def group(names: Sequence[str]) -> dict[str, Any]:
++        per = {}
++        for name in names:
++            both = name in old and name in new
++            per[name] = {'in_infer_script': name in old, 'in_score_script': name in new,
++                         'source_equal': bool(both and old[name]['source'] == new[name]['source']),
++                         'ast_equal': bool(both and old[name]['ast'] == new[name]['ast']),
++                         'n_changed_blocks': touches(name)}
++        return per
++
++    fn, hp, cn = group(INFERENCE_FUNCTIONS), group(INFERENCE_HELPERS), group(INFERENCE_CONSTANTS)
++    si = {'source_equal': False, 'n_deleted_or_replaced_lines': None, 'inserted_lines': []}
++    if 'stage_infer' in old and 'stage_infer' in new:
++        a, b = old['stage_infer']['source'].splitlines(), new['stage_infer']['source'].splitlines()
++        sops = [o for o in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o[0] != 'equal']
++        si = {'source_equal': a == b,
++              'n_deleted_or_replaced_lines': int(sum(i2 - i1 for t, i1, i2, _, _ in sops if t != 'insert')),
++              'inserted_lines': [ln.strip() for t, _, _, j1, j2 in sops if t == 'insert' for ln in b[j1:j2]]}
++    changed = sorted(k for k in old if k in new and old[k]['source'] != new[k]['source'])
++
++    def n_bad(per: Mapping[str, Any]) -> int:
++        return int(sum(v['n_changed_blocks'] for v in per.values()) +
++                   sum(1 for v in per.values() if not (v['source_equal'] and v['ast_equal'])))
++
++    return {'n_changed_hunks_in_inference_functions': n_bad(fn),
++            'n_changed_hunks_in_inference_helpers_and_constants': n_bad(hp) + n_bad(cn),
++            'inference_functions': fn, 'inference_helpers': hp, 'inference_constants': cn, 'stage_infer': si,
++            'n_changed_line_blocks_total': len(ops),
++            'changed_top_level_definitions': changed,
++            'added_top_level_definitions': sorted(k for k in new if k not in old),
++            'removed_top_level_definitions': sorted(k for k in old if k not in new),
++            'method': 'ast top-level definitions + difflib.SequenceMatcher line blocks (no context); a definition is '
++                      'unchanged only when its source text and its ast.dump are both equal and no changed block '
++                      'touches its line range in either file'}
++
++
++def unified_patch(old_src: str, new_src: str, infer_sha: str) -> str:
++    """Unified diff with repository-relative labels only (no machine path, no timestamp)."""
++    return ''.join(difflib.unified_diff(old_src.splitlines(True), new_src.splitlines(True),
++                                        fromfile=f'infer_{infer_sha[:8]}:{SELF_REL}',
++                                        tofile=f'score_head:{SELF_REL}'))
++
++
++def recover_infer_script(runs_dir: Path, infer_sha: str) -> Path:
++    """The exact script the infer stage executed: ``<runs_dir>/infer_script_<sha8>.py``, re-extracted from the
++    preserved ``colab_payload.tar`` when missing; its SHA-256 must equal the infer manifest's."""
++    path = runs_dir / f'infer_script_{infer_sha[:8]}.py'
++    if not path.is_file():
++        tar_path = runs_dir / 'colab_payload.tar'
++        if not tar_path.is_file():
++            raise SystemExit(f'HARD STOP (MF-1): neither {path.name} nor colab_payload.tar holds the infer script')
++        with tarfile.open(tar_path) as tf:
++            data = tf.extractfile(SELF_REL).read()
++        if sha_bytes(data) != infer_sha:
++            raise SystemExit('HARD STOP (MF-1): the script in colab_payload.tar is not the one the infer stage ran')
++        path.write_bytes(data)
++    if sha_file(path) != infer_sha:
++        raise SystemExit(f'HARD STOP (MF-1): {path.name} sha256 differs from the infer manifest')
++    return path
++
++
++def infer_vs_score_record(runs_dir: Path, patch_path: Path, inf: Mapping[str, Any]) -> dict[str, Any]:
++    """MF-1 receipt: recover the inference source, write the unified diff against this file and hard-stop when any
++    inference function, helper or constant differs (or ``stage_infer`` lost / replaced a line)."""
++    infer_sha = inf['source_sha256'][SELF_REL]
++    new_bytes = (REPO / SELF_REL).read_bytes()
++    score_sha = sha_bytes(new_bytes)
++    if infer_sha == score_sha:
++        old_bytes, src_note = new_bytes, 'identical to the scoring script (same SHA-256)'
++    else:
++        src = recover_infer_script(runs_dir, infer_sha)
++        old_bytes = src.read_bytes()
++        src_note = (f'{rel(src)} (git-ignored), byte-identical to {SELF_REL} inside the preserved '
++                    f'{rel(runs_dir / "colab_payload.tar")}')
++    old_src, new_src = old_bytes.decode('utf-8'), new_bytes.decode('utf-8')
++    patch = unified_patch(old_src, new_src, infer_sha).encode('utf-8')
++    patch_path.parent.mkdir(parents=True, exist_ok=True)
++    patch_path.write_bytes(patch)
++    cmp_ = compare_inference_source(old_src, new_src)
++    rec = {'infer_stage_sha256': infer_sha, 'infer_stage_source': src_note, 'score_stage_sha256': score_sha,
++           'diff_patch': rel(patch_path), 'diff_patch_sha256': sha_bytes(patch), 'diff_patch_bytes': len(patch),
++           'diff_patch_labels': [f'infer_{infer_sha[:8]}:{SELF_REL}', f'score_head:{SELF_REL}'],
++           'n_unified_hunks': int(sum(1 for ln in patch.decode('utf-8').splitlines() if ln.startswith('@@ '))),
++           **cmp_,
++           'verdict': 'No inference function, helper or frozen constant differs between the executed infer script and '
++                      'the scoring script, so the Colab inference behaviour is unchanged. stage_infer differs only by '
++                      'inserted lines (the Round 2 licence guard and its manifest record). The other changes are the '
++                      'licence check and payload packing for future runs (licensing_row_present, pack_colab_payload), '
++                      'the PRE_REGISTRATION variants wording, and scoring / reporting code'}
++    si = cmp_['stage_infer']
++    if cmp_['n_changed_hunks_in_inference_functions'] != 0 or \
++            cmp_['n_changed_hunks_in_inference_helpers_and_constants'] != 0 or \
++            (not si['source_equal'] and si['n_deleted_or_replaced_lines'] != 0):
++        raise SystemExit('HARD STOP (MF-1): inference-relevant source differs between the infer and score stages; see '
++                         f'{rel(patch_path)}')
++    return rec
+ 
+ 
+ def write_ledger(summary: Mapping[str, Any]) -> dict[str, Any]:
+@@ -1233,11 +1535,14 @@
+     led = {'schema': 'dec41e_e4_gpu_ledger_v1', 'decision': 'DEC-41e', 'entries': {'E4': {
+         'device': c['device'], 'where': c['where'], 'gpu_wall_s': c['sam2_wall_s'], 'gpu_hours': c['gpu_hours'],
+         'colab_cu': c['colab_cu'], 'infer_wall_s': c['infer_wall_s'], 'measure': c['measure'],
++        'gpu_smoke_on_same_runtime': c['gpu_smoke_on_same_runtime'],
++        'gpu_hours_total_incl_smoke': c['gpu_hours_total_incl_smoke'],
+         'model': f'{MODEL_ID}@{MODEL_REVISION}', 'updated_jst': time.strftime('%Y-%m-%d %H:%M:%S'),
+         'parts_s': dict(c['parts_s'])}},
++        'r2_closeout': 'Round 2 close-out re-scored on CPU only: 0.0 GPU-h, no Colab runtime',
+         'note': 'additive ledger of DEC-41e E4 only; runs/1_11_rd/gpu_budget_ledger.json and '
+                 'runs/1_11_rd/dec41e_gpu_ledger.json stay untouched',
+-        'total_gpu_hours': c['gpu_hours']}
++        'total_gpu_hours': c['gpu_hours_total_incl_smoke']}
+     write_json(REPO / LEDGER_REL, led)
+     return led
+ 
+@@ -1256,6 +1561,21 @@
+     need(m['licence'] == 'Apache-2.0', 'licence must be Apache-2.0')
+     need(m['weights_sha256'] == MODEL_WEIGHTS_SHA256, 'weights sha256')
+     need(bool(m['licensing_md']['present']), 'LICENSING.md row')
++    need(m['licensing_md']['chronology']['machine_verified_before_first_download'] is False and
++         bool(m['licensing_md']['chronology']['disclosure']), 'licence chronology disclosure')
++    ivs = s['infer_vs_score_diff']
++    need(ivs['n_changed_hunks_in_inference_functions'] == 0, 'inference functions differ from the infer script')
++    need(ivs['n_changed_hunks_in_inference_helpers_and_constants'] == 0, 'inference helpers / constants differ')
++    need(ivs['stage_infer']['source_equal'] or ivs['stage_infer']['n_deleted_or_replaced_lines'] == 0,
++         'stage_infer lost or replaced a line')
++    need(ivs['infer_stage_sha256'] == s['source_sha256']['infer_stage'][SELF_REL] and
++         ivs['score_stage_sha256'] == s['source_sha256']['score_stage'][SELF_REL], 'infer / score script sha256')
++    for k in ('infer', 'score'):
++        need(s['commands_check'][k]['shlex_round_trip'] is True and s['commands_check'][k]['bash_n_returncode'] == 0,
++             f'recorded {k} command is not shell-safe')
++        need(shlex.join(shlex.split(s['commands'][k])) == s['commands'][k], f'{k} command is not shlex.join output')
++    need(s['data']['part_b_parity_with_summary_m3']['infer_stage_rgb_stack_bit_identical'] is True,
++         'infer-stage RGB stack is not bit-identical to the scoring-stage stack')
+     need(all(m['forbidden_modules_absent'].values()), 'a forbidden module was imported')
+     need(s['n_reserved_frames_read'] == 0, 'n_reserved_frames_read must be 0')
+     need(s['tem_frames_opened'] == [], 'tem_frames_opened must be []')
+@@ -1329,6 +1649,20 @@
+                                               S3._r(h['pred_fg_frac_max_0025_0030'] / fg0) if fg0 else None],
+             'shuffled_z_drops_cleanly': s['shuffled_z']['strategies'][PRIMARY_STRATEGY][name]['drop'][
+                 'continuity_drops_cleanly']}
++    full = 'fullframe_1024_cc'
++    out['internal_resize_finding'] = {}
++    for name, a in s['arms'].items():
++        if full not in a['strategies'] or PRIMARY_STRATEGY not in a['strategies']:
++            continue
++        rec = {}
++        for strat in (PRIMARY_STRATEGY, full):
++            h = a['strategies'][strat]['headline']
++            fg0 = h['pred_fg_frac_0031']
++            rec[strat] = {'cond_frame_echo_iou': a['strategies'][strat]['run']['cond_frame_echo_iou'],
++                          'fg_frac_ratio_to_0031_min_max': [S3._r(h['pred_fg_frac_min_0025_0030'] / fg0),
++                                                            S3._r(h['pred_fg_frac_max_0025_0030'] / fg0)],
++                          'inter_slice_iou': h['inter_slice_iou']}
++        out['internal_resize_finding'][name] = rec
+     out['caveats'] = [
+         'A copied mask scores 1.0 on every continuity number (Registered-Copy), so a higher continuity is not a '
+         'better segmentation; SAM 2 is prompted with a 0031 mask and its memory favours staying on that mask.',
+@@ -1354,6 +1688,7 @@
+ 
+ def render_notes(s: Mapping[str, Any]) -> str:
+     m, d, c = s['model'], s['internal_resize_disclosure'], s['compute']
++    iv = s['infer_vs_score_diff']
+     iso = s['modality_isolation']
+     L = [f'# DEC-41e E4: SAM 2.1 zero-shot SBF-SEM propagation `0031 -> 0025` ({s["mode"]} run, {s["date_jst"]} JST)',
+          '',
+@@ -1371,8 +1706,10 @@
+          f'- Loaded with `transformers` {m["transformers_version"]} `{m["model_class"]}` / `{m["processor_class"]}` '
+          f'(torch {m["torch_version"]}, {m["device_name"]}, {m["dtype"]}). No `sam2` pip package, no `ultralytics`, '
+          f'no SAM 3. No SAM 2 weight was trained.',
+-         f'- Licence row recorded in `{LICENSING_MD}` before the first download: '
+-         f'{"yes" if m["licensing_md"]["present"] else "NO"}.',
++         f'- Licence row in `{LICENSING_MD}`: {"present" if m["licensing_md"]["present"] else "ABSENT"} at scoring '
++         f'(file SHA-256 `{m["licensing_md"]["sha256"]}`).',
++         f'- Licence chronology ({m["licensing_md"]["chronology"]["status"]}). '
++         f'{m["licensing_md"]["chronology"]["disclosure"]}. {m["licensing_md"]["chronology"]["enforcement_now"]}.',
+          '',
+          '## Arms (kept separate)',
+          '',
+@@ -1403,18 +1740,24 @@
+                  f'{r["mask_logit_cell_nm_y"]}, {r["mask_logit_cell_nm_x"]} | '
+                  f'{r["lamina_densa_width_in_mask_logit_cells"][0]}-{r["lamina_densa_width_in_mask_logit_cells"][1]} | '
+                  f'{"yes" if r["resampled"] else "no"} |')
+-    L += ['', 'Prompt pixels that survive the processor\'s own mask resize (native -> internal grid) and the IoU of '
+-              'the SAM 2 conditioning-frame echo with the prompt:', '',
+-          '| Strategy | Arm | objects | prompt px native | prompt px internal | objects empty after resize | '
+-          'echo IoU |',
++    L += ['', 'What reaches SAM 2: prompt area on the internal grid relative to the native prompt area, objects whose '
++              'prompt vanishes in the processor\'s mask resize, the IoU of the SAM 2 conditioning-frame echo '
++              '(256-grid) with the prompt, and the objects SAM 2 still scores as present on the last slice. Tiles '
++              'overlap, so the counts of the tiled strategies are sums over tiles.', '',
++          '| Strategy | Arm | objects submitted | objects empty after resize | prompt area internal / native | '
++          'echo IoU on `0031` | objects present at `0031` -> `0025` |',
+           '| --- | --- | --- | --- | --- | --- | --- |']
+     for name, r in d['strategies'].items():
+-        for arm, p in (r.get('prompt_px') or {}).items():
+-            L.append(f'| `{name}` | `{arm}` | {p["n_objects"]} | {p["native"]} | {p["internal_grid"]} | '
+-                     f'{p["n_objects_empty_after_internal_resize"]} | {_f(p["cond_frame_echo_iou"])} |')
++        for arm, q in (r.get('prompt_px') or {}).items():
++            L.append(f'| `{name}` | `{arm}` | {q["n_objects_submitted"]} | '
++                     f'{q["n_objects_empty_after_internal_resize"]} | '
++                     f'{_f(q["prompt_area_ratio_internal_over_native"])} | {_f(q["cond_frame_echo_iou"])} | '
++                     f'{q["n_objects_with_positive_object_score_at_0031"]} -> '
++                     f'{q["n_objects_with_positive_object_score_at_0025"]} |')
+     pr = s['pre_registration']
+     L += ['', '## Frozen before the full run', '',
+           f'- Primary strategy: `{pr["primary_strategy"]}`. {pr["variants"]}.',
++          f'- {pr["variants_wording_amended"]}.',
+           f'- Decision rule: {pr["decision_rule"]}.',
+           f'- Object merge: {pr["object_merge_rule"]}.',
+           f'- Tile blend: {pr["tile_blend_rule"]}.',
+@@ -1445,10 +1788,12 @@
+     if par.get('exact_parity') is None:
+         L += [f'Scorer parity with `summary_m3.json`: {par.get("status")}.', '']
+     else:
+-        L += [f'Scorer parity: this script\'s panel, applied to the saved RD-M3 logits of `VFM_nnPU_L8` and '
+-              f'`2D_slice_indep` at the committed thresholds, reproduces `summary_m3.json` '
+-              f'{"exactly (every panel field equal)" if par["exact_parity"] else "NOT exactly; see `scorer_parity`"}.',
+-              '']
++        L += [f'Scorer parity (same saved RD-M3 logits, committed thresholds): headline numbers reproduce '
++              f'`summary_m3.json` {"exactly" if par["headline_parity"] else "NOT exactly"}; every panel field equal: '
++              f'{"yes" if par["exact_parity"] else "no"} (max absolute numeric difference '
++              f'{par["max_abs_numeric_diff"]}). ' + '; '.join(
++                  f'`{a}`: {r["n_differing_fields"]} differing field(s)' for a, r in par['arms'].items()) +
++              f'. {par["note"]}.', '']
+     rd = s['reading']
+     L += ['## Reading (descriptive, no new pass criterion)', '']
+     for name, a in rd['arms'].items():
+@@ -1461,6 +1806,18 @@
+                  f'area on `0025..0030` is {_f(a["fg_frac_ratio_to_0031_min_max"][0], 2)}x to '
+                  f'{_f(a["fg_frac_ratio_to_0031_min_max"][1], 2)}x the `0031` prompt area. Shuffled-Z continuity drops '
+                  f'cleanly: {_f(a["shuffled_z_drops_cleanly"])}.')
++    if rd.get('internal_resize_finding'):
++        L += ['', 'Full frame (31.7 x 27.8 nm per internal pixel) against the native tiles. This is a '
++                  f'{FULLFRAME_SCOPE}:', '']
++        for name, r in rd['internal_resize_finding'].items():
++            t, f = r[PRIMARY_STRATEGY], r['fullframe_1024_cc']
++            L.append(f'- `{name}`: the SAM 2 echo of the `0031` prompt keeps IoU {_f(t["cond_frame_echo_iou"])} in the '
++                     f'native tiles and {_f(f["cond_frame_echo_iou"])} full-frame; the propagated masks cover '
++                     f'{_f(t["fg_frac_ratio_to_0031_min_max"][0], 2)}x-{_f(t["fg_frac_ratio_to_0031_min_max"][1], 2)}x '
++                     f'the prompt area in the tiles and {_f(f["fg_frac_ratio_to_0031_min_max"][0], 2)}x-'
++                     f'{_f(f["fg_frac_ratio_to_0031_min_max"][1], 2)}x full-frame. The full-frame inter-slice IoU '
++                     f'({_f(f["inter_slice_iou"])}) comes with these wider masks, so it is not evidence of better '
++                     f'tracking, and the difference cannot be attributed to resolution alone.')
+     L += ['', 'Caveats:', ''] + [f'- {t}' for t in rd['caveats']]
+     L += ['', '## Isolation', '',
+           f'- Frames read: {", ".join(f[-4:] for f in iso["frames_read"])} (SBF-SEM only; payload SHA-256 verified '
+@@ -1470,15 +1827,37 @@
+           f'{iso["n_reserved_ids_checked"]} reserved ids.',
+           '',
+           '## Compute', '',
+-          f'- {c["device"]} ({c["where"]}): SAM 2 wall {c["sam2_wall_s"]} s = {c["gpu_hours"]} GPU-h; Colab CU '
+-          f'{c["colab_cu"]}. Ledger: `{c["gpu_ledger"]}` (additive; the frozen ledgers are not written).',
++          f'- {c["device"]} ({c["where"]}): SAM 2 wall {c["sam2_wall_s"]} s = {c["gpu_hours"]} GPU-h for the full '
++          f'run; {c["gpu_hours_total_incl_smoke"]} GPU-h including the functional ROI smoke on the same runtime. The '
++          f'plan estimated about {c["plan_estimate_gpu_hours"]} GPU-h for E4, so the spend is above the estimate. '
++          f'Colab CU {c["colab_cu"]}.',
++          f'- Ledger: `{c["gpu_ledger"]}` (additive; the frozen ledgers are not written).',
+           '',
+           '## Figures', '',
+           f'Metadata-stripped PNGs in `{s["figures"]["dir"]}` (git-ignored): '
+           + ', '.join(f'`{k}`' for k in sorted(s['figures']['files'])) + '.',
+           '',
++          '## Inference source against the committed script', '',
++          f'- Infer stage ran `{SELF_REL}` with SHA-256 `{iv["infer_stage_sha256"]}`: {iv["infer_stage_source"]}.',
++          f'- Score stage ran the script with SHA-256 `{iv["score_stage_sha256"]}`.',
++          f'- Exact unified diff: `{iv["diff_patch"]}` (SHA-256 `{iv["diff_patch_sha256"]}`, '
++          f'{iv["n_unified_hunks"]} hunks, {iv["n_changed_line_blocks_total"]} changed line blocks).',
++          f'- `n_changed_hunks_in_inference_functions = {iv["n_changed_hunks_in_inference_functions"]}` over '
++          + ', '.join(f'`{k}`' for k in iv['inference_functions']) + '; '
++          f'{iv["n_changed_hunks_in_inference_helpers_and_constants"]} over {len(iv["inference_helpers"])} helper '
++          f'functions and {len(iv["inference_constants"])} frozen constants (source text and AST both compared).',
++          f'- `stage_infer`: {iv["stage_infer"]["n_deleted_or_replaced_lines"]} deleted or replaced lines, '
++          f'{len(iv["stage_infer"]["inserted_lines"])} inserted lines (the licence guard and its manifest record).',
++          '- Other changed definitions (scoring, reporting, text): '
++          + ', '.join(f'`{k}`' for k in iv['changed_top_level_definitions'] if k != 'stage_infer') + '.',
++          f'- {iv["verdict"]}.',
++          '',
+           '## Commands', '',
++          'Recorded with `shlex.join`; both pass `shlex.split` and `bash -n`.', '',
+           '```bash', s['commands']['infer'], s['commands']['score'], '```', '',
++          '## Review', '',
++          f'- Round 1: {s["review"]["round_1"]}.',
++          f'- Round 2 close-out: {s["review"]["round_2_closeout"]}.', '',
+           '## Not run / not verified', '',
+           '- Repeats: SAM 2 inference uses no sampling; one run per arm and strategy. Run-to-run GPU floating-point '
+           'variation was not measured.',

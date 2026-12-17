@@ -1,0 +1,614 @@
+{
+  "authorization": "DEC-41 (LLM-Wiki/decisions.md): audited empty-lumen/airspace non-tissue fallback",
+  "date_jst": "2026-12-15",
+  "evidence": "automated label-free intensity audit; not human-confirmed; precision unverified (limited-negative fallback)",
+  "frames": [
+    {
+      "bg0_fraction": 0.122899,
+      "bg_min_dist_nm": 450.0,
+      "component_bboxes_rc": [
+        [
+          1200,
+          1387,
+          2048,
+          2048
+        ],
+        [
+          0,
+          1483,
+          274,
+          2048
+        ],
+        [
+          0,
+          0,
+          447,
+          406
+        ],
+        [
+          713,
+          1907,
+          848,
+          2048
+        ],
+        [
+          0,
+          1326,
+          140,
+          1478
+        ],
+        [
+          0,
+          1278,
+          40,
+          1330
+        ],
+        [
+          1357,
+          1772,
+          1392,
+          1799
+        ],
+        [
+          1712,
+          1485,
+          1740,
+          1508
+        ],
+        [
+          1842,
+          1378,
+          1867,
+          1394
+        ],
+        [
+          2012,
+          2024,
+          2032,
+          2038
+        ],
+        [
+          456,
+          20,
+          480,
+          32
+        ]
+      ],
+      "component_bboxes_truncated": false,
+      "confirmed_lumen_mask_sha256": "4fab26d3d9843ed952fb032d0be5747f1b3b5e470db2a3e54476b65d6cfc2f19",
+      "confirmed_lumen_px": 515477,
+      "criteria": {
+        "brush_pixels_removed": true,
+        "fail_closed": null,
+        "fail_closed_rule": "empty mask unless ptp > 1e-06 AND MAD > 1e-06 AND mean threshold > median",
+        "frame_mad": 56.3388,
+        "frame_median": 190.0,
+        "mean_percentile": 85.0,
+        "mean_threshold": 230.0,
+        "min_component_px": 164,
+        "morph": "disk opening then disk erosion (Euclidean)",
+        "morph_radius_px": 4,
+        "sd_rule": "local_sd <= 0.35 * frame_MAD",
+        "smooth_sigma_px": 2.0
+      },
+      "eroded_rim_255_target_counts": {
+        "n_bg0": 515477,
+        "n_brush": 61658,
+        "n_fg": 5736,
+        "n_ignore": 3673091
+      },
+      "final_bg0_px": 515477,
+      "frame_id": "Os80_IIb_05",
+      "lumen_mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_05_lumen.png",
+      "mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_05_bg0.png",
+      "mask_sha256": "4fab26d3d9843ed952fb032d0be5747f1b3b5e470db2a3e54476b65d6cfc2f19",
+      "method": "audited_empty_lumen_airspace_fallback",
+      "min_brush_dist_nm_observed": 606.184,
+      "modality": "TEM",
+      "n_components": 11,
+      "pixel_size_nm": 15.610034,
+      "shape_hw": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "bg0_fraction": 0.126469,
+      "bg_min_dist_nm": 450.0,
+      "component_bboxes_rc": [
+        [
+          0,
+          0,
+          816,
+          822
+        ]
+      ],
+      "component_bboxes_truncated": false,
+      "confirmed_lumen_mask_sha256": "625ad0dbf8e4a19b216a6974dbfc164525616ca1a676bd17175f952f9a488d7b",
+      "confirmed_lumen_px": 549118,
+      "criteria": {
+        "brush_pixels_removed": true,
+        "fail_closed": null,
+        "fail_closed_rule": "empty mask unless ptp > 1e-06 AND MAD > 1e-06 AND mean threshold > median",
+        "frame_mad": 85.9908,
+        "frame_median": 148.0,
+        "mean_percentile": 85.0,
+        "mean_threshold": 221.0,
+        "min_component_px": 1317,
+        "morph": "disk opening then disk erosion (Euclidean)",
+        "morph_radius_px": 11,
+        "sd_rule": "local_sd <= 0.35 * frame_MAD",
+        "smooth_sigma_px": 3.6295381249406797
+      },
+      "eroded_rim_255_target_counts": {
+        "n_bg0": 530450,
+        "n_brush": 63571,
+        "n_fg": 20850,
+        "n_ignore": 3643004
+      },
+      "final_bg0_px": 530450,
+      "frame_id": "Os80_IIb_11",
+      "lumen_mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_11_lumen.png",
+      "mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_11_bg0.png",
+      "mask_sha256": "f875da65bb8fd9462d446666159520ecd97a6c928d22ec37286011efb3bf100a",
+      "method": "audited_empty_lumen_airspace_fallback",
+      "min_brush_dist_nm_observed": 450.232,
+      "modality": "TEM",
+      "n_components": 1,
+      "pixel_size_nm": 5.510343,
+      "shape_hw": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "bg0_fraction": 0.062217,
+      "bg_min_dist_nm": 450.0,
+      "component_bboxes_rc": [
+        [
+          1683,
+          129,
+          2048,
+          1464
+        ],
+        [
+          385,
+          569,
+          516,
+          700
+        ],
+        [
+          263,
+          443,
+          338,
+          556
+        ]
+      ],
+      "component_bboxes_truncated": false,
+      "confirmed_lumen_mask_sha256": "b6f74fb931369a97a922e59b591346356b7f66d4b58630d210720decc1207ce3",
+      "confirmed_lumen_px": 268549,
+      "criteria": {
+        "brush_pixels_removed": true,
+        "fail_closed": null,
+        "fail_closed_rule": "empty mask unless ptp > 1e-06 AND MAD > 1e-06 AND mean threshold > median",
+        "frame_mad": 45.9606,
+        "frame_median": 165.0,
+        "mean_percentile": 85.0,
+        "mean_threshold": 218.0,
+        "min_component_px": 3507,
+        "morph": "disk opening then disk erosion (Euclidean)",
+        "morph_radius_px": 18,
+        "sd_rule": "local_sd <= 0.35 * frame_MAD",
+        "smooth_sigma_px": 5.922328659628966
+      },
+      "eroded_rim_255_target_counts": {
+        "n_bg0": 260957,
+        "n_brush": 45318,
+        "n_fg": 24850,
+        "n_ignore": 3908497
+      },
+      "final_bg0_px": 260957,
+      "frame_id": "Os80_IIb_17",
+      "lumen_mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_17_lumen.png",
+      "mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_17_bg0.png",
+      "mask_sha256": "88e4762db2067cb0f52d749ce17262d895c12e6cc260f12d4f39dd2e009fa3cb",
+      "method": "audited_empty_lumen_airspace_fallback",
+      "min_brush_dist_nm_observed": 450.01,
+      "modality": "TEM",
+      "n_components": 3,
+      "pixel_size_nm": 3.37705,
+      "shape_hw": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "bg0_fraction": 0.146287,
+      "bg_min_dist_nm": 450.0,
+      "component_bboxes_rc": [
+        [
+          0,
+          0,
+          2048,
+          479
+        ]
+      ],
+      "component_bboxes_truncated": false,
+      "confirmed_lumen_mask_sha256": "5333a89b8595c77fb489c27180064d7d411092e49915be23d3fb3da22da4ff31",
+      "confirmed_lumen_px": 657986,
+      "criteria": {
+        "brush_pixels_removed": true,
+        "fail_closed": null,
+        "fail_closed_rule": "empty mask unless ptp > 1e-06 AND MAD > 1e-06 AND mean threshold > median",
+        "frame_mad": 54.856199999999994,
+        "frame_median": 175.0,
+        "mean_percentile": 85.0,
+        "mean_threshold": 219.0,
+        "min_component_px": 3507,
+        "morph": "disk opening then disk erosion (Euclidean)",
+        "morph_radius_px": 18,
+        "sd_rule": "local_sd <= 0.35 * frame_MAD",
+        "smooth_sigma_px": 5.922328659628966
+      },
+      "eroded_rim_255_target_counts": {
+        "n_bg0": 613574,
+        "n_brush": 136871,
+        "n_fg": 41782,
+        "n_ignore": 3538948
+      },
+      "final_bg0_px": 613574,
+      "frame_id": "Os80_IIb_26",
+      "lumen_mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_26_lumen.png",
+      "mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_26_bg0.png",
+      "mask_sha256": "ccaf94e0d9ed2b98350d7e7e0d90369d2b43b5af81cdbbc0f17544ca9a4a3965",
+      "method": "audited_empty_lumen_airspace_fallback",
+      "min_brush_dist_nm_observed": 450.01,
+      "modality": "TEM",
+      "n_components": 1,
+      "pixel_size_nm": 3.37705,
+      "shape_hw": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "bg0_fraction": 0.118637,
+      "bg_min_dist_nm": 450.0,
+      "component_bboxes_rc": [
+        [
+          1113,
+          0,
+          2048,
+          867
+        ],
+        [
+          0,
+          878,
+          228,
+          1376
+        ],
+        [
+          797,
+          765,
+          869,
+          843
+        ]
+      ],
+      "component_bboxes_truncated": false,
+      "confirmed_lumen_mask_sha256": "2c94b072131113fa36d2ed4865816b913265956da0241fa7f94846ede1083de8",
+      "confirmed_lumen_px": 508136,
+      "criteria": {
+        "brush_pixels_removed": true,
+        "fail_closed": null,
+        "fail_closed_rule": "empty mask unless ptp > 1e-06 AND MAD > 1e-06 AND mean threshold > median",
+        "frame_mad": 66.717,
+        "frame_median": 168.0,
+        "mean_percentile": 85.0,
+        "mean_threshold": 221.0,
+        "min_component_px": 1317,
+        "morph": "disk opening then disk erosion (Euclidean)",
+        "morph_radius_px": 11,
+        "sd_rule": "local_sd <= 0.35 * frame_MAD",
+        "smooth_sigma_px": 3.6295381249406797
+      },
+      "eroded_rim_255_target_counts": {
+        "n_bg0": 497601,
+        "n_brush": 168338,
+        "n_fg": 23735,
+        "n_ignore": 3672968
+      },
+      "final_bg0_px": 497601,
+      "frame_id": "Os80_IIb_28",
+      "lumen_mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_28_lumen.png",
+      "mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_28_bg0.png",
+      "mask_sha256": "307e15a13fa0a66973d98c2f062f11cec8a92a2559130469f060f6a41ba6da15",
+      "method": "audited_empty_lumen_airspace_fallback",
+      "min_brush_dist_nm_observed": 450.131,
+      "modality": "TEM",
+      "n_components": 3,
+      "pixel_size_nm": 5.510343,
+      "shape_hw": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "bg0_fraction": 0.123746,
+      "bg_min_dist_nm": 450.0,
+      "component_bboxes_rc": [
+        [
+          0,
+          0,
+          1791,
+          419
+        ],
+        [
+          1827,
+          0,
+          1968,
+          101
+        ],
+        [
+          1704,
+          26,
+          1823,
+          142
+        ]
+      ],
+      "component_bboxes_truncated": false,
+      "confirmed_lumen_mask_sha256": "648a01b3e05840cd72ffc340aa1785560531f0828a89d2e1739f84347dc7de61",
+      "confirmed_lumen_px": 519692,
+      "criteria": {
+        "brush_pixels_removed": true,
+        "fail_closed": null,
+        "fail_closed_rule": "empty mask unless ptp > 1e-06 AND MAD > 1e-06 AND mean threshold > median",
+        "frame_mad": 60.7866,
+        "frame_median": 162.0,
+        "mean_percentile": 85.0,
+        "mean_threshold": 226.0,
+        "min_component_px": 1317,
+        "morph": "disk opening then disk erosion (Euclidean)",
+        "morph_radius_px": 11,
+        "sd_rule": "local_sd <= 0.35 * frame_MAD",
+        "smooth_sigma_px": 3.6295381249406797
+      },
+      "eroded_rim_255_target_counts": {
+        "n_bg0": 519027,
+        "n_brush": 36682,
+        "n_fg": 12057,
+        "n_ignore": 3663220
+      },
+      "final_bg0_px": 519027,
+      "frame_id": "Os80_IIb_38",
+      "lumen_mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_38_lumen.png",
+      "mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_38_bg0.png",
+      "mask_sha256": "a6f9e941a52b4dd3502f2ef8ddc13283efee04de22c4e1a10ed0c96ba3e1148e",
+      "method": "audited_empty_lumen_airspace_fallback",
+      "min_brush_dist_nm_observed": 450.232,
+      "modality": "TEM",
+      "n_components": 3,
+      "pixel_size_nm": 5.510343,
+      "shape_hw": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "bg0_fraction": 0.113081,
+      "bg_min_dist_nm": 450.0,
+      "component_bboxes_rc": [
+        [
+          1414,
+          0,
+          2048,
+          584
+        ],
+        [
+          0,
+          0,
+          496,
+          449
+        ],
+        [
+          955,
+          0,
+          1110,
+          310
+        ]
+      ],
+      "component_bboxes_truncated": false,
+      "confirmed_lumen_mask_sha256": "29bb04151391614eabe11a19f3eddb8dab04f358cf3fe05789cc6d140bf71fbc",
+      "confirmed_lumen_px": 484871,
+      "criteria": {
+        "brush_pixels_removed": true,
+        "fail_closed": null,
+        "fail_closed_rule": "empty mask unless ptp > 1e-06 AND MAD > 1e-06 AND mean threshold > median",
+        "frame_mad": 48.925799999999995,
+        "frame_median": 170.0,
+        "mean_percentile": 85.0,
+        "mean_threshold": 221.0,
+        "min_component_px": 1317,
+        "morph": "disk opening then disk erosion (Euclidean)",
+        "morph_radius_px": 11,
+        "sd_rule": "local_sd <= 0.35 * frame_MAD",
+        "smooth_sigma_px": 3.6295381249406797
+      },
+      "eroded_rim_255_target_counts": {
+        "n_bg0": 474298,
+        "n_brush": 55943,
+        "n_fg": 18616,
+        "n_ignore": 3701390
+      },
+      "final_bg0_px": 474298,
+      "frame_id": "Os80_IIb_39",
+      "lumen_mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_39_lumen.png",
+      "mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_39_bg0.png",
+      "mask_sha256": "3bb477d6f8ca187c1cfb2a11320e4c50b7a129c22544583afb5be3be46d3b405",
+      "method": "audited_empty_lumen_airspace_fallback",
+      "min_brush_dist_nm_observed": 450.232,
+      "modality": "TEM",
+      "n_components": 3,
+      "pixel_size_nm": 5.510343,
+      "shape_hw": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "bg0_fraction": 0.06085,
+      "bg_min_dist_nm": 450.0,
+      "component_bboxes_rc": [
+        [
+          0,
+          285,
+          615,
+          1309
+        ]
+      ],
+      "component_bboxes_truncated": false,
+      "confirmed_lumen_mask_sha256": "a3b01901ee3eb5620fc55846fa762289e7e272eeed80581b3fa0d94fe934e3c1",
+      "confirmed_lumen_px": 265351,
+      "criteria": {
+        "brush_pixels_removed": true,
+        "fail_closed": null,
+        "fail_closed_rule": "empty mask unless ptp > 1e-06 AND MAD > 1e-06 AND mean threshold > median",
+        "frame_mad": 35.5824,
+        "frame_median": 193.0,
+        "mean_percentile": 85.0,
+        "mean_threshold": 220.0,
+        "min_component_px": 3507,
+        "morph": "disk opening then disk erosion (Euclidean)",
+        "morph_radius_px": 18,
+        "sd_rule": "local_sd <= 0.35 * frame_MAD",
+        "smooth_sigma_px": 5.922328659628966
+      },
+      "eroded_rim_255_target_counts": {
+        "n_bg0": 255225,
+        "n_brush": 174224,
+        "n_fg": 47187,
+        "n_ignore": 3891892
+      },
+      "final_bg0_px": 255225,
+      "frame_id": "Os80_IIb_44",
+      "lumen_mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_44_lumen.png",
+      "mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_44_bg0.png",
+      "mask_sha256": "308d9457b3189726db667cfce62266264ae2e1653c4d9e3e0d91051a747e1473",
+      "method": "audited_empty_lumen_airspace_fallback",
+      "min_brush_dist_nm_observed": 450.01,
+      "modality": "TEM",
+      "n_components": 1,
+      "pixel_size_nm": 3.37705,
+      "shape_hw": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "bg0_fraction": 0.115601,
+      "bg_min_dist_nm": 450.0,
+      "component_bboxes_rc": [
+        [
+          0,
+          0,
+          2048,
+          426
+        ]
+      ],
+      "component_bboxes_truncated": false,
+      "confirmed_lumen_mask_sha256": "f6757017be584d534f2b555eb236ad43ab9aa40fd628fdd8b075fef232e6cc76",
+      "confirmed_lumen_px": 498369,
+      "criteria": {
+        "brush_pixels_removed": true,
+        "fail_closed": null,
+        "fail_closed_rule": "empty mask unless ptp > 1e-06 AND MAD > 1e-06 AND mean threshold > median",
+        "frame_mad": 54.856199999999994,
+        "frame_median": 175.0,
+        "mean_percentile": 85.0,
+        "mean_threshold": 220.0,
+        "min_component_px": 3507,
+        "morph": "disk opening then disk erosion (Euclidean)",
+        "morph_radius_px": 18,
+        "sd_rule": "local_sd <= 0.35 * frame_MAD",
+        "smooth_sigma_px": 5.922328659628966
+      },
+      "eroded_rim_255_target_counts": {
+        "n_bg0": 484865,
+        "n_brush": 103547,
+        "n_fg": 26461,
+        "n_ignore": 3682978
+      },
+      "final_bg0_px": 484865,
+      "frame_id": "Os80_IIb_46",
+      "lumen_mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_46_lumen.png",
+      "mask_path": "runs/1_11_rd/m0/bg_masks/Os80_IIb_46_bg0.png",
+      "mask_sha256": "4787ce088a44a927be4e85feaa36cd9cfbe4fa7cca754be8b368cdecaf225c2f",
+      "method": "audited_empty_lumen_airspace_fallback",
+      "min_brush_dist_nm_observed": 450.01,
+      "modality": "TEM",
+      "n_components": 1,
+      "pixel_size_nm": 3.37705,
+      "shape_hw": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "bg0_fraction": 0.0,
+      "bg_min_dist_nm": 450.0,
+      "component_bboxes_rc": [],
+      "component_bboxes_truncated": false,
+      "confirmed_lumen_mask_sha256": "cb47eac4c0bc563114e6da131e1bfbdfcb50177c162071e86675728a3b00bf31",
+      "confirmed_lumen_px": 0,
+      "criteria": {
+        "brush_pixels_removed": true,
+        "denoise_sigma_px": 2.0,
+        "denoised_mad": 8.491808351569786,
+        "denoised_median": 143.56191725304183,
+        "fail_closed": null,
+        "fail_closed_rule": "empty mask unless ptp > 1e-06 AND MAD > 1e-06 AND mean threshold > median",
+        "mean_percentile": 80.0,
+        "mean_threshold": 148.77347214083565,
+        "min_component_px": 816,
+        "morph": "disk opening then disk erosion (Euclidean)",
+        "morph_radius_px": 9,
+        "sd_rule": "local_sd(denoised) <= 0.40 * denoised_MAD",
+        "smooth_sigma_px": 6.0
+      },
+      "eroded_rim_255_target_counts": {
+        "n_bg0": 0,
+        "n_brush": 136179,
+        "n_fg": 65296,
+        "n_ignore": 18802088
+      },
+      "final_bg0_px": 0,
+      "final_bg0_px_train_cols": 0,
+      "final_bg0_px_val_cols": 0,
+      "frame_id": "03_Image_sequence_sorted_Hackathon0031",
+      "lumen_mask_path": "runs/1_11_rd/m0/bg_masks/03_Image_sequence_sorted_Hackathon0031_lumen.png",
+      "mask_path": "runs/1_11_rd/m0/bg_masks/03_Image_sequence_sorted_Hackathon0031_bg0.png",
+      "mask_sha256": "cb47eac4c0bc563114e6da131e1bfbdfcb50177c162071e86675728a3b00bf31",
+      "method": "audited_empty_lumen_airspace_fallback",
+      "min_brush_dist_nm_observed": null,
+      "modality": "SBFSEM",
+      "n_components": 0,
+      "note": "zero audited bg=0 pixels: this frame trains with 1/255 only (never distance-only zeros)",
+      "pixel_size_nm": 7.0,
+      "shape_hw": [
+        4068,
+        4638
+      ]
+    }
+  ],
+  "frames_scope": "the 10 reviewed frames only (9 TEM + SBF-SEM 0031); no unlabelled or reserved frame read",
+  "human_confirmed_negative_masks": 0,
+  "method": "audited_empty_lumen_airspace_fallback",
+  "rule": "label 0 only where the audited lumen mask holds AND brush distance >= 450 nm; every other unreviewed pixel is 255; zero pixels are never synthesized from distance alone",
+  "schema_version": "bg_confirmation_manifest/v1",
+  "spec": "SPEC-1.11-RD-02",
+  "totals": {
+    "final_bg0_px": 4151474,
+    "frames_with_zero_bg0": [
+      "03_Image_sequence_sorted_Hackathon0031"
+    ]
+  }
+}

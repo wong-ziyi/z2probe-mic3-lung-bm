@@ -1,0 +1,601 @@
+{
+  "bg_confirmation_manifest_sha256": "686d37b2e3ed54089812ad39919b468cc9f1ec59c8f8292c2ca6ca691fc2a5db",
+  "c2_checkpoints": [
+    {
+      "fold": "F0",
+      "name": "F0_s42.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F0_s42.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 42,
+      "sha256": "38e2e08f21045d14a906c1b8a0e8f486271c787a49eb3bab86437dcb3a46b6c4",
+      "train_frames": [
+        "Os80_IIb_11",
+        "Os80_IIb_26",
+        "Os80_IIb_28",
+        "Os80_IIb_38",
+        "Os80_IIb_44",
+        "Os80_IIb_46"
+      ]
+    },
+    {
+      "fold": "F0",
+      "name": "F0_s137.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F0_s137.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 137,
+      "sha256": "28447b73072e34eee0fcc60e98f1d3d68470d202718afea688b69506726f6247",
+      "train_frames": [
+        "Os80_IIb_11",
+        "Os80_IIb_26",
+        "Os80_IIb_28",
+        "Os80_IIb_38",
+        "Os80_IIb_44",
+        "Os80_IIb_46"
+      ]
+    },
+    {
+      "fold": "F0",
+      "name": "F0_s2026.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F0_s2026.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 2026,
+      "sha256": "8dd8c8e8fcd5a6a1788cc5a70a2e4abba448e7819de1ba194c601b8a05414ef0",
+      "train_frames": [
+        "Os80_IIb_11",
+        "Os80_IIb_26",
+        "Os80_IIb_28",
+        "Os80_IIb_38",
+        "Os80_IIb_44",
+        "Os80_IIb_46"
+      ]
+    },
+    {
+      "fold": "F1",
+      "name": "F1_s42.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F1_s42.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 42,
+      "sha256": "91dc82b7b480a13d7ea71747423f1b7969e380115d80b04a2f8a94daa5cacc0e",
+      "train_frames": [
+        "Os80_IIb_17",
+        "Os80_IIb_28",
+        "Os80_IIb_38",
+        "Os80_IIb_39",
+        "Os80_IIb_44",
+        "Os80_IIb_46"
+      ]
+    },
+    {
+      "fold": "F1",
+      "name": "F1_s137.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F1_s137.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 137,
+      "sha256": "c0f68e185a72c219887b68cb3e1bfc7da47f60c87d92cb26b673f8b4996b97c1",
+      "train_frames": [
+        "Os80_IIb_17",
+        "Os80_IIb_28",
+        "Os80_IIb_38",
+        "Os80_IIb_39",
+        "Os80_IIb_44",
+        "Os80_IIb_46"
+      ]
+    },
+    {
+      "fold": "F1",
+      "name": "F1_s2026.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F1_s2026.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 2026,
+      "sha256": "3993a508401d81ff5d0c552d9b55286336d51dc8d1b627b6d0ccb2df997213b7",
+      "train_frames": [
+        "Os80_IIb_17",
+        "Os80_IIb_28",
+        "Os80_IIb_38",
+        "Os80_IIb_39",
+        "Os80_IIb_44",
+        "Os80_IIb_46"
+      ]
+    },
+    {
+      "fold": "F2",
+      "name": "F2_s42.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F2_s42.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 42,
+      "sha256": "6349d50d4ecb72700751c810373468368283993cdddc102ee4356555c46d0e44",
+      "train_frames": [
+        "Os80_IIb_11",
+        "Os80_IIb_17",
+        "Os80_IIb_26",
+        "Os80_IIb_38",
+        "Os80_IIb_39",
+        "Os80_IIb_46"
+      ]
+    },
+    {
+      "fold": "F2",
+      "name": "F2_s137.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F2_s137.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 137,
+      "sha256": "6dca42b1d39784be201e5f1b810cb2862d23092dcb5445c31cac40bb8771cd8e",
+      "train_frames": [
+        "Os80_IIb_11",
+        "Os80_IIb_17",
+        "Os80_IIb_26",
+        "Os80_IIb_38",
+        "Os80_IIb_39",
+        "Os80_IIb_46"
+      ]
+    },
+    {
+      "fold": "F2",
+      "name": "F2_s2026.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F2_s2026.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 2026,
+      "sha256": "40687534782e8f0de7d84384b4cf3e775a1badad2e10da8a6c7fe330a366656c",
+      "train_frames": [
+        "Os80_IIb_11",
+        "Os80_IIb_17",
+        "Os80_IIb_26",
+        "Os80_IIb_38",
+        "Os80_IIb_39",
+        "Os80_IIb_46"
+      ]
+    },
+    {
+      "fold": "F3",
+      "name": "F3_s42.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F3_s42.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 42,
+      "sha256": "8ba2db537ca4d467bf1782a649ed202780464c960458fba433707557eea29961",
+      "train_frames": [
+        "Os80_IIb_11",
+        "Os80_IIb_17",
+        "Os80_IIb_26",
+        "Os80_IIb_28",
+        "Os80_IIb_39",
+        "Os80_IIb_44"
+      ]
+    },
+    {
+      "fold": "F3",
+      "name": "F3_s137.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F3_s137.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 137,
+      "sha256": "e6821a37bd351267a6f5fac66348434a4ba46e78891601c8b175c8ea767ab6a2",
+      "train_frames": [
+        "Os80_IIb_11",
+        "Os80_IIb_17",
+        "Os80_IIb_26",
+        "Os80_IIb_28",
+        "Os80_IIb_39",
+        "Os80_IIb_44"
+      ]
+    },
+    {
+      "fold": "F3",
+      "name": "F3_s2026.pt",
+      "path": "runs/1_11_rd/m2b/ckpt/C2_dinov2b_lora_nnPU/F3_s2026.pt",
+      "proof": {
+        "image_like_planes": 0,
+        "loader": "torch.load(map_location='cpu', weights_only=True)",
+        "max_tensor_dim": 768,
+        "metadata_tensors_rejected": true,
+        "n_tensors": 152,
+        "n_train_frames": 6,
+        "schema_verified": true,
+        "state_dict_exact_match": true,
+        "train_frames_tem_only": true,
+        "weights_only": true
+      },
+      "seed": 2026,
+      "sha256": "6585f4182d94e8134490cc69ddc7ef613bfea5c26fae17373ccfbf227e5be5f8",
+      "train_frames": [
+        "Os80_IIb_11",
+        "Os80_IIb_17",
+        "Os80_IIb_26",
+        "Os80_IIb_28",
+        "Os80_IIb_39",
+        "Os80_IIb_44"
+      ]
+    }
+  ],
+  "c2_cutoff_mean_logit": 4.326043198770321,
+  "c2_cutoff_median_logit": 4.595119850134589,
+  "c2_eval_json_sha256": "b1e4d6722430ed5ae37b7f5b3ebdea7405cbfa7922baa87f78576150a8942da1",
+  "c2_fold_cal_cutoffs_logit": {
+    "F0_s137": 4.595119850134589,
+    "F0_s2026": 4.595119850134589,
+    "F0_s42": 3.4760986898352724,
+    "F1_s137": 4.595119850134589,
+    "F1_s2026": 4.595119850134589,
+    "F1_s42": 3.8918202981106256,
+    "F2_s137": 4.595119850134589,
+    "F2_s2026": 4.595119850134589,
+    "F2_s42": 3.8918202981106256,
+    "F3_s137": 4.595119850134589,
+    "F3_s2026": 4.595119850134589,
+    "F3_s42": 3.8918202981106256
+  },
+  "c2_fold_cal_rules": {
+    "F0_s137": "global@0.99",
+    "F0_s2026": "global@0.99",
+    "F0_s42": "global@0.97",
+    "F1_s137": "global@0.99",
+    "F1_s2026": "global@0.99",
+    "F1_s42": "global@0.98",
+    "F2_s137": "global@0.99",
+    "F2_s2026": "global@0.99",
+    "F2_s42": "global@0.98",
+    "F3_s137": "global@0.99",
+    "F3_s2026": "global@0.99",
+    "F3_s42": "global@0.98"
+  },
+  "claim_ceiling": "DEC-39: brush-invariant apparent 2D width ceiling (never physical thickness accuracy without independent width GT)",
+  "date_jst": "2026-12-16",
+  "dec41c_frozen_params": {
+    "H1_2B_WIDTHS_NM": [
+      44,
+      65,
+      90,
+      120,
+      144
+    ],
+    "base_width_nm": 90,
+    "brush": {
+      "jitter_corr_nm": 150.0,
+      "jitter_fraction": 0.1,
+      "rasteriser": "pilot_1_11.strokes.rasterise_brush on trace_mask(reviewed brush) chains",
+      "rng": "np.random.default_rng([111, _pilot_frame_key(fid), w])",
+      "target": "targets.build_trinary_target(..., mode=eroded_rim_255) with the audited lumen; core_px > 0"
+    },
+    "calibration": {
+      "frames": "the model's own 6 F0 training frames vs its own synthetic brush",
+      "max_fg": 0.12,
+      "metric": "centerline_f1_50nm",
+      "min_fg": 0.005,
+      "target_fg_tiebreak": 0.025
+    },
+    "calibration_rules": [
+      "global@0.5",
+      "global@0.2",
+      "global@0.3",
+      "global@0.4",
+      "global@0.6",
+      "global@0.7",
+      "global@0.8",
+      "global@0.85",
+      "global@0.9",
+      "global@0.95",
+      "global@0.97",
+      "global@0.98",
+      "global@0.99"
+    ],
+    "claim_ceiling": "DEC-39: brush-invariant apparent 2D width ceiling (never physical thickness accuracy without independent width GT)",
+    "comparison": "unrounded",
+    "decision": "DEC-41c.1",
+    "decisions": [
+      "DEC-41c",
+      "DEC-41c.1"
+    ],
+    "dev_cv_rule": "each (fold, seed)'s committed fold_cal global cutoff (12/12 global@0.97..0.99, 0/12 q_full); fixed_p05 (logit >= 0) diagnostic bridge layer / continuity sensitivity",
+    "ensemble": "mean float32 logit of the 12 committed C2_dinov2b_lora_nnPU checkpoints (F0..F3 x 42/137/2026)",
+    "false_bridge_max": 0.1,
+    "fixed_p05_logit_thr": 0.0,
+    "frozen_ensemble_logit_thr": 4.32604325,
+    "frozen_ensemble_p": 0.986953,
+    "gap_taxonomy_6class": {
+      "L_fade_nm": 50.0,
+      "class_to_length": {
+        "G_artifact": "L_censored",
+        "G_candidate": "L_candidate",
+        "G_fade": "L_fade",
+        "G_fov": "L_censored",
+        "G_grazing": "L_grazing",
+        "G_unresolved_other": "L_other"
+      },
+      "length_keys": [
+        "L_res",
+        "L_grazing",
+        "L_fade",
+        "L_other",
+        "L_candidate",
+        "L_censored"
+      ],
+      "max_gap_pair_nm": 400.0,
+      "min_gap_nm_primary": 25.0,
+      "min_gap_nm_secondary": 50.0,
+      "order": [
+        "G_fov",
+        "G_artifact",
+        "G_grazing",
+        "G_fade",
+        "G_candidate",
+        "G_unresolved_other"
+      ]
+    },
+    "global_p_only": true,
+    "human_blind_lock_scope": "AWAITING_HUMAN_LOCK governs only the renewed human blind review packet (human gate); the automated one-shot H1-2b on the 8 reserved frames proceeds under DEC-41 + Option A once DEC-41c.1 and this freeze manifest are committed",
+    "human_blind_lock_status": "AWAITING_HUMAN_LOCK",
+    "inconclusive_rule": "eligible frame: n_common >= 30 M_dual sites matched at ALL 5 widths + finite tau_rail / tau_densa shifts (X_tier >= 12.13 nm/px excluded); any eligible frame > 5.0 nm unrounded -> FAIL; else < k_min = 8 eligible frames -> UNRESOLVED (INCONCLUSIVE), never a PASS by skipping frames; else PASS",
+    "k_min": 8,
+    "known_gap_recall": {
+      "gap_nm": 75.0,
+      "n_gaps": 10,
+      "seed": 41,
+      "target": 0.8
+    },
+    "loss": {
+      "beta": 0.0,
+      "gamma": 1.0,
+      "pi_b": 0.5,
+      "pi_max": 0.06,
+      "pi_u": 0.025,
+      "surrogate": "bce",
+      "w_a": 1.0,
+      "w_dice": 0.0,
+      "w_n": 0.5,
+      "w_null": 0.1
+    },
+    "manipulation_check": "F0 training-target pixel sets (syn_brush, core_P, excluded_rim, unlabelled_U, lumen_N) vs base / extreme width on native + training grids, plus reserved pred_fg_frac and binary-mask disagreement / IoU vs base (descriptive only)",
+    "match_nm": 50.0,
+    "max_shift_nm": 5.0,
+    "median_ensemble_logit_thr": 4.59512,
+    "min_common_m_dual_sites": 30,
+    "model_locked_before_reserved": "C2_dinov2b_lora_nnPU (12-ckpt ensemble @ 4.32604325)",
+    "model_selection": "ALL MODEL SELECTION FROZEN AT END OF RD-M4; RD-M5 dropped from the critical path",
+    "null_min_clear_nm": 210.0,
+    "null_shifts_nm": [
+      450.0,
+      600.0,
+      750.0
+    ],
+    "pi_u": 0.025,
+    "q_full_rules": 0,
+    "reserved_frames": [
+      "Os80_IIb_03",
+      "Os80_IIb_04",
+      "Os80_IIb_09",
+      "Os80_IIb_25",
+      "Os80_IIb_27",
+      "Os80_IIb_30",
+      "Os80_IIb_34",
+      "Os80_IIb_36"
+    ],
+    "sampler_rng": "np.random.default_rng([42, 0, 41]) (identical patch stream at every width)",
+    "shift_statistic": "width_shift_nm = ptp(per_width_medians across 44/65/90/120/144 nm paired to base_width=90 nm within 50.0 nm)",
+    "shift_statistic_logged_beside": "max_abs_shift_vs_base_nm = max_w |median(w) - median(90)| (<= ptp; descriptive, never the decision statistic)",
+    "site_taxonomy_7class": {
+      "c_min_coherency": 0.25,
+      "min_sites_for_agg": 30,
+      "order": [
+        "X_tier",
+        "X_fov",
+        "X_collagen",
+        "M_grazing",
+        "M_low_contrast_or_unmeasurable",
+        "M_single",
+        "M_dual"
+      ],
+      "profile": {
+        "arc_step_nm": 10.0,
+        "half_nm": 260.0,
+        "step_nm": 4.0,
+        "width_nm": 50.0
+      },
+      "w_sharp_rule": "max(2.0 * pixel_size_nm, 10.0)",
+      "x_fov_edge_nm": 200.0,
+      "x_tier_min_nm_per_px": 12.13,
+      "z_min_mad": 1.0
+    },
+    "spec": "SPEC-1.11-RD-06",
+    "train_fold": "F0",
+    "train_frames": [
+      "Os80_IIb_11",
+      "Os80_IIb_26",
+      "Os80_IIb_28",
+      "Os80_IIb_38",
+      "Os80_IIb_44",
+      "Os80_IIb_46"
+    ],
+    "train_seed": 42,
+    "vfm_train": {
+      "amp": "bfloat16",
+      "augmentation": "full D4 (features_l1.transform_dihedral_sample)",
+      "effective_batch": 8,
+      "grad_accum": 2,
+      "grad_clip": 1.0,
+      "inference": {
+        "batch": 4,
+        "blend": "Hann, float32 logit space",
+        "grid": "resampled to 5.510343 nm/px, logits bilinearly resampled back to the exact native grid before any metric",
+        "stride": 224,
+        "tile_size": 448
+      },
+      "input_resampling": "MAD-normalised grey (frame statistics) bilinearly resampled to 5.510343 nm/px (exact no-op on the 5.51 nm/px tier); labels nearest-exact",
+      "lr": 0.0001,
+      "lr_min": 1e-06,
+      "micro_batch": 4,
+      "null_patches_per_update_nnpu": 1,
+      "optimizer": "AdamW (LoRA + stem + decoder only)",
+      "patch_size": 448,
+      "sampling": {
+        "bg0_centered": 0.1,
+        "centre_jitter_px": 112,
+        "fg_centered": 0.75,
+        "uniform": 0.15
+      },
+      "schedule": "CosineAnnealingLR(T_max=updates, eta_min=1e-6)",
+      "target_px_nm": 5.510343,
+      "update_composition": "microbatch 0 (4 real) -> (loss_0 / 2).backward(); microbatch 1 (4 real) -> (loss_1 / 2).backward(); nnPU arms: dedicated 1-patch contrast-null forward -> (w_null * L_null).backward() (not divided by grad_accum: exact w_null = 0.10 per update; BN running statistics frozen during the null forward)",
+      "updates": 400,
+      "weight_decay": 0.05
+    }
+  },
+  "decision": "DEC-41c.1",
+  "decisions": [
+    "DEC-41c",
+    "DEC-41c.1"
+  ],
+  "gpu_ledger_touched": false,
+  "human_blind_lock_scope": "AWAITING_HUMAN_LOCK governs only the renewed human blind review packet (human gate); the automated one-shot H1-2b on the 8 reserved frames proceeds under DEC-41 + Option A once DEC-41c.1 and this freeze manifest are committed",
+  "inconclusive_rule": "eligible frame: n_common >= 30 M_dual sites matched at ALL 5 widths + finite tau_rail / tau_densa shifts (X_tier >= 12.13 nm/px excluded); any eligible frame > 5.0 nm unrounded -> FAIL; else < k_min = 8 eligible frames -> UNRESOLVED (INCONCLUSIVE), never a PASS by skipping frames; else PASS",
+  "m0_thresholds_sha256": "744361196f088d0b54575621bc2d05d297a9b4d1962b0ad9e4f8248dbdce4833",
+  "model_locked_before_reserved": "C2_dinov2b_lora_nnPU (12-ckpt ensemble @ 4.32604325)",
+  "n_c2_checkpoints": 12,
+  "note": "written by --freeze-only before any RD-M4 run opens the 8 reserved frames; the one-shot H1-2b run verifies this file and its .sha256 before the reserved pool is unlocked (DEC-41c + DEC-41c.1, B-2 / B-3); C2_dinov2b_lora_nnPU is locked before any reserved access (zero model selection during or after RD-M4)",
+  "reserved_frames_opened_at_freeze": [],
+  "schema_version": "bm_1_11_rd_m4_h1_2b_freeze/v2",
+  "shift_statistic": "width_shift_nm = ptp(per_width_medians across 44/65/90/120/144 nm paired to base_width=90 nm within 50.0 nm)",
+  "spec": "SPEC-1.11-RD-06",
+  "split_sha256": "60fdefc23a67c4e15e173d6be2bfd850afaf82b2ef903f4d68ac60eb46c3b182",
+  "vfm": {
+    "downloads": 0,
+    "hidden_size": 768,
+    "hub_kernels_disabled": true,
+    "licence": "Apache-2.0",
+    "local_files_only": true,
+    "lora": {
+      "alpha": 16,
+      "r": 16,
+      "targets": "q/k/v of all 12 blocks"
+    },
+    "model_id": "facebook/dinov2-base",
+    "num_hidden_layers": 12,
+    "num_register_tokens": 0,
+    "patch_px": 448,
+    "patch_size": 14,
+    "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "target_px_nm": 5.510343,
+    "token_grid": [
+      32,
+      32
+    ]
+  }
+}

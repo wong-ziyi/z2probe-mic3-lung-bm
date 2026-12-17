@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "z2probe-mic3-lung-bm"
+version = "0.1.0"
+description = "Single-specimen (Os80_IIb) human lung basement-membrane study: positive-unlabelled nnPU DINOv2-LoRA segmentation, decoupled 2D apparent-width morphometry and 6-class gap continuity without silent bridging."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+classifiers = ["License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3"]
+keywords = ["microscopy", "electron-microscopy", "basement-membrane", "positive-unlabelled", "morphometry", "reproducibility", "mic-hackathon-3"]
+dependencies = ["numpy", "scipy", "matplotlib", "scikit-image", "jsonschema"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["slow: integration checks taking more than a few seconds"]

@@ -1,0 +1,97 @@
+1
+00:00:00,000 --> 00:00:04,500
+This nanoscale band separates air from blood
+in the human lung: the alveolar basement membrane.
+
+2
+00:00:04,500 --> 00:00:09,500
+Across forty-six TEM frames and seven 3D slices
+from one specimen, we segment and measure it
+
+3
+00:00:09,500 --> 00:00:14,000
+from partial brush strokes—where unpainted
+tissue means unknown, not background.
+
+4
+00:00:14,000 --> 00:00:18,500
+Score a model against those strokes
+and it copies the brush.
+
+5
+00:00:18,500 --> 00:00:25,500
+In our pilot, changing only brush width shifted
+apparent membrane width by eleven nanometres,
+
+6
+00:00:25,500 --> 00:00:32,000
+over twice our limit. So we add harder tests:
+collagen decoys and inserted tissue gaps.
+
+7
+00:00:32,000 --> 00:00:37,000
+Our first nine neural models failed identically.
+Given only empty airspace as negative,
+
+8
+00:00:37,000 --> 00:00:44,000
+they learned tissue versus airspace—firing on
+ninety-nine percent of decoys
+
+9
+00:00:44,000 --> 00:00:49,500
+and bridging most inserted gaps.
+A classical ridge filter found almost nothing.
+
+10
+00:00:49,500 --> 00:00:58,000
+Yet local orientation still ranked true
+membrane high, pointing to negative supervision.
+
+11
+00:00:58,000 --> 00:01:05,000
+So our primary model uses positive–unlabelled
+learning—honouring unpainted tissue as
+
+12
+00:01:05,000 --> 00:01:10,500
+unknown—on DINOv2 with low-rank adapters
+and high-resolution skips.
+
+13
+00:01:10,500 --> 00:01:16,500
+Against our calibrated baseline, it reaches
+F1 at 50 nm 0.83 with 0.2% decoy errors
+
+14
+00:01:16,500 --> 00:01:22,000
+and none on collagen—clearing our gap bar
+where dense-background training fails.
+
+15
+00:01:22,000 --> 00:01:27,500
+Per-slice DINOv2 hit F1 at 50 nm 0.24.
+Shuffling reduced continuity.
+
+16
+00:01:27,500 --> 00:01:32,500
+Our slab gate rejected model and brush ramps,
+leaving invariance unresolved.
+
+17
+00:01:32,500 --> 00:01:37,500
+Dev checks match 3D brush: 53.4 vs 52.8 nm,
+
+18
+00:01:37,500 --> 00:01:42,000
+with confounder-weak archetypes.
+
+19
+00:01:42,000 --> 00:01:48,000
+One human specimen and development splits—so treat
+this as a transparent method, not a clinical finding.
+
+20
+00:01:48,000 --> 00:01:53,000
+Our exported pipeline, controls and failure
+modes are open to replay.

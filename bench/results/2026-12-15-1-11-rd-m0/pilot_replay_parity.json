@@ -1,0 +1,188 @@
+{
+  "all_match": true,
+  "command": "~/.venvs/mic_toolcards/bin/python scripts/bm_1_11_m0_freeze.py",
+  "date_jst": "2026-12-15",
+  "frozen_code_sha256": {
+    "all_match": true,
+    "files": {
+      "scripts/mic_1_11_eval.py": {
+        "actual": "5427d05fbeaa140933468933075075ba65242d106697a7e54eae99b6362cfe2e",
+        "expected": "5427d05fbeaa140933468933075075ba65242d106697a7e54eae99b6362cfe2e",
+        "match": true
+      },
+      "scripts/mic_1_11_nonai_benchmark.py": {
+        "actual": "4e418deca22a8ecea953b01d02562c5536d3c0f7cfb27b7de19e88ed86d7a66f",
+        "expected": "4e418deca22a8ecea953b01d02562c5536d3c0f7cfb27b7de19e88ed86d7a66f",
+        "match": true
+      },
+      "scripts/mic_bio_loss_registry.py": {
+        "actual": "a57009d95ace2657913e72e0362bcc12ef3eb122dd24961173d4b807e2ddd3db",
+        "expected": "a57009d95ace2657913e72e0362bcc12ef3eb122dd24961173d4b807e2ddd3db",
+        "match": true
+      },
+      "scripts/pilot_1_11_cli.py": {
+        "actual": "3abe64b29835b7041ac8b79673bbda717e70b656cb3ef6050614f766f7655456",
+        "expected": "3abe64b29835b7041ac8b79673bbda717e70b656cb3ef6050614f766f7655456",
+        "match": true
+      },
+      "src/mic_agent/pilot_1_11/__init__.py": {
+        "actual": "839bad7cb1d79351b2c5003989d178160703040fd430e3188c49fff7a3115d40",
+        "expected": "839bad7cb1d79351b2c5003989d178160703040fd430e3188c49fff7a3115d40",
+        "match": true
+      },
+      "src/mic_agent/pilot_1_11/baselines.py": {
+        "actual": "acc2f1dec5b1b6f26e9501685e2d4309c1482a6feb747eb1c8c646303096fe93",
+        "expected": "acc2f1dec5b1b6f26e9501685e2d4309c1482a6feb747eb1c8c646303096fe93",
+        "match": true
+      },
+      "src/mic_agent/pilot_1_11/blind_packet.py": {
+        "actual": "71d75c9cb73a16df43d28f32eb6a8a548690f8f3390e44bd32c366d4a913e7ff",
+        "expected": "71d75c9cb73a16df43d28f32eb6a8a548690f8f3390e44bd32c366d4a913e7ff",
+        "match": true
+      },
+      "src/mic_agent/pilot_1_11/calibration.py": {
+        "actual": "cf41c7adfd18e528599dfe5c3915b2c321320c67ffda251d821f1a02bd25f6f4",
+        "expected": "cf41c7adfd18e528599dfe5c3915b2c321320c67ffda251d821f1a02bd25f6f4",
+        "match": true
+      },
+      "src/mic_agent/pilot_1_11/dual_rail_dp.py": {
+        "actual": "7de57c146a379ff9a47aad5505daf5f94db0a82a55755344ebf15b851ea18f09",
+        "expected": "7de57c146a379ff9a47aad5505daf5f94db0a82a55755344ebf15b851ea18f09",
+        "match": true
+      },
+      "src/mic_agent/pilot_1_11/phantoms.py": {
+        "actual": "9092c3b7aeb4b40c3abd6d50dec9db32016bc1d308b22afd372e5a1d58f6553e",
+        "expected": "9092c3b7aeb4b40c3abd6d50dec9db32016bc1d308b22afd372e5a1d58f6553e",
+        "match": true
+      },
+      "src/mic_agent/pilot_1_11/pipeline.py": {
+        "actual": "36624fc8dfedd3dec249ea220f34a1941d6c0299871cd13a4bcfea213e379857",
+        "expected": "36624fc8dfedd3dec249ea220f34a1941d6c0299871cd13a4bcfea213e379857",
+        "match": true
+      },
+      "src/mic_agent/pilot_1_11/q9_diagnostics.py": {
+        "actual": "27d5959dbb4373f4e32586abe744ed4a76e333fb9f777dfbf64a32fa23d5a811",
+        "expected": "27d5959dbb4373f4e32586abe744ed4a76e333fb9f777dfbf64a32fa23d5a811",
+        "match": true
+      },
+      "src/mic_agent/pilot_1_11/sbfsem_band.py": {
+        "actual": "f359a54f0deabd50b95edc5ce4b0267958104265cef01abd2b414cdad86555a3",
+        "expected": "f359a54f0deabd50b95edc5ce4b0267958104265cef01abd2b414cdad86555a3",
+        "match": true
+      },
+      "src/mic_agent/pilot_1_11/strokes.py": {
+        "actual": "f421932d1ca52d91088f2e06cfda91df51c7185e320e047603750b3bf0a17c5d",
+        "expected": "f421932d1ca52d91088f2e06cfda91df51c7185e320e047603750b3bf0a17c5d",
+        "match": true
+      }
+    },
+    "missing_files": [],
+    "n_files": 14,
+    "pin_sources": {
+      "code_sha256": "bench/results/2026-12-15-pilot-1-11-dev/scoring_manifest.json",
+      "script_sha256": [
+        "bench/results/2026-12-15-bio-handoff-v2r2/summary_1_11_nonai.json",
+        "bench/results/2026-12-15-bio-handoff-v2r2/loss_phantom_benchmark.json"
+      ]
+    },
+    "reference_files": {
+      "bench/results/2026-12-15-bio-handoff-v2r2/loss_phantom_benchmark.json": {
+        "actual": "59fcd50d3a2b4a94421db765590363cc28974ebff94a8eae5a26edd02e65bba6",
+        "expected": "59fcd50d3a2b4a94421db765590363cc28974ebff94a8eae5a26edd02e65bba6",
+        "match": true
+      },
+      "bench/results/2026-12-15-bio-handoff-v2r2/summary_1_11_nonai.json": {
+        "actual": "ce35de00d687873c23c07e2748ee7ef297d823410786b916f25a94d25ec11b04",
+        "expected": "ce35de00d687873c23c07e2748ee7ef297d823410786b916f25a94d25ec11b04",
+        "match": true
+      },
+      "bench/results/2026-12-15-pilot-1-11-dev/scoring_manifest.json": {
+        "actual": "ed3076d145e35913af491fcb5a93540813e5c7efb19fb2061cb847b8b3e92e66",
+        "expected": "ed3076d145e35913af491fcb5a93540813e5c7efb19fb2061cb847b8b3e92e66",
+        "match": true
+      }
+    },
+    "script_constants_match_pins": true,
+    "unpinned_files": []
+  },
+  "frozen_eval_sha256": {
+    "actual": "5427d05fbeaa140933468933075075ba65242d106697a7e54eae99b6362cfe2e",
+    "expected": "5427d05fbeaa140933468933075075ba65242d106697a7e54eae99b6362cfe2e",
+    "match": true,
+    "path": "scripts/mic_1_11_eval.py"
+  },
+  "frozen_paths_git_diff_empty": {
+    "command": "git status --porcelain --untracked-files=all -- <paths>",
+    "empty": true,
+    "git_ok": true,
+    "paths": [
+      "scripts/mic_1_11_eval.py",
+      "scripts/mic_bio_loss_registry.py",
+      "scripts/mic_1_11_nonai_benchmark.py",
+      "scripts/pilot_1_11_cli.py",
+      "src/mic_agent/pilot_1_11/"
+    ]
+  },
+  "frozen_script_sha256": {
+    "scripts/mic_1_11_nonai_benchmark.py": {
+      "actual": "4e418deca22a8ecea953b01d02562c5536d3c0f7cfb27b7de19e88ed86d7a66f",
+      "expected": "4e418deca22a8ecea953b01d02562c5536d3c0f7cfb27b7de19e88ed86d7a66f",
+      "match": true
+    },
+    "scripts/mic_bio_loss_registry.py": {
+      "actual": "a57009d95ace2657913e72e0362bcc12ef3eb122dd24961173d4b807e2ddd3db",
+      "expected": "a57009d95ace2657913e72e0362bcc12ef3eb122dd24961173d4b807e2ddd3db",
+      "match": true
+    }
+  },
+  "git_base_commit": "033fcadaf0423d56d1d9a424e0fa52dc16103df1",
+  "release_integrity": {
+    "blind_manifest_1_11_salted_sha256": "0c0c76df781ba38dfd490b7f573f08dbb80bd2baf957116e7c3098a8b591e6af",
+    "function": "mic_agent.pilot_audit_checks.verify_1_11_release_integrity",
+    "n_items": 10,
+    "predictions_1_11_sha256": "1e7de5534a4ea0f37350e511d3677943c534b81208614abf2fed2e954fb29043",
+    "seal": "bench/results/2026-12-15-pilot-1-11-dev/blind_seal.json",
+    "verified": true
+  },
+  "replay_check": {
+    "compared": {
+      "blind_manifest_1_11_salted_sha256": true,
+      "predictions_1_11_sha256": true,
+      "summary_metrics_sha256": true
+    },
+    "match": true,
+    "n_compared": 3,
+    "n_true": 3,
+    "note": "read from the stored replay (not re-run here; re-running would overwrite the pilot run folder)",
+    "source": "runs/pilot_1_19_1_11/track_b_1_11/replay_check.json"
+  },
+  "schema_version": "1_11_rd_m0_pilot_replay_parity/v1",
+  "tissue_pixels_note": "parity reads stored JSON results and script bytes only; no image is opened",
+  "tissue_pixels_read": 0,
+  "v2r2_nonai_parity": {
+    "actual": {
+      "brush_shift_39_nm": 5.26,
+      "brush_shift_46_nm": 10.99,
+      "mean_shifted_null_fp_pct": 50.22,
+      "pooled_shifted_null_fp_pct": 51.07,
+      "window_roc_auc": 0.8688
+    },
+    "expected": {
+      "brush_shift_39_nm": 5.26,
+      "brush_shift_46_nm": 10.99,
+      "mean_shifted_null_fp_pct": 50.22,
+      "pooled_shifted_null_fp_pct": 51.07,
+      "window_roc_auc": 0.8688
+    },
+    "match": true,
+    "script_sha256": "4e418deca22a8ecea953b01d02562c5536d3c0f7cfb27b7de19e88ed86d7a66f",
+    "source": "bench/results/2026-12-15-bio-handoff-v2r2/summary_1_11_nonai.json",
+    "widths_nm": [
+      44,
+      65,
+      90,
+      120,
+      144
+    ]
+  }
+}
