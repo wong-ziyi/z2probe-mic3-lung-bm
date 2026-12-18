@@ -95,7 +95,9 @@ FROZEN_LOGIT_THRESHOLDS = {'tem': 4.32604325, 'sbfsem': 3.127776}
 THRESHOLD_SOURCES = {'tem': 'DEC-41c frozen C2 12-checkpoint ensemble logit cutoff',
                      'sbfsem': 'RD-M3 Part B frozen VFM_nnPU_L8 logit cutoff'}
 LOW_MAG_OOD_PX_NM = 7.35
-IMAGE_SUFFIXES = ('.png', '.tif', '.tiff')
+IMAGE_SUFFIXES = ('.png', '.tif', '.tiff', '.nxs')
+NXS_IMAGE_DATASET = 'entry1/measurement/event1/image1/image_2d/real'
+NXS_ANNOTATION_SUFFIXES = ('_basallamina', '_basalamina')
 ATTRIBUTION = 'Os80_IIb (CC-BY-4.0, Charite & HU Berlin)'
 CLAIM_NOTES = ('apparent 2D width only (apparent in-plane width per SBF-SEM slice); never physical thickness truth',
                'hotspots are ranked candidates for visual review; grazing / low-contrast sites are abstentions, never '
@@ -359,10 +361,89 @@ def _imread_any(path: Path) -> np.ndarray:
     raise RuntimeError(f'cannot read image {path.name}: ' + '; '.join(errors))
 
 
+def _is_nxs_annotation(path: Path) -> bool:
+    """True for NOMAD ``*_Basallamina.nxs`` / ``*_Basalamina.nxs`` manual annotation masks."""
+    p = Path(path)
+    return p.suffix.lower() == '.nxs' and any(p.stem.lower().endswith(s) for s in NXS_ANNOTATION_SUFFIXES)
+
+
+def _read_nxs_gray(path: Path) -> np.ndarray:
+    """Read a 2D micrograph from a NOMAD NeXus HDF5 ``.nxs`` file (lazy ``h5py`` import)."""
+    path = Path(path)
+    if _is_nxs_annotation(path):
+        raise ValueError(f'{path.name}: looks like a NOMAD annotation mask (*_Basal[l]amina.nxs), not a micrograph')
+    try:
+        import h5py
+    except ImportError as exc:
+        raise RuntimeError(f'reading .nxs files ({path.name}) requires h5py; install it with `pip install h5py` '
+                           'or convert to .tif / .png') from exc
+    try:
+        with h5py.File(path, 'r') as f:
+            if NXS_IMAGE_DATASET not in f:
+                found: list[str] = []
+
+                def _collect(name: str, obj: Any) -> None:
+                    if isinstance(obj, h5py.Dataset) and len(found) < 8:
+                        found.append(name)
+
+                f.visititems(_collect)
+                raise KeyError(f'{path.name}: missing dataset {NXS_IMAGE_DATASET!r} (found: {found})')
+            arr = np.asarray(f[NXS_IMAGE_DATASET])
+    except (KeyError, ValueError):
+        raise
+    except OSError as exc:
+        raise RuntimeError(f'cannot read NeXus/HDF5 file {path.name}: {exc}') from exc
+    if arr.size == 0:
+        raise ValueError(f'{path.name}: dataset {NXS_IMAGE_DATASET!r} is empty')
+    if arr.dtype.kind not in ('u', 'i', 'f'):
+        raise ValueError(f'{path.name}: unsupported NeXus dataset dtype {arr.dtype}')
+    while arr.ndim > 2 and 1 in arr.shape:
+        arr = np.squeeze(arr, axis=arr.shape.index(1))
+    if arr.ndim != 2:
+        raise ValueError(f'{path.name}: expected a 2D micrograph at {NXS_IMAGE_DATASET!r}, got shape {arr.shape}')
+    return to_luminance(arr)
+
+
+def _read_tiff_frames(path: Path) -> tuple[list[np.ndarray], bool]:
+    """Read a 2D TIFF or a 3D multi-page ``(Z, H, W)`` grayscale TIFF stack using ``tifffile`` metadata first."""
+    path = Path(path)
+    try:
+        import tifffile
+        with tifffile.TiffFile(str(path)) as tf:
+            series = tf.series[0] if tf.series else None
+            axes = (series.axes or '').upper() if series is not None else ''
+            n_pages = len(tf.pages)
+            arr = np.asarray(series.asarray() if series is not None else tf.asarray())
+    except Exception as tiff_exc:                                        # noqa: BLE001 - single-frame fallback
+        try:
+            return [to_luminance(_imread_any(path))], False
+        except Exception as exc:                                         # noqa: BLE001
+            raise RuntimeError(f'cannot read TIFF {path.name}: tifffile: {tiff_exc}; fallback: {exc}') from exc
+    if arr.ndim == 2:
+        return [to_luminance(arr)], False
+    if arr.ndim == 3:
+        if 'S' in axes:
+            s_idx = axes.index('S')
+            if s_idx != 2:
+                arr = np.moveaxis(arr, s_idx, 2)
+            return [to_luminance(arr)], False
+        if any(ax in axes for ax in ('Z', 'I', 'Q', 'T', 'C')) or n_pages > 1:
+            if arr.shape[0] == 1 and n_pages == 1:
+                return [to_luminance(arr[0])], False
+            return [to_luminance(arr[z]) for z in range(arr.shape[0])], True
+        if arr.shape[2] in (2, 3, 4):
+            return [to_luminance(arr)], False
+        return [to_luminance(arr[z]) for z in range(arr.shape[0])], True
+    raise ValueError(f'{path.name}: unsupported {arr.ndim}D TIFF layout {arr.shape} (axes={axes!r}); '
+                     'pass a 2D grey/RGB image or a 3D (Z, H, W) greyscale stack')
+
+
 def read_image_gray(path: Path) -> np.ndarray:
-    """One ``.png`` / ``.tif`` / ``.tiff`` (or ``.npy``) image as 2D float32 luminance on its native grid."""
+    """One ``.png`` / ``.tif`` / ``.tiff`` / ``.nxs`` (or ``.npy``) image as 2D float32 luminance on its native grid."""
     path = Path(path)
     suffix = path.suffix.lower()
+    if suffix == '.nxs':
+        return _read_nxs_gray(path)
     if suffix == '.npy':
         return to_luminance(np.load(path, allow_pickle=False))
     arr = read_png_stdlib(path) if suffix == '.png' else None
@@ -371,11 +452,37 @@ def read_image_gray(path: Path) -> np.ndarray:
     return to_luminance(arr)
 
 
+def read_image_frames(path: Path) -> tuple[list[np.ndarray], bool]:
+    """Load one file as ``([frame_0, ...], is_volume)``; supports 2D images and 3D ``(Z, H, W)`` TIFF/NPY stacks."""
+    path = Path(path)
+    suffix = path.suffix.lower()
+    if suffix == '.nxs':
+        return [_read_nxs_gray(path)], False
+    if suffix == '.png':
+        return [read_image_gray(path)], False
+    if suffix in ('.tif', '.tiff'):
+        return _read_tiff_frames(path)
+    if suffix == '.npy':
+        arr = np.load(path, allow_pickle=False)
+        if arr.ndim == 2 or (arr.ndim == 3 and arr.shape[2] in (2, 3, 4)):
+            return [to_luminance(arr)], False
+        if arr.ndim == 3:
+            if arr.shape[0] == 1:
+                return [to_luminance(arr[0])], False
+            return [to_luminance(arr[z]) for z in range(arr.shape[0])], True
+        raise ValueError(f'{path.name}: expected 2D image or 3D (Z, H, W) stack, got shape {arr.shape}')
+    return [read_image_gray(path)], False
+
+
 def list_slice_images(folder: Path) -> list[Path]:
-    """Lexicographically sorted ``*.tif`` / ``*.tiff`` / ``*.png`` files of a slice folder."""
-    files = sorted((p for p in Path(folder).iterdir() if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES),
-                   key=lambda p: p.name)
+    """Lexicographically sorted ``*.tif`` / ``*.tiff`` / ``*.png`` / ``*.nxs`` micrographs of a slice folder
+    (NOMAD ``*_Basallamina.nxs`` / ``*_Basalamina.nxs`` annotation masks are excluded)."""
+    candidates = [p for p in Path(folder).iterdir() if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES]
+    files = sorted((p for p in candidates if not _is_nxs_annotation(p)), key=lambda p: p.name)
     if not files:
+        if candidates:
+            raise FileNotFoundError(f'no raw micrograph in {Path(folder).name} '
+                                    '(NOMAD *_Basal[l]amina.nxs annotation masks are skipped)')
         raise FileNotFoundError(f'no {" / ".join(IMAGE_SUFFIXES)} image in {Path(folder).name}')
     stems = [p.stem for p in files]
     if len(set(stems)) != len(stems):
@@ -461,16 +568,18 @@ def load_prediction(path: Path, *, probs_input: bool = False, index: int | None 
     raise ValueError(f'--logits must be a .npy or .npz file (or a folder of them), got {path.name}')
 
 
-def prediction_stack_len(path: Path) -> int | None:
+def prediction_stack_len(path: Path, *, probs_input: bool = False) -> int | None:
     """Number of slices of a ``(Z, H, W)`` ``.npy`` / ``.npz`` prediction, ``None`` for a 2D one."""
     path = Path(path)
     if path.suffix.lower() == '.npy':
         a = np.load(path, mmap_mode='r', allow_pickle=False)
         return int(a.shape[0]) if a.ndim == 3 else None
     with np.load(path, allow_pickle=False) as z:
-        keys, _ = _npz_members(z, False)
-        a = z[keys[0]]
-        return int(a.shape[0]) if a.ndim == 3 else None
+        keys, _ = _npz_members(z, probs_input)
+        shapes = [z[k].shape for k in keys]
+        if len(set(shapes)) != 1:
+            raise ValueError(f'{path.name}: ensemble members disagree in shape ({shapes[:4]})')
+        return int(shapes[0][0]) if len(shapes[0]) == 3 else None
 
 
 def _slice_prediction_path(folder: Path, stem: str) -> Path:
@@ -524,11 +633,33 @@ class CheckpointEnsemble:
             pristine = VL.load_dinov2_base()
         except Exception as exc:                                         # noqa: BLE001 - any cache / config failure
             raise RuntimeError(f'offline {VL.VFM_BASE_ID} weights (revision {VL.VFM_BASE_REVISION}) are unavailable '
-                               f'in the local Hugging Face cache; nothing is downloaded here ({exc})') from exc
+                               f'in artifacts/weights/external/dinov2-base/ or the local Hugging Face cache; '
+                               f'run `python scripts/fetch_artifacts.py --tier eval` first ({exc})') from exc
+        self.backbone_source = getattr(pristine, '_mic_backbone_source', 'hf_cache')
         self.model = VL.Dinov2LoRASegmenter(stem_in_channels=1, backbone=pristine)
         self.states = [self._load_state(p) for p in self.paths]
         self.model.eval()
         self.model.to(self.device)
+
+    @staticmethod
+    def _remap_lora_keys(state: dict[str, Any], own: Mapping[str, Any]) -> dict[str, Any]:
+        """Bridge transformers 4.x (``attention.attention.{query,key,value}``) and 5.x (``attention.{q,k,v}_proj``)."""
+        pairs = (('.attention.q_proj.', '.attention.attention.query.'),
+                 ('.attention.k_proj.', '.attention.attention.key.'),
+                 ('.attention.v_proj.', '.attention.attention.value.'))
+        remapped: dict[str, Any] = {}
+        for k, v in state.items():
+            nk = k
+            if k not in own:
+                for a, b in pairs:
+                    if a in k and k.replace(a, b) in own:
+                        nk = k.replace(a, b)
+                        break
+                    if b in k and k.replace(b, a) in own:
+                        nk = k.replace(b, a)
+                        break
+            remapped[nk] = v
+        return remapped
 
     def _load_state(self, path: Path) -> dict[str, Any]:
         ck = self.torch.load(path, map_location='cpu', weights_only=True)
@@ -536,6 +667,7 @@ class CheckpointEnsemble:
         if not isinstance(state, dict) or not state:
             raise RuntimeError(f'{path.name}: checkpoint holds no state_dict')
         own = self.model.state_dict()
+        state = self._remap_lora_keys(state, own)
         unexpected = sorted(k for k in state if k not in own)
         missing = sorted(k for k in own if k not in state and (not k.startswith('backbone.') or '.lora_' in k))
         bad_shape = sorted(k for k in state if k in own and tuple(state[k].shape) != tuple(own[k].shape))
@@ -571,7 +703,8 @@ class CheckpointEnsemble:
         return {'mode': 'checkpoint', 'device': str(self.device), 'n_checkpoints': len(self.paths),
                 'checkpoints': [{'name': p.name, 'sha256': sha256_file(p)} for p in self.paths],
                 'backbone': {'model_id': self.VL.VFM_BASE_ID, 'revision': self.VL.VFM_BASE_REVISION,
-                             'licence': self.VL.VFM_BASE_LICENCE, 'local_files_only': True},
+                             'licence': self.VL.VFM_BASE_LICENCE, 'local_files_only': True,
+                             'source': self.backbone_source},
                 'target_px_nm': self.VL.TARGET_PX_NM, 'batch': INFERENCE_BATCH[self.modality],
                 'ensemble': 'mean float32 logit over the checkpoints (Hann sliding window, native grid)'}
 
@@ -1510,7 +1643,8 @@ def sbfsem_3d_discontinuity_crosscheck(results: Sequence[Mapping[str, Any]], px_
                      'or break')
 
 
-def stack_summary(results: Sequence[Mapping[str, Any]], px_nm: float, modality: str) -> dict[str, Any]:
+def stack_summary(results: Sequence[Mapping[str, Any]], px_nm: float, modality: str,
+                  *, slice_order: str = 'lexicographic file name') -> dict[str, Any]:
     """Z-stack summary over the per-slice results: one row per slice, pooled apparent widths and, when every slice
     has the same shape, the inter-slice mask IoU (qualitative continuity QC only)."""
     rows = []
@@ -1536,7 +1670,7 @@ def stack_summary(results: Sequence[Mapping[str, Any]], px_nm: float, modality: 
     return {'schema': SCHEMA, 'schema_addendum': SCHEMA_ADDENDUM, 'modality': modality,
             'pixel_size_nm': float(px_nm), 'is_measurable_pitch': bool(float(px_nm) <= MEASURABLE_PITCH_PX_NM),
             'measurement_tier': measurement_tier(px_nm), 'n_slices': len(results),
-            'slice_order': 'lexicographic file name', 'per_slice': rows,
+            'slice_order': slice_order, 'per_slice': rows,
             'pooled': {'n_sites': len(pooled), 'tau_densa': _tau_block(pooled, 'tau_densa_nm', px_nm),
                        'tau_rail': _tau_block(pooled, 'tau_rail_nm', px_nm)},
             'inter_slice_mask_iou': iou,
@@ -1549,9 +1683,14 @@ def stack_summary(results: Sequence[Mapping[str, Any]], px_nm: float, modality: 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog='bm_1_11_predict_morphometry.py',
-        description='Basement-membrane segmentation and apparent-width morphometry for one micrograph or a slice '
-                    'folder (DEC-41e E1). Apparent 2D width only; never physical thickness truth (DEC-39).')
-    ap.add_argument('--image', required=True, help='input .tif / .png image, or a folder of slices')
+        description=(
+            'Segment the basement membrane and measure apparent in-plane width, '
+            'continuity and candidate interruptions in a micrograph or a folder '
+            'of slices. Measurements do not establish physical membrane thickness.'
+        ))
+    ap.add_argument('--image', required=True,
+                    help='input .nxs / .tif / .tiff / .png / .npy image, 3D (Z, H, W) TIFF/NPY stack, '
+                         'or a single-pitch folder of slices')
     ap.add_argument('--px-nm', required=True, type=float, help='pixel size in nm (e.g. 5.510343 or 7.0)')
     ap.add_argument('--modality', choices=MODALITIES, default='tem')
     ap.add_argument('--checkpoint', default=None, help='.pt checkpoint or a folder of *.pt (needs PyTorch)')
@@ -1559,7 +1698,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument('--probs-input', action='store_true', help='--logits holds probabilities, not logits')
     ap.add_argument('--threshold', type=float, default=None,
                     help='logit threshold (default: frozen cutoff of the modality)')
-    ap.add_argument('--archetype-model', default=None, help='eigenmodes_m5b.json for the archetype projection')
+    ap.add_argument('--archetype-model', default=None, help='optional JSON model for structural archetype projection')
     ap.add_argument('--frame-id', default=None, help='frame identifier (default: input stem)')
     ap.add_argument('--device', default='auto', help='auto / cpu / cuda (only with --checkpoint)')
     ap.add_argument('--max-sites', type=int, default=DEFAULT_MAX_SITES,
@@ -1582,10 +1721,26 @@ def run(image: str | os.PathLike, px_nm: float, out: str | os.PathLike, *, modal
     if int(max_sites) < 1:
         raise ValueError(f'--max-sites must be >= 1, got {max_sites!r}')
     image, out = Path(image), Path(out)
-    is_stack = image.is_dir()
-    files = list_slice_images(image) if is_stack else [image]
-    if not is_stack and not image.is_file():
-        raise FileNotFoundError(f'image {image.name} does not exist')
+    is_dir_stack = image.is_dir()
+    if is_dir_stack:
+        files = list_slice_images(image)
+        entries: list[tuple[Path, str, np.ndarray | None, str | None]] = [(p, p.stem, None, None) for p in files]
+        is_stack = True
+        slice_order = 'lexicographic file name'
+        vol_sha = None
+    else:
+        if not image.is_file():
+            raise FileNotFoundError(f'image {image.name} does not exist')
+        frames, is_volume = read_image_frames(image)
+        vol_sha = sha256_file(image)
+        if is_volume:
+            entries = [(image, f'slice_{z:04d}', img_z, vol_sha) for z, img_z in enumerate(frames)]
+            is_stack = True
+            slice_order = 'volume z-axis order'
+        else:
+            entries = [(image, image.stem, frames[0], vol_sha)]
+            is_stack = False
+            slice_order = 'lexicographic file name'
     arch = None
     arch_prov = None
     if archetype_model is not None:
@@ -1598,14 +1753,14 @@ def run(image: str | os.PathLike, px_nm: float, out: str | os.PathLike, *, modal
     if logit_path is not None:
         if logit_path.is_dir():
             if not is_stack:
-                raise ValueError('a --logits folder needs a slice folder as --image')
+                raise ValueError('a --logits folder needs a slice folder or 3D stack as --image')
             pred_prov = {'mode': 'precomputed', 'source': logit_path.name, 'layout': 'per-slice files'}
         else:
-            n_z = prediction_stack_len(logit_path)
-            if is_stack and n_z is not None and n_z != len(files):
-                raise ValueError(f'{logit_path.name} holds {n_z} slices but the folder holds {len(files)} images')
-            if is_stack and n_z is None and len(files) != 1:
-                raise ValueError('a slice folder needs a (Z, H, W) prediction or a --logits folder')
+            n_z = prediction_stack_len(logit_path, probs_input=probs_input)
+            if is_stack and n_z is not None and n_z != len(entries):
+                raise ValueError(f'{logit_path.name} holds {n_z} slices but the input holds {len(entries)} slices')
+            if is_stack and n_z is None and len(entries) != 1:
+                raise ValueError('a multi-slice input needs a (Z, H, W) prediction or a --logits folder')
             pred_prov = {'mode': 'precomputed', 'source': logit_path.name, 'sha256': sha256_file(logit_path),
                          'layout': '2D' if n_z is None else '(Z, H, W)'}
         pred_prov['probs_input'] = bool(probs_input)
@@ -1617,29 +1772,34 @@ def run(image: str | os.PathLike, px_nm: float, out: str | os.PathLike, *, modal
         pred_prov = ensemble.provenance()
 
     results = []
-    for i, path in enumerate(files):
-        fid = path.stem if (is_stack or frame_id is None) else str(frame_id)
+    for i, (path, stem, preloaded, pre_sha) in enumerate(entries):
+        fid = stem if (is_stack or frame_id is None) else str(frame_id)
         if is_stack and frame_id is not None:
-            fid = f'{frame_id}_{path.stem}'
-        img = read_image_gray(path)
+            fid = f'{frame_id}_{stem}'
+        img = read_image_gray(path) if preloaded is None else preloaded
         if ensemble is not None:
             pred = ensemble.predict(img, px_nm)
         elif logit_path.is_dir():
-            pred = load_prediction(_slice_prediction_path(logit_path, path.stem), probs_input=probs_input)
+            pred = load_prediction(_slice_prediction_path(logit_path, stem), probs_input=probs_input)
         else:
             pred = load_prediction(logit_path, probs_input=probs_input, index=i if is_stack else None)
         res = analyze_frame(img, px_nm, pred, modality=modality, threshold=threshold, frame_id=fid,
                             archetype_model=arch, max_sites=max_sites)
-        prov = {'image': {'name': path.name, 'sha256': sha256_file(path)}, 'prediction': pred_prov,
+        img_sha = pre_sha if pre_sha is not None else sha256_file(path)
+        prov = {'image': {'name': path.name, 'sha256': img_sha}, 'prediction': pred_prov,
                 'archetype_model': arch_prov, 'slice_index': i if is_stack else None}
-        res['morphometry'] = write_frame_outputs(res, out / path.stem if is_stack else out, prov)
+        res['morphometry'] = write_frame_outputs(res, out / stem if is_stack else out, prov)
         results.append(res)
 
     stack = None
     if is_stack:
-        stack = stack_summary(results, px_nm, modality)
-        stack['provenance'] = {'folder': image.name, 'prediction': pred_prov, 'archetype_model': arch_prov,
-                               'slices': [p.name for p in files]}
+        stack = stack_summary(results, px_nm, modality, slice_order=slice_order)
+        if is_dir_stack:
+            stack['provenance'] = {'folder': image.name, 'prediction': pred_prov, 'archetype_model': arch_prov,
+                                   'slices': [e[0].name for e in entries]}
+        else:
+            stack['provenance'] = {'file': image.name, 'sha256': vol_sha, 'prediction': pred_prov,
+                                   'archetype_model': arch_prov, 'slices': [e[1] for e in entries]}
         out.mkdir(parents=True, exist_ok=True)
         (out / 'morphometry_stack.json').write_text(
             json.dumps(S3.json_safe(stack), indent=1, allow_nan=False) + '\n', encoding='utf-8')

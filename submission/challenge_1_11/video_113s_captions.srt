@@ -52,69 +52,72 @@ calibrated U-Net to 0.852 and 0.830 for
 our two foundation models.
 
 12
-00:00:49,362 --> 00:00:53,562
+00:00:55,862 --> 00:00:57,662
 In 3D serial block-face data,
-volumetric networks collapsed.
 
 13
-00:00:53,882 --> 00:00:58,722
+00:00:57,962 --> 00:01:00,062
+volumetric networks collapsed.
+
+14
+00:01:00,382 --> 00:01:05,222
 Working slice by slice reached
 F1 0.423 on the labelled slice,
 
-14
-00:00:58,772 --> 00:01:07,102
+15
+00:01:05,272 --> 00:01:13,602
 and chaining slices with tiled SAM 2.1
 gave continuity IoU 0.545 on unlabelled
 
-15
-00:01:07,152 --> 00:01:09,542
+16
+00:01:13,652 --> 00:01:16,042
 slices, with fewer fragments.
 
-16
-00:01:09,703 --> 00:01:13,573
+17
+00:01:16,203 --> 00:01:20,073
 On native pixels, mask width
 barely agreed between the models,
 
-17
-00:01:13,623 --> 00:01:17,433
+18
+00:01:20,123 --> 00:01:23,933
 while the dark band's half-maximum
 width agreed at 0.880.
 
-18
-00:01:18,003 --> 00:01:22,343
+19
+00:01:24,503 --> 00:01:28,843
 Roughly seventy to eighty percent of
 candidate gaps appeared in only one of
 
-19
-00:01:22,393 --> 00:01:27,203
+20
+00:01:28,893 --> 00:01:33,703
 seven slices. In both imaging methods,
 bright shoulders weakened as outer peaks
 
-20
-00:01:27,253 --> 00:01:31,733
+21
+00:01:33,753 --> 00:01:38,233
 moved farther apart. Manual
 locations showed the same trend.
 
-21
-00:01:31,783 --> 00:01:35,393
+22
+00:01:38,283 --> 00:01:41,893
 The measures share a profile,
 so this is exploratory.
 
-22
-00:01:35,443 --> 00:01:40,843
+23
+00:01:41,943 --> 00:01:47,343
 Our six-tab viewer shows predictions
 on the 32 unannotated frames.
 
-23
-00:01:40,903 --> 00:01:45,653
+24
+00:01:47,403 --> 00:01:52,153
 A prototype lets experts correct
 predictions and resume training;
 
-24
-00:01:45,703 --> 00:01:48,413
+25
+00:01:52,203 --> 00:01:54,913
 measuring that benefit is future work.
 
-25
-00:01:48,463 --> 00:01:51,723
+26
+00:01:54,963 --> 00:01:58,223
 This is one human lung specimen
 and its development set.

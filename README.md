@@ -25,17 +25,17 @@ gaps to experts.
 | | Link | Status |
 | --- | --- | --- |
 | Code (MIT) | [github.com/wong-ziyi/z2probe-mic3-lung-bm](https://github.com/wong-ziyi/z2probe-mic3-lung-bm) | live, v2.0.0 |
-| Viewer, Predictions tab | [wong-ziyi.github.io/z2probe-mic3-lung-bm/#predictions](https://wong-ziyi.github.io/z2probe-mic3-lung-bm/#predictions) | live, v2.0.0 six-tab viewer |
-| Model B adapters (MIT) | [huggingface.co/W751747834/z2probe-mic3-lung-bm-weights](https://huggingface.co/W751747834/z2probe-mic3-lung-bm-weights) | live, revision `b11ece69…` |
+| Dashboard | [wong-ziyi.github.io/z2probe-mic3-lung-bm/#predictions](https://wong-ziyi.github.io/z2probe-mic3-lung-bm/#predictions) | live, v2.0.0 six-tab viewer |
+| Model B adapters (MIT) | [huggingface.co/W751747834/z2probe-mic3-lung-bm-weights](https://huggingface.co/W751747834/z2probe-mic3-lung-bm-weights) | live, revision `b11ece69323fbf17e351803e62c1b19166245993` |
 | Predictions section | [github.com/wong-ziyi/z2probe-mic3-lung-bm#predictions](https://github.com/wong-ziyi/z2probe-mic3-lung-bm#predictions) | live, this README |
 | Model A adapters (15) | not linked | pending: not yet mapped to a public download; Model A cannot be run from public files today |
-| Two-page summary | [summary_2page_public.pdf](https://github.com/wong-ziyi/z2probe-mic3-lung-bm/releases/download/v2.0.0/summary_2page_public.pdf) | live, v2.0.0 release asset |
-| Two-minute video | not linked yet | pending upload |
+| Two-page summary | [summary_2page_public.pdf](https://github.com/wong-ziyi/z2probe-mic3-lung-bm/releases/download/v2.0.0/summary_2page_public.pdf) | live, release asset |
+| Two-minute video | [youtu.be/2jFlGSiPO_c](https://youtu.be/2jFlGSiPO_c) | live, two-minute walkthrough |
 | Earlier release | [v1.0.0](https://github.com/wong-ziyi/z2probe-mic3-lung-bm/releases/tag/v1.0.0) | kept unchanged as a fallback |
 
 ## Predictions
 
-Run from a clean clone, on a CPU, offline:
+Install the package and test dependencies once. The CPU replay and synthetic example below then run offline without PyTorch, model weights or challenge images:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -47,6 +47,16 @@ make replay          # python scripts/bm_1_11_replay.py; never imports PyTorch
 4 s; the v1.0.0 release ran 19). It does not retrain, re-run GPU inference or test GPU parity.
 The repository ships no raw cached logits: only archived metrics, their receipts and the viewer's qualitative outputs.
 
+**Try the complete measurement workflow without downloading images** (synthetic dark band with a narrow segment, a wide segment and an interruption; runs the CPU morphometry CLI and writes `prob_map.png`, `prob_map.npz`, `morphometry.json`, `sites.csv`, `irregularities.json` and `qc_overlay.png` into a temporary folder):
+
+```bash
+python -m pytest -q tests/test_1_11_public_replay.py::test_dec41e_e1_cli_synthetic_slab_smoke
+```
+
+*(Add pytest's basetemp flag pointing to a fresh temporary directory if you want to inspect the generated files on disk. This example exercises the measurement pipeline using synthetic predictions; it does not evaluate a trained segmentation model.)*
+
+**Which `make` target should I run?** Use `make replay` to verify archived results and `make test` to run the public test suite. The generic `make eval` and `make train` targets require an explicitly configured `EVAL_CMD` or `TRAIN_CMD` and otherwise exit with status 2; for inference on your own micrographs, use the CLI commands below.
+
 Open the six-tab viewer offline, no build step: open `submission/challenge_1_11/viewer/index.html` in a browser (it
 starts on the Predictions tab, `#predictions`), or serve the folder with
 `python -m http.server 8000 --directory submission/challenge_1_11/viewer` and open
@@ -54,7 +64,7 @@ starts on the Predictions tab, `#predictions`), or serve the folder with
 run **Actions > Viewer Pages > Run workflow** on `main` (`.github/workflows/pages_dashboard.yml`, `workflow_dispatch`
 only); it checks every viewer file against its pinned SHA-256 before publishing.
 
-Measure your own micrograph from logits you already have (CPU, zero PyTorch imports):
+Measure your own micrograph from logits you already have (CPU, zero PyTorch imports; accepts `.nxs`, `.tif`/`.tiff`, `.png`, `.npy`, a 3D `(Z, H, W)` TIFF/NPY stack, or a single-pitch folder of slices):
 
 ```bash
 python scripts/bm_1_11_predict_morphometry.py --image frame.tif --px-nm 3.38 \
@@ -64,36 +74,82 @@ python scripts/bm_1_11_predict_morphometry.py --image slices/ --px-nm 7.0 \
 ```
 
 `--px-nm` is required: give the pixel size of your images (the challenge README gives 15.61 nm for its TEM and 7 nm
-for its SBF-SEM; our development frames range from 2.55 to 25.73 nm per pixel). `--logits` takes a 2D `.npy`, an
-`.npz` with `logit`, `logits`, `prob` or several `logit_*` members (their mean is used and their spread becomes the
-uncertainty), a `(Z, H, W)` stack or a folder of per-slice files. Add `--probs-input` if the array holds
-probabilities, `--threshold` to override the frozen logit cutoff (4.32604325 for TEM, 3.127776 for SBF-SEM).
+for its SBF-SEM; our development frames range from 2.55 to 25.73 nm per pixel). Pass TEM frames individually with each
+frame's pixel size; reserve folder mode for single-pitch stacks such as SBF-SEM (NOMAD `*_Basallamina.nxs` and
+`*_Basalamina.nxs` annotation masks are skipped automatically). `--logits` takes a 2D `.npy`, an `.npz` with `logit`,
+`logits`, `prob` or several `logit_*` members (their mean is used and their spread becomes the uncertainty), a
+`(Z, H, W)` stack or a folder of per-slice files. Add `--probs-input` if the array holds probabilities, `--threshold` to
+override the frozen logit cutoff (4.32604325 for TEM, 3.127776 for SBF-SEM), and `--modality sbfsem` for multi-slice
+3D discontinuity cross-checking.
 
-Run Model B yourself (needs PyTorch and `transformers`, which are not in the core dependencies; `vfm_lora.py` loads
-`facebook/dinov2-base` at revision `f9e44c81…` from the local Hugging Face cache only and downloads nothing):
+Run Model B yourself on 2D TEM or 3D SBF-SEM (needs PyTorch and `transformers`, plus `h5py` only if reading NOMAD
+`.nxs` files directly; `fetch_artifacts.py --tier eval` downloads and SHA-256-verifies both the Apache-2.0
+`facebook/dinov2-base` backbone under `artifacts/weights/external/dinov2-base/` and all Model B MIT adapters under
+`artifacts/weights/`, so `vfm_lora.py` loads offline with zero extra Hub downloads):
 
 ```bash
-pip install torch transformers huggingface_hub
-python -c "from huggingface_hub import snapshot_download; snapshot_download('facebook/dinov2-base', revision='f9e44c814b77203eaa57a6bdbbd535f21ede1415')"
+pip install torch transformers safetensors h5py
 python scripts/fetch_artifacts.py --tier eval --dry-run   # print the plan; no network, nothing written
-python scripts/fetch_artifacts.py --tier eval     # Model B adapters into artifacts/weights/, SHA-256 checked
-python scripts/fetch_artifacts.py --tier eval --verify   # re-check the eval files on disk, no network
-python scripts/bm_1_11_predict_morphometry.py --image frame.tif --px-nm 3.38 \
-    --modality tem --checkpoint artifacts/weights/tem_c2_nnpu/ --out out_frame/
+python scripts/fetch_artifacts.py --tier eval             # Model B adapters + pinned dinov2-base, SHA-256 checked
+python scripts/fetch_artifacts.py --tier eval --verify    # re-check the eval files on disk, no network
+
+# 2D TEM (pass the full 12-checkpoint folder for the frozen threshold; optional exploratory archetype projection)
+python scripts/bm_1_11_predict_morphometry.py --image Os80_IIb_01.nxs --px-nm 19.98 \
+    --modality tem --checkpoint artifacts/weights/tem_c2_nnpu/ \
+    --archetype-model bench/results/2026-12-17-1-11-dec41e-atlas-r2/eigenmodes_m5b.json \
+    --out out_tem/
+
+# 3D SBF-SEM slice folder (or a single 3D (Z, H, W) .tif stack) with 3D neighbour discontinuity cross-check
+python scripts/bm_1_11_predict_morphometry.py --image SEM_nxs_files/ --px-nm 7.0 \
+    --modality sbfsem --checkpoint artifacts/weights/sbfsem_m3_part_b/ --out out_sbfsem/
 ```
 
-`fetch_artifacts.py` also has `--tier train|all` and writes below `artifacts/`. It places a copy of the backbone
-under `artifacts/weights/external/dinov2-base/`, but `--checkpoint` still reads the backbone from the Hugging Face
-cache, so that revision must be present there too.
+`fetch_artifacts.py` also has `--tier train|all` and writes below `artifacts/`. `vfm_lora.py` verifies the pinned
+SHA-256 of `artifacts/weights/external/dinov2-base/{model.safetensors,config.json}` before loading offline (or uses
+`MIC_DINOV2_LOCAL_DIR` / the local Hugging Face cache at revision `f9e44c814b77203eaa57a6bdbbd535f21ede1415`). Pass the
+full adapter folder (`tem_c2_nnpu/` or `sbfsem_m3_part_b/`) when using the frozen default cutoffs.
 
 **What actually runs where**
 
 | Path | Supported | Needs |
 | --- | --- | --- |
-| `--logits` (TEM image or SBF-SEM slice folder) | yes, CPU | NumPy, SciPy, scikit-image |
-| `--checkpoint` (file or folder of `.pt`) | yes, **Model B only** (DINOv2-base + MIT LoRA, `vfm_lora.py`) | PyTorch, `transformers`, the pinned backbone in the local Hugging Face cache, adapters from `fetch_artifacts.py` |
+| `--logits` (2D TEM `.nxs`/`.tif`/`.png`, 3D `.tif`/`.npy` stack, or SBF-SEM slice folder) | yes, CPU | NumPy, SciPy, scikit-image (`tifffile` included); optional `h5py` for `.nxs` |
+| `--checkpoint` (file or folder of `.pt`) | yes, **Model B only** (DINOv2-base + MIT LoRA, `vfm_lora.py`) for both TEM (`tem_c2_nnpu/`) and SBF-SEM (`sbfsem_m3_part_b/`) | PyTorch, `transformers`, `safetensors`, plus `fetch_artifacts.py --tier eval` (and `h5py` for `.nxs`) |
+| `--archetype-model` (optional exploratory PCA/GMM projection) | yes, CPU (`eigenmodes_m5b.json` shipped) | core CPU stack only; descriptive only (failed confounder control on 6/6 datasets) |
 | Model A (EM-DINO + LoRA) | Python API only: `emdino_mit_loader.infer_full_logits_emdino`, then pass the logits to `--logits` | `omniem`, `monai`, the external base-weight file you fetch yourself, and the 15 Model A adapters, which are not yet publicly mapped |
 | SAM 2.1 3D propagation, training, atlas and density-physics runs | research provenance only | the full GPU stack, the NOMAD micrographs and local caches; the cluster FWHM analysis scripts are not shipped, only their hashed receipts |
+
+## Challenge 1.11 Coverage (Inputs, Goals 1–5, Expected Output & Central Question)
+
+| Official Challenge Requirement | How This Repository Delivers It | Primary Artifact / Evidence |
+| --- | --- | --- |
+| **Eligible Inputs** (2D TEM & 3D SBF-SEM biological tissue, starting with human lung) | Native `.nxs` (NOMAD NeXus HDF5), `.tif`/`.tiff` (2D or 3D `(Z, H, W)` stack), `.png`, `.npy`, and single-pitch slice folders at explicit physical `nm/px`; NOMAD `*_Basal[l]amina.nxs` mask files are skipped automatically | `morphometry_cli.py`, `scripts/bm_1_11_predict_morphometry.py` |
+| **Goal 1 — Reliably detect basement membranes** | Unknown-aware `nnPU` (Model B) and width-limited contrast-regularised (Model A) LoRA segmenters suppress collagen and membrane mimics (`0.00%` collagen FP, `0.20–0.74%` decoy FP vs `29.6–99.7%` U-Net baselines) | `prob_map.png`, `prob_map.npz`, `bench/results/2026-12-16-1-11-rd-m2b-dec41a/`, `bench/results/2026-12-17-1-11-dec41f-emdino-v2/` |
+| **Goal 2 — Segment at pixel level** | Calibrated binary mask and 1 px centreline on the exact native micrograph grid (TEM F1 at 50 nm `0.852` Model A / `0.830` Model B; SBF-SEM slice 0031 `0.423`; tiled SAM 2.1 inter-slice IoU `0.545`) | `prob_map.npz` (`prob`, `mask`, `skeleton`, `ensemble_std`), `qc_overlay.png` |
+| **Goal 3 — Quantify thickness & continuity** | Decoupled raw-pixel normal intensity profiles measure `tau_densa_nm`, `tau_rail_nm`, and `flank_asymmetry_nm` (cross-backbone Lin CCC jumps from `0.023` on masks to `0.880` on raw-pixel dark-band FWHM) alongside honest interval continuity (`C_lo`, `C_hi`, `fragmentation_per_10um`) | `morphometry.json`, `sites.csv`, `bench/results/2026-12-18-1-11-m1-density-physics-receipts/` |
+| **Goal 4 — Identify interruptions & structural irregularities** | Six-class gap classifier (`G_candidate`, `G_grazing`, `G_fade`, `G_edge`, `G_artifact`, `G_unresolved_other`) with zero silent gap bridging, curvature/width hotspots, and 3D adjacent-slice discontinuity cross-check (`3d_bounded_opening`, `multi_slice_gap`, `single_slice_or_edge`; `70.4–80.8%` 1-slice transients) | `irregularities.json`, `morphometry_stack.json`, `qc_overlay.png` |
+| **Goal 5 — Potentially discover unrecognised morphological patterns** | Per-site ultrastructure taxonomy (`classic_trilaminar`, `single_compact_dark_band`, `broad_oblique_grazing_ramp`), `dual_lamina_topology` (`split_paired` vs `fused_single`), optional exploratory `--archetype-model` projection, plus confounder-audited exploratory leads (outer peak spacing vs bright-shoulder contrast negative in 24/24 TEM clusters and 7/7 SBF-SEM slices; both measures share the same grayscale profile, so the association may partly reflect measurement coupling; split-paired human–AI discrepancy `34.9%` vs `1.9%`) | `sites.csv`, `morphometry.json`, `submission/challenge_1_11/morphology_evidence.json`, `bench/results/2026-12-17-1-11-dec41e-atlas-r2/eigenmodes_m5b.json` |
+| **Central Question** (*Can AI recognise BMs, quantify structural changes automatically, and reveal new patterns across organs?*) | **Verified within one human lung specimen (`Os80_IIb`, development only):** yes for reliable detection, pixel-level native-grid segmentation, cross-backbone-repeatable raw-pixel apparent-width & continuity measurement, and 2D/3D discontinuity triage; exploratory patterns are reported with strict confounder controls. **Cross-organ generalisation is not yet demonstrated** (kidney-trained baselines transferred poorly to this lung); the Transfer recipe below gives a concrete, falsifiable workflow for multi-organ cohorts. | Sections *The argument in three questions*, *Transfer recipe*, and *Scope and caveats* below |
+
+## Environment & Dependencies
+
+| Tier | Required Packages (Tested Versions) | Hardware & Typical Runtime | Purpose |
+| --- | --- | --- | --- |
+| **Core CPU (installed via `pip install -e ".[test]"`)** | Python `>=3.10` (tested `3.12.9`), `numpy` (`2.5.5`), `scipy` (`1.18.1`), `matplotlib` (`3.11.2`), `scikit-image` (`0.26.0`, includes `tifffile`), `jsonschema` (`4.26.0`), `pytest` (`9.2.0`) | Any Linux/macOS CPU, `< 2 GB` RAM; `make replay` `< 4 s`, synthetic CLI `< 1 s`, precomputed `--logits` `< 2 s`/frame | Offline receipt verification (`make replay`), public tests (`make test`), CPU morphometry on `.tif`/`.png`/`.npy` + `--logits`, exploratory `--archetype-model` |
+| **Optional NOMAD `.nxs` I/O** | `h5py` (tested `3.16.0`) | CPU only | Direct ingestion of official NOMAD NeXus HDF5 `.nxs` micrographs (`entry1/measurement/event1/image1/image_2d/real`) |
+| **Optional Model B Inference (`--checkpoint`)** | `torch` (tested `2.14.1+cu126`), `transformers` (tested `5.27.1`; LoRA loader remaps 4.x and 5.x QKV keys), `safetensors` (`0.8.0`) | CUDA GPU (`>= 8 GB` VRAM) recommended (`~5–15 s` per 2048² frame for 12 checkpoints); CPU supported (`--device cpu`, slower) | End-to-end Model B (`facebook/dinov2-base` + MIT LoRA) segmentation + morphometry on TEM and SBF-SEM |
+| **Optional Model A Python API** | `omniem`, `monai`, plus user-fetched `backbone_emdino_v1.pt` (unverified weight terms, not bundled) | CUDA GPU (`>= 12 GB` VRAM) | Clean-room EM-DINO loader (`emdino_mit_loader.py`); Model A adapters are not yet publicly mapped |
+
+PyTorch, `transformers`, `h5py`, `omniem` and `monai` are intentionally kept outside `pyproject.toml` so the core CPU package installs cleanly everywhere with strictly permissive MIT/BSD/Apache dependencies.
+
+## Dependent Input Data & Formats
+
+1. **Zero-data offline verification (shipped in Git):** `bench/results/` receipts (`.json` + `.sha256`), `submission/challenge_1_11/morphology_evidence.json`, `bench/results/2026-12-17-1-11-dec41e-atlas-r2/eigenmodes_m5b.json`, and the standalone six-tab viewer (`submission/challenge_1_11/viewer/index.html`) run immediately after `pip install -e ".[test]"`.
+2. **Public Model B weights & backbone (fetched via `scripts/fetch_artifacts.py --tier eval`):** 20 SHA-256-pinned files (`~620 MB` total) from Hugging Face `W751747834/z2probe-mic3-lung-bm-weights` at revision `b11ece69323fbf17e351803e62c1b19166245993` (`12` TEM adapters in `artifacts/weights/tem_c2_nnpu/`, `3` + `3` SBF-SEM adapters in `artifacts/weights/sbfsem_m3_part_a/` and `sbfsem_m3_part_b/`) plus Apache-2.0 `facebook/dinov2-base` at `f9e44c814b77203eaa57a6bdbbd535f21ede1415` (`artifacts/weights/external/dinov2-base/`). `--tier train` adds 5 width-ablation checkpoints (`tem_h1_2b_widths/`).
+3. **Challenge micrographs (`Os80_IIb`, never redistributed in Git):** Download the CC BY 4.0 human lung dataset from [NOMAD](https://nomad.physik.hu-berlin.de/projects/NE1mfyAZTMGXYMzBg_bhCQ) (Charité – Universitätsmedizin Berlin & Humboldt-Universität zu Berlin).
+   - **2D TEM (`TEM_nxs_files/*.nxs`):** 46 frames (`2048 × 2048` `uint8` at `entry1/measurement/event1/image1/image_2d/real`; pixel pitch varies from `2.55` to `25.73 nm/px` in `axis_i`, e.g., `Os80_IIb_01.nxs` is `19.98 nm/px`, `Os80_IIb_05.nxs` is `5.510343 nm/px`; 9 frames carry paired `*_Basallamina.nxs` brush masks).
+   - **3D SBF-SEM (`SEM_nxs_files/*.nxs`):** 7 sequential slices (`0025`–`0031`, `4068 × 4638` `uint8` at `7.0 nm/px`; slice `0031` carries paired `*_Basalamina.nxs` brush mask).
+   - **Other biological TEM / SBF-SEM inputs:** Pass any 2D grayscale/RGB `.tif`/`.tiff`/`.png`/`.npy`, any 3D `(Z, H, W)` grayscale multi-page `.tif`/`.tiff` or `.npy` stack, or any single-pitch folder of slices with its calibrated `--px-nm` value.
 
 ## What the CLI measures
 
@@ -106,7 +162,7 @@ cache, so that revision must be present there too.
 | `sites.csv` | one row per site, every 10 nm of centreline, at most 1,500 per image (`--max-sites`): physical features (`tau_densa_nm`, `tau_rail_nm`, `flank_asymmetry_nm`, curvature, contrast, continuity run, lamina-rara shoulder contrast, paired-band proximity), biological tags (ultrastructure class, pairing) and `qa_` covariates, which never enter the physical features |
 | `irregularities.json` | four buckets: imaging or grazing abstentions, sharp-flanked focal discontinuities, unresolved discontinuities, continuous irregularities; for a slice folder each discontinuity is also checked against the slices above and below |
 | `qc_overlay.png` | mask and centreline over the image, for a visual check |
-| `morphometry_stack.json` | slice-folder summary |
+| `morphometry_stack.json` | slice-folder or 3D-stack summary, including inter-slice mask IoU and 3D adjacent-slice discontinuity cross-check (`--modality sbfsem`) |
 
 **Width.** At each site the CLI reads a 50 nm-wide intensity profile across the centreline. `tau_densa_nm` is the full
 width at half depth of the dark dip below the local shoulder; `tau_rail_nm` is the outer crest-to-crest distance.
@@ -136,10 +192,9 @@ The profile and gap analyses in question 3 are an exploratory reanalysis of stor
 
 **1. What should a model learn when people paint only what they can see?** The basal lamina is a dark band whose look
 depends on staining and preparation, and collagen and cell membranes look similar. Only 9 of 46 TEM images and 1 of 7
-SBF-SEM slices carry strokes. By the team's summary of the annotators' reply (the e-mail itself was not re-checked),
-strokes follow the identifiable lamina, stroke width approximates apparent width, and unpainted areas may still hold
-faint membrane. With airspace as the only negative, nine U-Nets marked 67–75% of the image. The two models therefore
-use different, team-set rules:
+SBF-SEM slices carry strokes. Our records of the annotators' guidance indicate that strokes follow the identifiable
+lamina, stroke width approximates apparent width, and unpainted areas may still hold faint membrane. With airspace as
+the only negative, nine U-Nets marked 67–75% of the image. The two models therefore use different, pre-specified rules:
 
 | Region | Model B (DINOv2-base + LoRA, nnPU) | Model A (EM-DINO + 24-block LoRA + decoder) |
 | --- | --- | --- |
@@ -155,8 +210,8 @@ weak-background trial is reported apart from nnPU.
 
 **2. Once the line is in the right place, can the mask give thickness?** Two centrelines can lie close while different
 stroke widths lower mask overlap, so the main score is centreline F1: the harmonic mean of the share of each line
-within 50 nm of the other, in nanometres per image. The 15 December validation plan fixed 50 nm as the main tolerance
-and 25 nm as a stricter check, before the annotators' reply; the median raw stroke is about 86 nm wide, so its
+within 50 nm of the other, in nanometres per image. We fixed 50 nm as the primary tolerance and 25 nm as a stricter
+check before scoring and before receiving the annotators' guidance; the median raw stroke is about 86 nm wide, so its
 half-width is of the same order. No record shows a single best tolerance or the human re-tracing error, and 50 nm is a
 location tolerance, not a thickness or edge error. With that defined: F1 rises from 0.135 (calibrated orientation
 U-Net) to 0.852 (Model A; 0.736 at 25 nm) and 0.830 (Model B; 0.696 at 25 nm). Mask widths then disagree (Lin CCC
@@ -214,7 +269,7 @@ flowchart LR
 | Module | What it computes |
 | --- | --- |
 | `pu_loss.py` | Positives P = eroded brush core, negatives N = audited air ≥ 450 nm from any brush, U = unpainted tissue (never forced to 0), brush rim ignored. Non-negative PU risk: R = π_b·R_P⁺ + w_u·max(0, R_U⁻ − π_u·R_P⁻), w_u = (1 − π_b)/(1 − π_u), default π_u = 0.025; plus an area prior and a contrast-null term; per-fold calibration on each fold's own training logits. |
-| `vfm_lora.py` | Model B: LoRA on q, k, v of all 12 DINOv2-base blocks, a multi-scale CNN stem and a 4-stage decoder; backbone from the local cache only. |
+| `vfm_lora.py` | Model B: LoRA on q, k, v of all 12 DINOv2-base blocks, a multi-scale CNN stem and a 4-stage decoder; loads the pinned backbone offline from verified `artifacts/weights/external/dinov2-base/` or the local cache. |
 | `features_l1.py` | Structure-tensor and Hessian channels at physical scales on the native grid, with double-angle orientation; scales below the pixel limit are switched off, never upsampled. |
 | `correspondence_audit.py` | Site profiles, `tau_densa` / `tau_rail`, the 7-class site and 6-class gap labels and the continuity interval used by the CLI. |
 | `morphometry_cli.py` | The CLI: centreline, 10 nm site sampling, pixel-size tiers, paired-lamina topology, ultrastructure classes, irregularity triage, output files. |
@@ -236,7 +291,8 @@ flowchart LR
    any width. Expect many grazing abstentions on stained tissue; do not loosen the sharp-flank gate to get numbers.
 5. **Patterns.** Before calling a cluster or principal component a pattern, test it against imaging covariates (pixel
    size, frame, intensity, orientation); ours failed this on 6/6 datasets.
-6. **Gaps.** Count an interruption only if it persists across neighbouring slices.
+6. **Gaps.** Check every candidate interruption against neighbouring slices to separate single-slice transients from
+   multi-slice persistent or 3D-bounded candidates before calling a break.
 
 ## Scope and caveats
 

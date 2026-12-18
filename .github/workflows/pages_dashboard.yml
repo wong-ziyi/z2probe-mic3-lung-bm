@@ -333,7 +333,7 @@ jobs:
                                r"-----BEGIN [A-Z ]*PRIVATE KEY")
           # Served at the site root: path under the viewer folder -> (sha256, bytes). Reviewed at staging.
           SERVED = {
-              "index.html": ("16b88d3fabadf6b53d26c46580f357f96acdc0498bc4a11fd90a29526a1e0380", 247087),
+              "index.html": ("d9eab2ca3d37f6195d09e078aa335d8611be255e1225f07d2bb4f6e87433bef9", 249715),
               "media/gal_sbf.webp": ("93a62cd4ed8fa369debe42e580cb7fc873164e43cb4287e673cc9935f041f874", 195384),
               "media/gal_tem.webp": ("85ac334a3a5f1ef6276cad165a8d0eb6f5748677e8afa6b94debdb09cb441e66", 212458),
               "media/re_xz_50.webp": ("562a4a272ef3954931c869c033b56a0ddfc17b42a8d1d791e42d7eab07cad76e", 31252),

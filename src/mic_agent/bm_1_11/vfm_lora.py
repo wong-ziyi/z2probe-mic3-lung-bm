@@ -1,7 +1,8 @@
 """DEC-41a (RD-M2b): pure-PyTorch MIT LoRA + multi-scale CNN stem + 4-stage decoder on ``facebook/dinov2-base``.
 
 Original code (MIT). The only third-party neural component is the ``Apache-2.0`` ``facebook/dinov2-base`` backbone at
-the pinned revision, loaded from the local Hugging Face cache only (``local_files_only=True``, ``HF_HUB_OFFLINE=1``,
+the pinned revision, loaded offline only (from ``MIC_DINOV2_LOCAL_DIR`` or ``artifacts/weights/external/dinov2-base/``
+after SHA-256 verification, else from the local Hugging Face cache with ``local_files_only=True``, ``HF_HUB_OFFLINE=1``,
 ``TRANSFORMERS_OFFLINE=1``; nothing is downloaded). No ``timm`` / ``peft`` / ``ultralytics`` / ``EM-DINO`` / ``PFM D0``
 (L-2, DEC-41a item 2).
 
@@ -21,8 +22,10 @@ the pinned revision, loaded from the local Hugging Face cache only (``local_file
 """
 from __future__ import annotations
 
+import hashlib
 import math
 import os
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -33,6 +36,11 @@ import torch.nn.functional as F
 VFM_BASE_ID = 'facebook/dinov2-base'
 VFM_BASE_REVISION = 'f9e44c814b77203eaa57a6bdbbd535f21ede1415'
 VFM_BASE_LICENCE = 'Apache-2.0'
+VFM_BASE_SHA256 = {
+    'model.safetensors': 'd73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841',
+    'config.json': 'f7ff4cfa73d2f70647dbf6950541ad25d73082d54c2e7e9bded160c7656b2a70',
+}
+VFM_BASE_LOCAL_REL = Path('artifacts') / 'weights' / 'external' / 'dinov2-base'
 TARGET_PX_NM = 5.510343
 PATCH_PX = 448
 VIT_PATCH_PX = 14
@@ -55,17 +63,75 @@ def vfm_provenance() -> dict[str, Any]:
 
 
 # ================================================================================================ backbone ==
+def _sha256_path(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _verify_local_dinov2_dir(folder: Path, *, required: bool) -> Path | None:
+    if not folder.is_dir():
+        if required:
+            raise RuntimeError(f'MIC_DINOV2_LOCAL_DIR does not exist or is not a directory: {folder}')
+        return None
+    present = [name for name in VFM_BASE_SHA256 if (folder / name).is_file()]
+    if not present:
+        if required:
+            raise RuntimeError(f'MIC_DINOV2_LOCAL_DIR is missing {sorted(VFM_BASE_SHA256)}: {folder}')
+        return None
+    missing = [name for name in VFM_BASE_SHA256 if not (folder / name).is_file()]
+    if missing:
+        raise RuntimeError(f'incomplete local dinov2-base directory {folder.name}: missing {missing}')
+    for name, expected in VFM_BASE_SHA256.items():
+        got = _sha256_path(folder / name)
+        if got != expected:
+            raise RuntimeError(f'local dinov2-base SHA-256 mismatch for {name}: got {got[:12]}..., '
+                               f'expected {expected[:12]}... (re-run scripts/fetch_artifacts.py --tier eval)')
+    return folder
+
+
+def _resolve_local_dinov2_dir() -> Path | None:
+    override = os.environ.get('MIC_DINOV2_LOCAL_DIR', '').strip()
+    if override:
+        return _verify_local_dinov2_dir(Path(override), required=True)
+    seen: set[Path] = set()
+    candidates = [Path.cwd() / VFM_BASE_LOCAL_REL]
+    pkg_parents = Path(__file__).resolve().parents
+    if len(pkg_parents) > 3:
+        candidates.append(pkg_parents[3] / VFM_BASE_LOCAL_REL)
+    for cand in candidates:
+        resolved = cand.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        found = _verify_local_dinov2_dir(cand, required=False)
+        if found is not None:
+            return found
+    return None
+
+
 def load_dinov2_base():
-    """Pinned ``facebook/dinov2-base`` from the local cache only; raises if absent or if the config differs."""
+    """Pinned ``facebook/dinov2-base`` loaded offline only (verified local ``artifacts/weights/external/dinov2-base/``
+    or ``MIC_DINOV2_LOCAL_DIR`` first, else the local Hugging Face cache); raises if absent, hash-mismatched or if
+    the architecture config differs."""
     os.environ['HF_HUB_OFFLINE'] = '1'
     os.environ['TRANSFORMERS_OFFLINE'] = '1'
     os.environ['USE_HUB_KERNELS'] = '0'          # pure PyTorch ops only: no third-party Hub compute kernels (L-2)
+    local_dir = _resolve_local_dinov2_dir()
     from transformers import AutoModel
-    model = AutoModel.from_pretrained(VFM_BASE_ID, revision=VFM_BASE_REVISION, local_files_only=True)
+    if local_dir is not None:
+        model = AutoModel.from_pretrained(str(local_dir), local_files_only=True, use_safetensors=True)
+        source = 'local_artifacts'
+    else:
+        model = AutoModel.from_pretrained(VFM_BASE_ID, revision=VFM_BASE_REVISION, local_files_only=True)
+        source = 'hf_cache'
     cfg = model.config
     got = (cfg.hidden_size, cfg.patch_size, cfg.num_hidden_layers, getattr(cfg, 'num_register_tokens', 0) or 0)
     if got != (HIDDEN_DIM, VIT_PATCH_PX, NUM_LAYERS, 0):
         raise RuntimeError(f'unexpected dinov2-base config (hidden, patch, layers, registers) = {got}')
+    model._mic_backbone_source = source
     return model
 
 

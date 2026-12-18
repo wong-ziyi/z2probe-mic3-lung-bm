@@ -935,3 +935,89 @@ def test_m1_density_physics_replay_fails_closed_on_missing_or_corrupt_receipt(tm
          'bm_followup/sam2_cycle_metrics.csv'),
         'm1dp',
     )
+
+
+def test_cli_3d_tiff_stack_rgb_disambiguation_and_nxs_handling(tmp_path):
+    """Verify multi-page (3, H, W) grayscale TIFF runs as a 3-slice SBF-SEM stack with 3D discontinuity cross-check,
+    while (H, W, 3) RGB TIFF stays a 2D image; verify NOMAD *_Basal[l]amina.nxs masks are rejected/skipped, LoRA
+    4.x/5.x key remapping works, and synthetic .nxs ingestion matches the exact NOMAD NeXus dataset path."""
+    import numpy as np
+    import pytest
+    import tifffile
+    from mic_agent.bm_1_11 import morphometry_cli as MC
+
+    # 1. Synthetic 3-slice (3, 120, 220) grayscale TIFF stack vs (120, 220, 3) RGB TIFF
+    px = 7.0
+    rr, cc = np.mgrid[0:120, 0:220].astype(float)
+    d = (rr - 60.0) * px
+    base = np.clip(130.0 + 40.0 * np.exp(-np.maximum(np.abs(d) - 25.0, 0.0) / 35.0), 0, 255)
+    base[np.abs(d) <= 25.0] = 65.0
+    base_u8 = base.round().astype(np.uint8)
+    vol = np.stack([base_u8, base_u8, base_u8], axis=0)
+    tif_3d = tmp_path / 'sbfsem_stack.tif'
+    tifffile.imwrite(str(tif_3d), vol, photometric='minisblack')
+
+    # Gap only in interior slice 1 -> tests 3D discontinuity crosscheck on a single-file 3D TIFF
+    keep1 = ~((cc >= 100) & (cc < 114))
+    z_logits = np.stack([
+        np.where(np.abs(d) <= 35.0, 7.0, -7.0),
+        np.where((np.abs(d) <= 35.0) & keep1, 7.0, -7.0),
+        np.where(np.abs(d) <= 35.0, 7.0, -7.0),
+    ], axis=0).astype(np.float32)
+    z_path = tmp_path / 'stack_logits.npy'
+    np.save(z_path, z_logits)
+
+    rep_3d = MC.run(tif_3d, px, tmp_path / 'out_3d', modality='sbfsem', logits=z_path)
+    assert len(rep_3d['frames']) == 3
+    assert rep_3d['stack'] is not None
+    assert rep_3d['stack']['n_slices'] == 3
+    assert rep_3d['stack']['slice_order'] == 'volume z-axis order'
+    assert rep_3d['stack']['sbfsem_3d_discontinuity_crosscheck']['available'] is True
+    assert (tmp_path / 'out_3d' / 'morphometry_stack.json').is_file()
+    assert (tmp_path / 'out_3d' / 'slice_0001' / 'morphometry.json').is_file()
+
+    # RGB (120, 220, 3) TIFF must stay a single 2D frame, not a 3-slice stack
+    tif_rgb = tmp_path / 'tem_rgb.tif'
+    tifffile.imwrite(str(tif_rgb), np.repeat(base_u8[..., None], 3, axis=2), photometric='rgb')
+    frames_rgb, is_vol_rgb = MC.read_image_frames(tif_rgb)
+    assert not is_vol_rgb and len(frames_rgb) == 1 and frames_rgb[0].shape == (120, 220)
+
+    # 2. NOMAD mask filename guard & folder exclusion (works even without h5py)
+    nxs_dir = tmp_path / 'nxs_only_masks'
+    nxs_dir.mkdir()
+    (nxs_dir / 'Os80_IIb_05_Basallamina.nxs').write_bytes(b'dummy')
+    (nxs_dir / '03_Image_sequence_sorted_Hackathon0031_Basalamina.nxs').write_bytes(b'dummy')
+    with pytest.raises(FileNotFoundError, match='annotation masks are skipped'):
+        MC.list_slice_images(nxs_dir)
+    with pytest.raises(ValueError, match='annotation mask'):
+        MC.read_image_gray(nxs_dir / 'Os80_IIb_05_Basallamina.nxs')
+
+    # 3. Transformers 4.x <-> 5.x LoRA key compatibility helper
+    state_v5 = {'backbone.encoder.layer.0.attention.q_proj.lora_A.weight': 1,
+                'backbone.encoder.layer.0.attention.v_proj.lora_B.weight': 2,
+                'head.weight': 3}
+    own_v4 = {'backbone.encoder.layer.0.attention.attention.query.lora_A.weight': 0,
+              'backbone.encoder.layer.0.attention.attention.value.lora_B.weight': 0,
+              'head.weight': 0}
+    remapped = MC.CheckpointEnsemble._remap_lora_keys(state_v5, own_v4)
+    assert set(remapped) == set(own_v4)
+
+    # 4. Synthetic NOMAD .nxs ingestion + archetype projection (when h5py is available)
+    if importlib.util.find_spec('h5py') is not None:
+        import h5py
+        nxs_ok = tmp_path / 'sample_tem.nxs'
+        with h5py.File(nxs_ok, 'w') as hf:
+            hf.create_dataset(MC.NXS_IMAGE_DATASET, data=base_u8)
+        got = MC.read_image_gray(nxs_ok)
+        assert got.shape == base_u8.shape and np.array_equal(got, base_u8.astype(np.float32))
+        nxs_mix = tmp_path / 'nxs_mix'
+        nxs_mix.mkdir()
+        shutil.copy2(nxs_ok, nxs_mix / 'slice_0001.nxs')
+        (nxs_mix / 'slice_0001_Basalamina.nxs').write_bytes(b'dummy')
+        assert [p.name for p in MC.list_slice_images(nxs_mix)] == ['slice_0001.nxs']
+        arch = REPO / 'bench' / 'results' / '2026-12-17-1-11-dec41e-atlas-r2' / 'eigenmodes_m5b.json'
+        l2d = tmp_path / 'logit_2d.npy'
+        np.save(l2d, z_logits[0])
+        rep_nxs = MC.run(nxs_ok, px, tmp_path / 'out_nxs', modality='tem', logits=l2d, archetype_model=arch)
+        assert rep_nxs['frames'][0]['archetype_projection']['available'] is True
+
