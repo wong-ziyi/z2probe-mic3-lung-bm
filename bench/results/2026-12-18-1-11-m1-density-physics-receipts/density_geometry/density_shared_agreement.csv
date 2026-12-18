@@ -1,0 +1,5 @@
+modality,scale_nm,metric,n_pairs,emdino,dinov2,median_diff,ccc,ccc_lo,ccc_hi,spearman
+SBF-SEM,50,tilt_deg,5,19.44570312,19.72256728,0.60050131,0.29846341,,,-0.2
+SBF-SEM,50,plane_rms_nm,5,6.77742617,8.7254919,-1.94806572,0.16306275,,,0.9
+SBF-SEM,70,tilt_deg,5,13.85656661,13.96107363,0.71942482,0.31623388,,,0.3
+SBF-SEM,70,plane_rms_nm,5,7.04613558,9.06378482,-2.05773992,0.15631616,,,0.9

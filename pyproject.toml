@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "z2probe-mic3-lung-bm"
-version = "0.1.0"
-description = "Single-specimen (Os80_IIb) human lung basement-membrane study: positive-unlabelled nnPU DINOv2-LoRA segmentation, decoupled 2D apparent-width morphometry and 6-class gap continuity without silent bridging."
+version = "2.0.0"
+description = "Single-specimen (Os80_IIb) human lung basement-membrane study: dual-backbone EM-DINO + Apache-2.0 DINOv2-base LoRA segmentation, decoupled 2D/3D-normal apparent-width morphometry, 6-class gap continuity without silent bridging, and human-AI 3-way discrepancy atlas."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}

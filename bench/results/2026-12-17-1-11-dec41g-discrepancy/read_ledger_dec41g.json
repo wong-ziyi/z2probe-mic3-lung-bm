@@ -1,0 +1,617 @@
+{
+ "date_jst": "2026-12-17",
+ "decision_id": "DEC-41g",
+ "files": [
+  {
+   "bytes": 15837,
+   "n_reads": 1,
+   "path": "bench/results/2026-12-15-1-11-rd-m0/split_1_11_v1.json",
+   "purpose": "upstream receipt (digest check)",
+   "root": "repo",
+   "sha256": "60fdefc23a67c4e15e173d6be2bfd850afaf82b2ef903f4d68ac60eb46c3b182",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 1360524,
+   "n_reads": 1,
+   "path": "bench/results/2026-12-16-1-11-rd-m2b-dec41a/summary_m2b.json",
+   "purpose": "upstream receipt (digest check)",
+   "root": "repo",
+   "sha256": "39113e27de82579a7a556229b2b163b6fd615e8e4ea2ed27fe92e4001ae071fb",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 132499,
+   "n_reads": 1,
+   "path": "bench/results/2026-12-16-1-11-rd-m3-sbfsem/summary_m3.json",
+   "purpose": "upstream receipt (digest check)",
+   "root": "repo",
+   "sha256": "84510187cd6aa64f31c35cb27e956f03ddcc57b81a40f6bd1516b50811424869",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 127240,
+   "n_reads": 1,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/f1_custody_parity.json",
+   "purpose": "upstream receipt (digest check)",
+   "root": "repo",
+   "sha256": "b9c239d48d14aedef825baa37e792623e61836a3740736112fd65b257855d827",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 13434,
+   "n_reads": 1,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/protocol_freeze.json",
+   "purpose": "upstream receipt (digest check)",
+   "root": "repo",
+   "sha256": "3ef97d3fa81737be6637660a64983cbaba27a9db0e0130493dd8e5a6a0a01e25",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 43482,
+   "n_reads": 1,
+   "path": "bench/results/2026-12-17-1-11-dec41g-discrepancy/protocol_freeze_dec41g.json",
+   "purpose": "DEC-41g protocol freeze (checked against its sidecar)",
+   "root": "repo",
+   "sha256": "b4793d3fafaa430555fc38dd52c9b520288ac458b67e69b33214af771f74942d",
+   "sha256_matches_freeze": false
+  },
+  {
+   "bytes": 94,
+   "n_reads": 1,
+   "path": "bench/results/2026-12-17-1-11-dec41g-discrepancy/protocol_freeze_dec41g.sha256",
+   "purpose": "protocol freeze sidecar",
+   "root": "repo",
+   "sha256": "75b3e8e1d10955fe574565d0894c9d652fe4baf40cc5ec441f7f9591bc2158cd",
+   "sha256_matches_freeze": false
+  },
+  {
+   "bytes": 56253,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/annotations/masks_trinary/03_Image_sequence_sorted_Hackathon0031_mask.png",
+   "purpose": "SBF-SEM 0031 human mask",
+   "root": "repo",
+   "sha256": "00a588143d72ce43fb95af40a07ac61c020df283703fbc2a3805a5bc807407af",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16743,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_11_mask.png",
+   "purpose": "TEM human mask",
+   "root": "repo",
+   "sha256": "2996f70fb2d0d206f4eaf3c7a0199514a04e07951a811724b373532c11ed9a94",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 14215,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_17_mask.png",
+   "purpose": "TEM human mask",
+   "root": "repo",
+   "sha256": "4d1e9f0cc8ded472ee4442baf566c3df98422d2cff2e9fa17aae3df827f4c7a8",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 19532,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_26_mask.png",
+   "purpose": "TEM human mask",
+   "root": "repo",
+   "sha256": "30b6a6098d74c4b0760f7019d7d49abef7985516206bea0309901c89a685b296",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 23777,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_28_mask.png",
+   "purpose": "TEM human mask",
+   "root": "repo",
+   "sha256": "74c364bad1cbfcdbe37fa229d100e68f3633b0ae5e16f93a8caa72a57e5813ff",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 11600,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_38_mask.png",
+   "purpose": "TEM human mask",
+   "root": "repo",
+   "sha256": "d39d1b158b84d4f6720cdf9e2644e856e9082ac7223d1b7db8c06886e4b136f1",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 12783,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_39_mask.png",
+   "purpose": "TEM human mask",
+   "root": "repo",
+   "sha256": "8582bfce03885d510a4ac096398e3ae223f9970cf6162fbbc69408a9d25b225d",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 23633,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_44_mask.png",
+   "purpose": "TEM human mask",
+   "root": "repo",
+   "sha256": "078a737c5daf9fb5388c621bcf26b60af72d60f9e84f38aed43a0aa45ecccb64",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 13164,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_46_mask.png",
+   "purpose": "TEM human mask",
+   "root": "repo",
+   "sha256": "33eec0fa572b7a77433830f8513e0658c585bd705de0bce2f881ed86dea00fbd",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 12366,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/index/manifest_mic_1_11.csv",
+   "purpose": "upstream receipt (digest check)",
+   "root": "repo",
+   "sha256": "c7e91276d016928b10864e6bc87b9e98f0774b945816f6844f40e5bc1547f659",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 18129669,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/03_Image_sequence_sorted_Hackathon0031.png",
+   "purpose": "SBF-SEM 0031 grey image",
+   "root": "repo",
+   "sha256": "a8a35f62af6ba45982eae7f8a515dde69f1e6d724cc5c51e7dedc8ea6074effe",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 2884826,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_11.png",
+   "purpose": "TEM grey image",
+   "root": "repo",
+   "sha256": "bbec739a28cd1ca29ca3273f2a00674ebdcb204311f1781e90fa5ab26d93a325",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 2742689,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_17.png",
+   "purpose": "TEM grey image",
+   "root": "repo",
+   "sha256": "bc15987adfcc7808f3ca826e8d615a21629495284977a18bc1d68fcf16047401",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 2768059,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_26.png",
+   "purpose": "TEM grey image",
+   "root": "repo",
+   "sha256": "732d72cbd0cb28011500af3a78cbb98f358b93ffe9853b318b7c902aa6738143",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 2912136,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_28.png",
+   "purpose": "TEM grey image",
+   "root": "repo",
+   "sha256": "d71afac0c7198100f3261c7a38bdd45f3c464f54f0ac71e9afee34f3a8bc1752",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 2578072,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_38.png",
+   "purpose": "TEM grey image",
+   "root": "repo",
+   "sha256": "6075812deb77e3f4fb2f73b38d6140a66a97f0d2ac4d1294957705304523322c",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 2560800,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_39.png",
+   "purpose": "TEM grey image",
+   "root": "repo",
+   "sha256": "22b9a70885adfb63dac588d90f67b76cc5333b29028b291be1c8597d90d772b4",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 2707606,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_44.png",
+   "purpose": "TEM grey image",
+   "root": "repo",
+   "sha256": "e33123e538b9751087d8e1e915036ac61733bd610280b1201faa2db1c58c9501",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 2713925,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_46.png",
+   "purpose": "TEM grey image",
+   "root": "repo",
+   "sha256": "9efd3169381cbdca0f1232ab04c31d7d5c4f4d38b4b632d8e98bde7797775d86",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 178778,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m2b/eval/C2_dinov2b_lora_nnPU.json",
+   "purpose": "upstream receipt (digest check)",
+   "root": "repo",
+   "sha256": "b1e4d6722430ed5ae37b7f5b3ebdea7405cbfa7922baa87f78576150a8942da1",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 44546699,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_11.npz",
+   "purpose": "DINOv2-base C2 OOF logits",
+   "root": "repo",
+   "sha256": "d31cea25b9056bbdd28e204fd04d98bc24729c4cfb156a0511d7aeaa9db0d936",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 44623646,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_17.npz",
+   "purpose": "DINOv2-base C2 OOF logits",
+   "root": "repo",
+   "sha256": "dac46e980a2cda87ff5df57e4aa3dcc5b36d485a3cff450b03cb1b05670636bf",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 44690418,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_26.npz",
+   "purpose": "DINOv2-base C2 OOF logits",
+   "root": "repo",
+   "sha256": "4185f63420441d07fe9c81373212335b7c7b15f1d5e7ff86be9e2ba7d2df8970",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 44746328,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_28.npz",
+   "purpose": "DINOv2-base C2 OOF logits",
+   "root": "repo",
+   "sha256": "40e4e5cd6eae3978e70627f4523c06400a0310b286df8fea12b2c4d65de51c88",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 45069046,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_38.npz",
+   "purpose": "DINOv2-base C2 OOF logits",
+   "root": "repo",
+   "sha256": "ff5797d214569b3d476d00db42a60843d158a4422a6893527a866df1eb1b04fe",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 44589825,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_39.npz",
+   "purpose": "DINOv2-base C2 OOF logits",
+   "root": "repo",
+   "sha256": "7f9e273094cb8d1999630c3c829ee61d06db522e6859971474d090674ffcb055",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 44829756,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_44.npz",
+   "purpose": "DINOv2-base C2 OOF logits",
+   "root": "repo",
+   "sha256": "183bb2f3e42f5829f531bf3bdfb66e0cac38454d29b667383720ebfbcb3b9763",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 44129289,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_46.npz",
+   "purpose": "DINOv2-base C2 OOF logits",
+   "root": "repo",
+   "sha256": "e3c8f5c882c3a5e1c02ccece08774d9cbeb4caf027bc32d9c2421d696272fb1c",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 36563312,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m3/part_a/logits/VFM_nnPU_L8/s137_val.npy",
+   "purpose": "DINOv2-base VFM_nnPU_L8 Part A val logit",
+   "root": "repo",
+   "sha256": "c2117911968dda78b8d8dedd6102be2d1177d2727d40288c18101b403040d004",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 36563312,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m3/part_a/logits/VFM_nnPU_L8/s2026_val.npy",
+   "purpose": "DINOv2-base VFM_nnPU_L8 Part A val logit",
+   "root": "repo",
+   "sha256": "23cc45257571f2380d9983a6ce181789386286f91365d303c999b80ecfdfda25",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 36563312,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/m3/part_a/logits/VFM_nnPU_L8/s42_val.npy",
+   "purpose": "DINOv2-base VFM_nnPU_L8 Part A val logit",
+   "root": "repo",
+   "sha256": "243bb8911b118ddb479b4ca7bc6e00096f60f377e75f19ab378f2080aaeb0d45",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F0_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_17_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "27bc7ffa98dc449bc84550925fc6df68c814a4ad8d918e84de08c51365a2dd5d",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F0_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_39_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "234aa549b7716f69d87968fcdb2caeb5ab9f4fec422bb725da03935187583c74",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F0_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_17_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "d6e8698a66e9b8e4355f08107b036fa3e413dfcfc4696568e24b9289fe84ee05",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F0_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_39_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "967ed284426a000c80bcb32fad089f40ef07b7bd5b99327b8cb0e3b697afdc19",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F0_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_17_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "a593b410c834d0ec9866c42b69317a5a25da092516b6a94d9e60b3c4c119c30a",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F0_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_39_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "31a3758aa164c5d8311c75325bc9683f84698f83dbabe45db68d43c492c422ff",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F1_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_11_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "d78a2511baeaa18ef6cc25e4b3af5cc58a700b7dd063510ae7187ade0f20092e",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F1_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_26_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "6125586db32a7bef305dfc5e116a52f52faf8638db72daf0e61edb9d67ad3f17",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F1_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_11_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "933e83c900ff35ccdf851105f215fe4feda6d36f5e763e895c55bef2821952d6",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F1_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_26_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "7c1a137806c6c4f869816a8fe99a5c2d2746e06d9e8b19874bde6e3d63e44fa1",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F1_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_11_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "4b006abccbad4036886df830c7d27aa59d47805ab870de901c88b60b8580d173",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F1_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_26_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "a7b00d6ebfa9090d661614bfd581b1c6ce04becee2bb137599c366417f5bb74d",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F2_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_28_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "6387753a66047fb11b4df3160ddce01b853288d1a025380076bb5d9213801cf8",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F2_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_44_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "030c9c961e2c81137053360b927f89b5f6d06746819739ba9317ab29f1c6ed7b",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F2_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_28_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "cb4c59d4594885426a11fa8b353a7ac881d4616b6542499588a0b677b5b7a024",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F2_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_44_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "bedaa3ccfe2b58bc9f090a3db55e6ab6a1c9a48f2f62224cde0c8e42b6e4299e",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F2_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_28_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "f597fb6e8dcf97b31cad1a2229fe34d3ff48f6cf2a1cb50ad121c1c285bb55b7",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F2_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_44_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "e7cffdb4b4943194801b59c0ad4f5981b3c6087c6a6a5c16db24b2dd4f93e3a9",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F3_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_38_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "1dfd22712cf20e2381d1569d5fa556db2f409a881d97e6a0f4395f7b4e0995ca",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F3_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_46_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "ed3bb52864c724bb6659f81cd2aa9ec165a8f9dd83558d9a06a6eeba7034f188",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F3_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_38_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "b17ec6ec6b71958ea56f37d76d7b3ae9800c80869a34dcc25aa9d6d579ca20b8",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F3_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_46_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "b397878981ddfaa1cf85716e1fd429f0587cc38fe3a9bf89c1ea745a26739ce4",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F3_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_38_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "19616230f33c4ffcc5d9e8b027fea2930036d3af98e9957dc66abe44d8b26bb7",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 16777344,
+   "n_reads": 1,
+   "path": "emdino_lora_a1_cnull/F3_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_46_logit.npy",
+   "purpose": "EM-DINO OOF logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "c24416d17f91f19eb7c5f62a53c2c7dfea4691e60e9ffc8f1ab2cb78705f0709",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 36563312,
+   "n_reads": 1,
+   "path": "phase_d_sbfsem/part_a_nnpu_s0/val_logit.npy",
+   "purpose": "EM-DINO Part A val logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "7a9a4e34a360511252a79d54459cb1640fc8c3eb3048e14a6cd5258a795880f7",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 36563312,
+   "n_reads": 1,
+   "path": "phase_d_sbfsem/part_a_nnpu_s1/val_logit.npy",
+   "purpose": "EM-DINO Part A val logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "6a319e51000fa703cb6a2f5edffa613d6b3c2e17908f4bbb2245e053221b28a8",
+   "sha256_matches_freeze": true
+  },
+  {
+   "bytes": 36563312,
+   "n_reads": 1,
+   "path": "phase_d_sbfsem/part_a_nnpu_s42/val_logit.npy",
+   "purpose": "EM-DINO Part A val logit (external, read-only)",
+   "root": "ssd_run:20261217-1.11-local5080-4fold-nnpu-sbfsem",
+   "sha256": "91d8de08f7f09c254a1233cd32b03730225f5650e748f2f42dbd047c70108cd8",
+   "sha256_matches_freeze": true
+  }
+ ],
+ "frames_read": [
+  "Os80_IIb_11",
+  "Os80_IIb_17",
+  "Os80_IIb_26",
+  "Os80_IIb_28",
+  "Os80_IIb_38",
+  "Os80_IIb_39",
+  "Os80_IIb_44",
+  "Os80_IIb_46"
+ ],
+ "n_files_opened": 65,
+ "n_fold_locked_read": 0,
+ "n_refused": 0,
+ "n_repo_files": 38,
+ "n_reserved_frames_read": 0,
+ "n_ssd_files": 27,
+ "os80_iib_05_read": false,
+ "protocol_freeze": {
+  "path": "bench/results/2026-12-17-1-11-dec41g-discrepancy/protocol_freeze_dec41g.json",
+  "sha256": "b4793d3fafaa430555fc38dd52c9b520288ac458b67e69b33214af771f74942d",
+  "sidecar_verified": true
+ },
+ "schema": "dec41g_read_ledger/v1",
+ "ssd_access": "read-only (relative sub-paths only)",
+ "ssd_run_id": "20261217-1.11-local5080-4fold-nnpu-sbfsem",
+ "ssd_writes": 0
+}

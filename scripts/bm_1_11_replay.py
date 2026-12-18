@@ -12,6 +12,14 @@ and passed (0 skipped). ``--allow-partial`` is an explicit opt-in for partial st
 sidecar is then reported as ``skipped: absent`` (never as a pass) and does not fail the run. A malformed sidecar or a
 SHA-256 mismatch fails the run in both modes.
 
+DEC-41f / DEC-41f.1 (five ``artifact/dec41f_*`` checks) read the ten receipts and ``.sha256`` sidecars in
+``bench/results/2026-12-17-1-11-dec41f-emdino-v2``. They are fail-closed in both modes: a missing DEC-41f file is a
+FAILURE even with ``--allow-partial``. They never import ``torch``, ``omniem``, ``monai``, ``transformers`` or ``timm``.
+
+DEC-41g / DEC-41g.1 (four ``artifact/dec41g_*`` checks) read the six receipts and ``.sha256`` sidecars in
+``bench/results/2026-12-17-1-11-dec41g-discrepancy`` (freeze, preserved Round-1 summary / ledger, additive Round-2
+summary / ledger, NOTES.md). They are fail-closed in both modes, like the DEC-41f checks.
+
 Usage::
 
     python scripts/bm_1_11_replay.py                    # concise PASS / FAIL lines, strict
@@ -25,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import csv
 import hashlib
 import json
 import math
@@ -612,6 +621,632 @@ def check_all_json_parse(root: Path, allow_partial: bool) -> dict:
     return {'n_json_parsed': n}
 
 
+# ===================================================================================== DEC-41f / DEC-41f.1 checks ==
+# The ten DEC-41f receipts are always required: a missing file or sidecar is a FAILURE even under ``--allow-partial``
+# (never ``Absent``), so these checks can never be skipped. They read the committed receipts only (no torch / omniem).
+DEC41F = '2026-12-17-1-11-dec41f-emdino-v2'
+DEC41F_PAIRS = (('protocol_freeze.json', 'protocol_freeze.sha256'),
+                ('f1_custody_parity.json', 'f1_custody_parity.sha256'),
+                ('f1_parity_addendum_r2.json', 'f1_parity_addendum_r2.sha256'),
+                ('summary_f1_f2_atlas.json', 'summary_f1_f2_atlas.sha256'),
+                ('atlas_frames_emdino.csv', 'atlas_frames_emdino.sha256'),
+                ('summary_f3_patterns.json', 'summary_f3_patterns.sha256'),
+                ('summary_f3_patterns_r2.json', 'summary_f3_patterns_r2.sha256'),
+                ('read_ledger.json', 'read_ledger.sha256'),
+                ('read_ledger_r2.json', 'read_ledger_r2.sha256'),
+                ('NOTES.md', 'NOTES.sha256'))
+DEC41F_FREEZE_CARRIERS = ('f1_custody_parity.json', 'summary_f1_f2_atlas.json', 'summary_f3_patterns.json',
+                          'summary_f3_patterns_r2.json')
+DEC41F_PARITY_GATE = 1e-4
+DET05 = 'Os80_IIb_05'
+
+
+def _dec41f_file(root: Path, name: str) -> Path:
+    p = release_dir(root, DEC41F) / name
+    need(p.is_file(), f'{DEC41F}/{name}: required DEC-41f receipt missing (never skipped)')
+    return p
+
+
+def _dec41f_json(root: Path, name: str) -> dict:
+    return load_json(_dec41f_file(root, name))
+
+
+def _no_sealed_reads(rec: dict, label: str, *, det05: bool = True) -> None:
+    need(rec.get('n_reserved_frames_read') == 0, f'{label}: n_reserved_frames_read {rec.get("n_reserved_frames_read")!r}')
+    need(rec.get('n_fold_locked_read') == 0, f'{label}: n_fold_locked_read {rec.get("n_fold_locked_read")!r}')
+    if det05:
+        need(rec.get('os80_iib_05_read') is False, f'{label}: os80_iib_05_read {rec.get("os80_iib_05_read")!r}')
+
+
+def check_dec41f_sidecars(root: Path, allow_partial: bool) -> dict:
+    """All 10 DEC-41f ``<stem>.sha256`` sidecars are canonical single records and match their targets bit-exact."""
+    digests = {}
+    for target, sidecar in DEC41F_PAIRS:
+        sc, tp = _dec41f_file(root, sidecar), _dec41f_file(root, target)
+        expected, _ = parse_sidecar(sc, expected_name=target)
+        got = sha256_file(tp)
+        need(got == expected, f'{DEC41F}/{target}: sha256 {got[:12]} != {sidecar} {expected[:12]}')
+        digests[target] = got
+    return {'n_verified': len(digests), 'notes_md_sha256': digests['NOTES.md']}
+
+
+def check_dec41f_freeze_parity(root: Path, allow_partial: bool) -> dict:
+    """``protocol_freeze_sha256`` in every carrying receipt equals the freeze sidecar, and the R2 chain pins the R1
+    receipts (``r1_receipts_preserved``, ``read_ledger_r*_sha256``, ``f1_parity_addendum_r2_sha256``) bit-exact."""
+    freeze, _ = parse_sidecar(_dec41f_file(root, 'protocol_freeze.sha256'), expected_name='protocol_freeze.json')
+    need(sha256_file(_dec41f_file(root, 'protocol_freeze.json')) == freeze, 'protocol_freeze.json != its sidecar')
+    for name in DEC41F_FREEZE_CARRIERS:
+        need(_dec41f_json(root, name).get('protocol_freeze_sha256') == freeze, f'{name}: protocol_freeze_sha256 drift')
+    c = _dec41f_json(root, 'f1_custody_parity.json')['protocol_freeze']
+    need(c['protocol_freeze_sha256'] == freeze and c['protocol_freeze_sha256_file_ok'] is True,
+         'f1_custody_parity.protocol_freeze block does not match the freeze sidecar')
+    r2 = _dec41f_json(root, 'summary_f3_patterns_r2.json')
+    sha = {t: sha256_file(_dec41f_file(root, t)) for t, _ in DEC41F_PAIRS}
+    pres = r2['r1_receipts_preserved']
+    need(len(pres) == 6 and all(r['match'] is True and r['expected'] == sha[r['file']] for r in pres),
+         f'r1_receipts_preserved does not pin the 6 R1 receipts: {[r["file"] for r in pres]}')
+    for key, target in (('read_ledger_r1_sha256', 'read_ledger.json'), ('read_ledger_r2_sha256', 'read_ledger_r2.json'),
+                        ('f1_parity_addendum_r2_sha256', 'f1_parity_addendum_r2.json'),
+                        ('summary_f3_patterns_r1_sha256', 'summary_f3_patterns.json'),
+                        ('summary_f1_f2_atlas_sha256', 'summary_f1_f2_atlas.json'),
+                        ('f1_custody_parity_sha256', 'f1_custody_parity.json'),
+                        ('atlas_frames_emdino_sha256', 'atlas_frames_emdino.csv')):
+        need(r2[key] == sha[target], f'summary_f3_patterns_r2.{key} != sha256({target})')
+    add = _dec41f_json(root, 'f1_parity_addendum_r2.json')
+    need(add['f1_custody_parity_sha256'] == sha['f1_custody_parity.json'] and add['f1_custody_parity_unchanged'] is True,
+         'f1_parity_addendum_r2 does not pin the unchanged f1_custody_parity.json')
+    return {'protocol_freeze_sha256': freeze, 'n_carriers': len(DEC41F_FREEZE_CARRIERS), 'n_r1_pinned': len(pres)}
+
+
+def check_dec41f_f1_custody_parity(root: Path, allow_partial: bool) -> dict:
+    """F1: 15/15 staged adapters (12 TEM + 3 SBF-SEM) are 104-key LoRA + D0 with ``non_lora_pfm_keys == []`` and 0
+    base-weight bytes; the < 1e-4 parity gate is recorded as failed in R1 and R2 with both modes above it; the R2
+    addendum keeps architectural equivalence unverified and the 1/15 loader scope; 0 sealed reads."""
+    c = _dec41f_json(root, 'f1_custody_parity.json')
+    ac = c['adapter_custody']
+    ads = ac['adapters']
+    kinds = sorted(a['kind'] for a in ads)
+    need(len(ads) == 15 and kinds == ['sbfsem'] * 3 + ['tem'] * 12, f'staged adapters {kinds}')
+    for a in ads:
+        need(a['n_keys'] == 104 and a['non_lora_pfm_keys'] == [] and a['ok'] is True,
+             f'{a.get("staged_as")}: n_keys {a["n_keys"]}, non_lora_pfm_keys {a["non_lora_pfm_keys"]}')
+    need(ac['n_staged_non_lora_pfm_clean'] == 15 and ac['base_weight_files_in_staging'] == [], 'staging not clean')
+    need(ac['base_weight_bytes_redistributed'] == 0 and c['base_weight_bytes_redistributed'] == 0,
+         'base_weight_bytes_redistributed != 0')
+    _no_sealed_reads(c, 'f1_custody_parity', det05=False)
+    _no_sealed_reads(c['f1_read_ledger'], 'f1_custody_parity.f1_read_ledger', det05=False)
+    g = c['gpu_parity']
+    need(g['gate'] == {'metric': 'max_abs_diff', 'pass': False, 'pass_if': '< 0.0001', 'status': 'FAIL_NUMERIC_ONLY'},
+         f'R1 parity gate {g["gate"]}')
+    diffs = {m: g['modes'][m]['max_abs_diff'] for m in ('bf16', 'fp32')}
+    need(all(v > DEC41F_PARITY_GATE and g['modes'][m]['gate_pass'] is False for m, v in diffs.items()),
+         f'R1 max_abs_diff {diffs} not above the 1e-4 gate')
+    a = _dec41f_json(root, 'f1_parity_addendum_r2.json')
+    need(a['decision_id'] == 'DEC-41f.1' and a['gate']['status'] == 'FAIL'
+         and a['gate']['historical_r1_status'] == 'FAIL_NUMERIC_ONLY' and a['gate']['pass_if'] == '< 0.0001',
+         f'R2 parity gate {a["gate"]}')
+    for m, v in diffs.items():
+        obs = a['observed'][m]['max_abs_diff']
+        need(obs > DEC41F_PARITY_GATE and abs(obs - v) < 1e-6, f'R2 observed {m} max_abs_diff {obs} vs R1 {v}')
+    need('unverified' in a['interpretation']['r2'], 'R2 interpretation no longer keeps architectural equivalence '
+                                                    'unverified')
+    sc = a['loader_execution_scope']
+    lr = sc['loader_runs']
+    need((lr['n_adapters'], lr['n_adapters_total'], lr['n_frames']) == (1, 15, 1)
+         and (sc['n_tem_adapters'], sc['n_tem_adapters_never_run_through_loader']) == (12, 11)
+         and (sc['n_sbfsem_adapters'], sc['n_sbfsem_adapters_run_through_loader']) == (3, 0),
+         f'loader execution scope {sc}')
+    return {'n_adapters': 15, 'n_tem': 12, 'n_sbfsem': 3, 'parity_status_r1': g['gate']['status'],
+            'parity_status_r2': a['gate']['status'], 'max_abs_diff': diffs, 'loader_scope': '1/15'}
+
+
+def check_dec41f_f2_atlas(root: Path, allow_partial: bool) -> dict:
+    """F2: 41 dev images (34 TEM + 7 SBF-SEM), 0 sealed reads, Os80_IIb_05 unread, SBF-SEM q_full@0.015 locked primary
+    beside q_full@0.010; the atlas CSV holds exactly the 41 ledger frames."""
+    s = _dec41f_json(root, 'summary_f1_f2_atlas.json')
+    need((s['n_images'], s['n_tem'], s['n_sbfsem']) == (41, 34, 7), f'F2 images {s["n_images"]}/{s["n_tem"]}/'
+                                                                     f'{s["n_sbfsem"]}')
+    _no_sealed_reads(s, 'summary_f1_f2_atlas')
+    led = s['f2_read_ledger']
+    _no_sealed_reads(led, 'summary_f1_f2_atlas.f2_read_ledger')
+    need((led['n_images'], led['n_tem'], led['n_sbfsem']) == (41, 34, 7), 'f2_read_ledger image counts')
+    lock = s['sbfsem_threshold_lock']
+    need(lock['locked_primary'] == 'q_full@0.015' and lock['secondary'] == 'q_full@0.010', f'threshold lock {lock}')
+    th = s['thresholds']['sbf_part_b_ens3']
+    need(set(th) == {'q_full@0.015', 'q_full@0.010'}, f'sbf_part_b_ens3 thresholds {sorted(th)}')
+    heads = s['f1_verified']['sbfsem_part_b_ens3_headlines']
+    need({'q_full@0.015', 'q_full@0.010'} <= set(heads), 'q_full@0.015 / @0.010 headlines not side by side')
+    with _dec41f_file(root, 'atlas_frames_emdino.csv').open(newline='', encoding='utf-8') as fh:
+        rows = list(csv.DictReader(fh))
+    ids = [r['frame_id'] for r in rows]
+    need(len(rows) == 41 and len(set(ids)) == 41 and DET05 not in ids, f'atlas_frames_emdino.csv {len(rows)} rows')
+    need(sorted(r['modality'] for r in rows) == ['sbfsem'] * 7 + ['tem'] * 34, 'atlas CSV modality split')
+    sealed = set(_dec41f_json(root, 'protocol_freeze.json')['firewall']['reserved_frames'])
+    sealed |= set(_dec41f_json(root, 'protocol_freeze.json')['firewall']['fold_locked_frames'])
+    need(len(sealed) == 11 and not sealed & set(ids), 'atlas CSV touches a sealed frame')
+    return {'n_images': 41, 'n_tem': 34, 'n_sbfsem': 7, 'locked_primary': lock['locked_primary'],
+            'secondary': lock['secondary'], 'os80_iib_05_read': False}
+
+
+def check_dec41f_f3_patterns(root: Path, allow_partial: bool) -> dict:
+    """F3 R1 + R2: 0 sealed reads and Os80_IIb_05 unread in both summaries and ledgers, B = 500 feature-permuted null,
+    strict F7 < 0.10 fails 6/6, the frozen cyclic axial test is INCONCLUSIVE (0/27) and the exploratory 5,040-ordering
+    counts stay 6/3/18; zero heavy modules and 0 GPU-h."""
+    fw = _dec41f_json(root, 'protocol_freeze.json')['firewall']
+    sealed = set(fw['reserved_frames']) | set(fw['fold_locked_frames']) | {DET05}
+    for name in ('summary_f3_patterns.json', 'summary_f3_patterns_r2.json', 'read_ledger.json', 'read_ledger_r2.json'):
+        rec = _dec41f_json(root, name)
+        _no_sealed_reads(rec, name)
+        if name.startswith('read_ledger'):
+            need(rec['n_frames_read'] == len(rec['frames_read']) == 41 and rec['refused_requests'] == [],
+                 f'{name}: frames_read {rec["n_frames_read"]}')
+            need(not sealed & set(rec['frames_read']), f'{name}: reads a sealed frame')
+        else:
+            need(rec['compute']['gpu_hours'] == 0.0 and rec['compute']['heavy_modules_imported'] == [],
+                 f'{name}: compute {rec["compute"]}')
+            _no_sealed_reads(rec['read_ledger_summary'], f'{name}.read_ledger_summary')
+    r2 = _dec41f_json(root, 'summary_f3_patterns_r2.json')
+    need(r2['decision_id'] == 'DEC-41f.1' and r2['parent_decision'] == 'DEC-41f', 'R2 decision ids')
+    b3 = r2['B3_latent_modes']
+    bs = {f'{k}.{v}': d['B'] for k, c in b3['comparisons'].items() for v, d in c.items()
+          if isinstance(d, dict) and 'B' in d}
+    need(len(bs) == 8 and set(bs.values()) == {500}, f'B3 null B {bs}')
+    f7 = b3['F7_gate']
+    r2max = f7['max_cv_r2_full_7d']
+    need(f7['strict'] is True and f7['threshold'] == 0.1 and f7['verdict'] == 'FAIL', f'F7 gate {f7["verdict"]}')
+    need(len(r2max) == 6 and all(v >= 0.1 for v in r2max.values()), f'F7 not 6/6 failing: {r2max}')
+    ax = r2['B2_scale_resolution']['axial']
+    need(ax['frozen_cyclic_verdict'].startswith('INCONCLUSIVE') and '0/27' in ax['frozen_cyclic_verdict'],
+         f'frozen cyclic verdict {ax["frozen_cyclic_verdict"]!r}')
+    need(ax['n_features_available'] == 27 and ax['n_slices'] == 7, 'axial feature / slice counts')
+    counts = ax['exploratory_verdict_counts']
+    need(counts == {'ci_excludes_zero': 6, 'suggestive_ci_includes_zero': 3, 'not_detected': 18},
+         f'exploratory 5,040-ordering counts {counts}')
+    need('exploratory' in ax['inference_hierarchy']['exploratory'], '5,040-ordering test not labelled exploratory')
+    need(ax['z_pitch_nm'] == [50.0, 70.0] and ax['z_pitch_status'] == 'UNRESOLVED', 'dual Z-pitch not kept')
+    return {'B': 500, 'f7_failing': f'{sum(v >= 0.1 for v in r2max.values())}/{len(r2max)}',
+            'frozen_cyclic_verdict': ax['frozen_cyclic_verdict'], 'exploratory_counts': counts}
+
+
+# ===================================================================================== DEC-41g / DEC-41g.1 checks ==
+# The six DEC-41g receipts (freeze, historical R1 summary + ledger, additive R2 summary + ledger, NOTES.md) and their
+# ``.sha256`` sidecars are always required: a missing file is a FAILURE even under ``--allow-partial`` (never
+# ``Absent``). They read the committed JSON / Markdown only (no image, no logit, no torch / omniem / scipy call).
+DEC41G = '2026-12-17-1-11-dec41g-discrepancy'
+DEC41G_PAIRS = (('protocol_freeze_dec41g.json', 'protocol_freeze_dec41g.sha256'),
+                ('summary_dec41g.json', 'summary_dec41g.sha256'),
+                ('read_ledger_dec41g.json', 'read_ledger_dec41g.sha256'),
+                ('summary_dec41g_r2.json', 'summary_dec41g_r2.sha256'),
+                ('read_ledger_dec41g_r2.json', 'read_ledger_dec41g_r2.sha256'),
+                ('NOTES.md', 'NOTES.sha256'))
+DEC41G_FAMILIES = ('A', 'B')
+DEC41G_N_PRIMARY = 6
+DEC41G_WILCOXON = 'scipy.stats.wilcoxon exact two-sided'
+DEC41G_TEM_COUNTS = {'Human_intersect_DualAI': 9490, 'DualAI_minus_Human': 1110, 'Human_minus_DualAI': 807,
+                     'SingleAI_only_EMDINO': 263, 'SingleAI_only_DINOv2': 444}
+DEC41G_SBF_COUNTS = {'Human_intersect_DualAI': 673, 'DualAI_minus_Human': 598, 'Human_minus_DualAI': 1515}
+# any key naming a p-value, a Holm / Wilcoxon / sign-flip test result (SBF-SEM 0031 is descriptive only)
+_P_KEY_RE = re.compile(r'(^|_)p(_|$)|p_?val|holm|wilcoxon|signflip|sign_flip', re.IGNORECASE)
+
+
+def _dec41g_file(root: Path, name: str) -> Path:
+    p = release_dir(root, DEC41G) / name
+    need(p.is_file(), f'{DEC41G}/{name}: required DEC-41g receipt missing (never skipped)')
+    return p
+
+
+def _dec41g_json(root: Path, name: str) -> dict:
+    return load_json(_dec41g_file(root, name))
+
+
+def _p_value_keys(obj, path: str = '') -> list[str]:
+    """Every key path inside ``obj`` (recursive over dicts and lists) whose key names a p-value or test result."""
+    out: list[str] = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            kp = f'{path}/{k}'
+            if _P_KEY_RE.search(str(k)):
+                out.append(kp)
+            out += _p_value_keys(v, kp)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            out += _p_value_keys(v, f'{path}/{i}')
+    return out
+
+
+def check_dec41g_sidecars(root: Path, allow_partial: bool) -> dict:
+    """All 6 DEC-41g ``<stem>.sha256`` sidecars are canonical single records and match their targets bit-exact."""
+    digests = {}
+    for target, sidecar in DEC41G_PAIRS:
+        sc, tp = _dec41g_file(root, sidecar), _dec41g_file(root, target)
+        expected, _ = parse_sidecar(sc, expected_name=target)
+        got = sha256_file(tp)
+        need(got == expected, f'{DEC41G}/{target}: sha256 {got[:12]} != {sidecar} {expected[:12]}')
+        digests[target] = got
+    return {'n_verified': len(digests), 'protocol_freeze_dec41g_sha256': digests['protocol_freeze_dec41g.json'],
+            'notes_md_sha256': digests['NOTES.md']}
+
+
+def check_dec41g_freeze_r1_preservation(root: Path, allow_partial: bool) -> dict:
+    """R1 and R2 receipts reference the freeze sidecar digest; the R2 chain pins the preserved R1 summary and ledger
+    bit-exact; R2 reproduces every R1 primary delta set, primary p and Holm p (12 each, 0 diffs, compared here
+    directly), the SBF-SEM block and both INCONCLUSIVE verdicts."""
+    freeze, _ = parse_sidecar(_dec41g_file(root, 'protocol_freeze_dec41g.sha256'),
+                              expected_name='protocol_freeze_dec41g.json')
+    need(sha256_file(_dec41g_file(root, 'protocol_freeze_dec41g.json')) == freeze,
+         'protocol_freeze_dec41g.json != its sidecar')
+    r1, r2 = _dec41g_json(root, 'summary_dec41g.json'), _dec41g_json(root, 'summary_dec41g_r2.json')
+    l1, l2 = _dec41g_json(root, 'read_ledger_dec41g.json'), _dec41g_json(root, 'read_ledger_dec41g_r2.json')
+    for name, s in (('summary_dec41g.json', r1), ('summary_dec41g_r2.json', r2)):
+        need(s.get('protocol_freeze_dec41g_sha256') == freeze and s['protocol_freeze']['sha256'] == freeze,
+             f'{name}: protocol_freeze_dec41g_sha256 drift')
+    for name, led in (('read_ledger_dec41g.json', l1), ('read_ledger_dec41g_r2.json', l2)):
+        pf = led['protocol_freeze']
+        need(pf['sha256'] == freeze and pf['sidecar_verified'] is True, f'{name}: protocol_freeze block drift')
+    need(r2['round'] == 'R2' and l2['round'] == 'R2' and r2['decision_id'] == 'DEC-41g', 'R2 round / decision ids')
+    sha_s1 = sha256_file(_dec41g_file(root, 'summary_dec41g.json'))
+    sha_l1 = sha256_file(_dec41g_file(root, 'read_ledger_dec41g.json'))
+    rep = r2['r1_reproduction']
+    need(rep['r1_summary_sha256'] == sha_s1 and rep['r1_ledger_sha256'] == sha_l1,
+         'summary_dec41g_r2.r1_reproduction does not pin the preserved R1 summary / ledger')
+    chk = l2['r1_receipt_check']
+    need(chk['all_match_sidecars'] is True and chk['r1_files_written'] == 0, f'R2 ledger r1_receipt_check {chk}')
+    pinned = {Path(f['path']).name: f['sha256'] for f in chk['files'] if f['role'] == 'Round-1 receipt'}
+    need(pinned == {'summary_dec41g.json': sha_s1, 'read_ledger_dec41g.json': sha_l1},
+         f'R2 ledger pins {sorted(pinned)} instead of the preserved R1 receipts')
+    n_sets = n_diff = 0
+    for fam in DEC41G_FAMILIES:
+        f1, f2 = r1['tem']['families'][fam]['primary_features'], r2['tem']['families'][fam]['primary_features']
+        need(set(f1) == set(f2) and len(f2) == DEC41G_N_PRIMARY, f'family {fam}: primary features differ')
+        for feat in sorted(f2):
+            n_sets += 1
+            n_diff += sum(f1[feat][k] != f2[feat][k] for k in ('deltas', 'primary_p', 'holm_p'))
+        v = rep['families'][fam]
+        need(v['r1_verdict'] == v['r2_verdict'] == 'INCONCLUSIVE' and v['verdict_identical'] is True,
+             f'family {fam}: verdict R1 {v["r1_verdict"]} / R2 {v["r2_verdict"]}')
+    need(n_sets == 12 and n_diff == 0, f'R1 vs R2: {n_diff} differing delta / p / Holm values over {n_sets} sets')
+    need((rep['n_primary_delta_sets'], rep['n_primary_p_values'], rep['n_holm_p_values']) == (12, 12, 12)
+         and (rep['n_primary_delta_sets_differing'], rep['n_primary_p_values_differing'],
+              rep['n_holm_p_values_differing']) == (0, 0, 0) and rep['verdicts_identical'] is True,
+         'r1_reproduction counters')
+    need(r1['sbfsem_0031']['block'] == r2['sbfsem_0031']['block'] and rep['sbfsem_block_identical'] is True,
+         'SBF-SEM 0031 block differs between R1 and R2')
+    need(r1['tem']['site_counts_total'] == r2['tem']['site_counts_total'] and rep['site_counts_identical'] is True,
+         'TEM site counts differ between R1 and R2')
+    return {'protocol_freeze_dec41g_sha256': freeze, 'r1_summary_sha256': sha_s1, 'r1_ledger_sha256': sha_l1,
+            'n_sets_compared': n_sets, 'n_diffs': n_diff, 'verdicts': 'INCONCLUSIVE/INCONCLUSIVE'}
+
+
+def check_dec41g_custody(root: Path, allow_partial: bool) -> dict:
+    """R1 and R2 ledgers and summaries: 0 reserved / fold-locked reads, Os80_IIb_05 unread, 0 SSD writes, 0 refusals,
+    8 frames read outside the frozen firewall; R2 ledger 65 opened = 63 pinned + 2 self-checked, ssd_writes_scope."""
+    fw = _dec41g_json(root, 'protocol_freeze_dec41g.json')['firewall']
+    need(len(fw['reserved_frames']) == 8 and len(fw['fold_locked_frames']) == 3, 'freeze firewall lists')
+    sealed = set(fw['reserved_frames']) | set(fw['fold_locked_frames']) | {fw['detection_stress_frame'], DET05}
+    recs = {name: _dec41g_json(root, name) for name in ('read_ledger_dec41g.json', 'read_ledger_dec41g_r2.json')}
+    for name in ('summary_dec41g.json', 'summary_dec41g_r2.json'):
+        s = _dec41g_json(root, name)
+        recs[f'{name}.custody'] = s['custody']
+        c = s['compute']
+        need(c['gpu_h'] == 0.0 and c['torch_imported'] is False and c['training_runs'] == 0
+             and c['inference_runs'] == 0, f'{name}: compute {c}')
+    for name, rec in recs.items():
+        _no_sealed_reads(rec, name)
+        need(rec.get('ssd_writes') == 0 and rec.get('n_refused') == 0,
+             f'{name}: ssd_writes {rec.get("ssd_writes")!r}, n_refused {rec.get("n_refused")!r}')
+        need(len(rec['frames_read']) == 8 and not sealed & set(rec['frames_read']), f'{name}: frames_read')
+    l2 = recs['read_ledger_dec41g_r2.json']
+    need((l2['n_files_opened'], l2['n_pinned_inputs_matched'], l2['n_unpinned_freeze_self_checked'])
+         == (65, 63, 2) and len(l2['files']) == 65 and len(l2['unpinned_freeze_self_checked']) == 2,
+         f'R2 ledger custody counts {l2["n_files_opened"]}/{l2["n_pinned_inputs_matched"]}/'
+         f'{l2["n_unpinned_freeze_self_checked"]}')
+    need((l2['n_pinned_repo_inputs_matched'], l2['n_pinned_ssd_inputs_matched']) == (36, 27), 'R2 pinned split')
+    need(l2.get('n_symlink_refused') == 0, f'R2 ledger n_symlink_refused {l2.get("n_symlink_refused")!r}')
+    scope = l2.get('ssd_writes_scope')
+    need(isinstance(scope, str) and 'application-level' in scope, f'R2 ledger ssd_writes_scope {scope!r}')
+    need(all(f['sha256_matches_freeze'] is True for f in l2['files']
+             if f['path'] not in set(l2['unpinned_freeze_self_checked'])), 'an R2 pinned input does not match')
+    return {'n_files_opened': 65, 'n_pinned_inputs_matched': 63, 'n_unpinned_freeze_self_checked': 2,
+            'n_reserved_frames_read': 0, 'n_fold_locked_read': 0, 'os80_iib_05_read': False, 'ssd_writes': 0}
+
+
+def check_dec41g_statistics(root: Path, allow_partial: bool) -> dict:
+    """6 pre-registered primary features, exploratory_secondary quarantined outside Holm, Families A and B on
+    n_frames_eligible = 4 (underpowered, 0/6 Holm, INCONCLUSIVE) in R1 and R2, 0 R2 Wilcoxon substitutions, the
+    frozen TEM / SBF-SEM site counts, zero p-value keys anywhere in the descriptive SBF-SEM 0031 section, and
+    NOTES.sha256 == sha256(NOTES.md)."""
+    fz = _dec41g_json(root, 'protocol_freeze_dec41g.json')
+    prim = fz['primary_features']
+    expl = fz['exploratory_secondary_quarantined']['features']
+    need(len(prim) == len(set(prim)) == DEC41G_N_PRIMARY and not set(prim) & set(expl), f'frozen features {prim}')
+    need(fz['statistical_plan']['sbfsem_0031']['descriptive_only'] is True
+         and fz['statistical_plan']['sbfsem_0031']['zero_p_values'] is True, 'freeze: SBF-SEM not descriptive only')
+    r1, r2 = _dec41g_json(root, 'summary_dec41g.json'), _dec41g_json(root, 'summary_dec41g_r2.json')
+    need(r2['design']['primary_features'] == prim and r2['design']['exploratory_secondary_quarantined'] == expl,
+         'R2 design features differ from the freeze')
+    for label, s in (('R1', r1), ('R2', r2)):
+        for fam in DEC41G_FAMILIES:
+            f = s['tem']['families'][fam]
+            tag = f'{label} family {fam}'
+            need(set(f['primary_features']) == set(prim), f'{tag}: primary features {sorted(f["primary_features"])}')
+            need(f['n_frames_eligible'] == 4 and len(f['frames_eligible']) == 4 and f['underpowered_for_holm'] is True,
+                 f'{tag}: n_frames_eligible {f["n_frames_eligible"]}, underpowered {f["underpowered_for_holm"]}')
+            need(f['n_holm_rejections'] == 0 and f['n_signflip_holm_rejections'] == 0
+                 and not any(v['holm_reject_at_0_05'] for v in f['primary_features'].values()),
+                 f'{tag}: Holm rejections {f["n_holm_rejections"]}')
+            ex = f['exploratory_secondary']
+            need(ex['in_holm_family'] is False and ex['quarantined'] is True and set(ex['features']) == set(expl),
+                 f'{tag}: exploratory_secondary not quarantined')
+            need(not [k for k in _p_value_keys(ex['features']) if 'holm' in k.lower()],
+                 f'{tag}: exploratory feature carries a Holm value')
+    for fam in DEC41G_FAMILIES:
+        methods = {v['primary_p_method'] for v in r2['tem']['families'][fam]['primary_features'].values()}
+        subs = [k for k, v in r2['tem']['families'][fam]['primary_features'].items() if v.get('wilcoxon_substituted')]
+        need(methods == {DEC41G_WILCOXON} and not subs, f'R2 family {fam}: methods {methods}, substituted {subs}')
+    rep = r2['r1_reproduction']
+    need(rep['n_r2_substitutions'] == 0 and rep['r2_substituted_features'] == [], 'R2 Wilcoxon substitutions')
+    tot = r2['tem']['site_counts_total']
+    tem = {k: tot[k]['n_measurable'] for k in DEC41G_TEM_COUNTS}
+    need(tem == DEC41G_TEM_COUNTS, f'TEM measurable site counts {tem}')
+    sb = r2['sbfsem_0031']
+    need(sb['descriptive_only'] is True and sb['px_nm'] == 7.0 and sb['z_pitch_nm'] == 'UNRESOLVED {50, 70}',
+         'SBF-SEM 0031 block not descriptive / dual Z-pitch')
+    sbf = {k: sb['block']['strata'][k]['n_measurable'] for k in DEC41G_SBF_COUNTS}
+    need(sbf == DEC41G_SBF_COUNTS, f'SBF-SEM 0031 measurable site counts {sbf}')
+    for label, s in (('R1', r1), ('R2', r2)):
+        pk = _p_value_keys(s['sbfsem_0031'])
+        need(not pk, f'{label} sbfsem_0031 carries p-value keys {pk[:5]}')
+    notes, _ = parse_sidecar(_dec41g_file(root, 'NOTES.sha256'), expected_name='NOTES.md')
+    need(sha256_file(_dec41g_file(root, 'NOTES.md')) == notes, 'NOTES.md != NOTES.sha256')
+    return {'n_primary': DEC41G_N_PRIMARY, 'n_exploratory_quarantined': len(expl), 'n_frames_eligible': {'A': 4, 'B': 4},
+            'holm_rejections': '0/6 + 0/6', 'verdict': 'INCONCLUSIVE', 'n_r2_substitutions': 0,
+            'tem_measurable': tem, 'sbfsem_measurable': sbf, 'sbfsem_p_value_keys': 0}
+
+
+# ============================================================ DEC-41h Member #1 closeout receipt mirror checks ==
+M1_CLOSEOUT = '2026-12-17-1-11-m1-closeout-receipts'
+M1_CLOSEOUT_FILES = (
+    'cavity_bracketed_proto/cavity_bracketed_summary.json',
+    'cavity_bracketed_proto/firewall_audit.json',
+    'dual_model_robustness/dual_model_cluster_summary.json',
+    'dual_model_robustness/firewall_audit.json',
+    'dual_model_robustness/pairing_radius_sensitivity.csv',
+    'gap_pattern_discovery/firewall_audit.json',
+    'gap_pattern_discovery/sbfsem_3d_pattern_stats.json',
+    'gap_pattern_discovery/tem28_pattern_stats.json',
+    'kidney_transfer/README.md',
+    'kidney_transfer/kidney_transfer_metrics.csv',
+)
+
+
+def _m1_file(root: Path, subdir: str, rel: str, label: str) -> Path:
+    p = release_dir(root, subdir) / rel
+    need(p.is_file(), f'{subdir}/{rel}: required {label} receipt missing (never skipped)')
+    return p
+
+
+def _verify_m1_sha256sums(root: Path, subdir: str, expected_files: tuple[str, ...], label: str) -> dict[str, str]:
+    sums_path = _m1_file(root, subdir, 'SHA256SUMS.txt', label)
+    notes_path = _m1_file(root, subdir, 'NOTES.md', label)
+    need(bool(notes_path.read_text(encoding='utf-8').strip()), f'{subdir}/NOTES.md is empty')
+    raw_sums = sums_path.read_text(encoding='utf-8')
+    need(raw_sums.endswith('\n'), f'{subdir}/SHA256SUMS.txt missing trailing newline')
+    digests: dict[str, str] = {}
+    for line in raw_sums[:-1].split('\n'):
+        need(bool(line) and line == line.strip(), f'{subdir}/SHA256SUMS.txt malformed whitespace line: {line!r}')
+        parts = line.split()
+        need(len(parts) == 2 and bool(_SHA256_HEX_RE.fullmatch(parts[0])) and parts[1] not in digests,
+             f'{subdir}/SHA256SUMS.txt bad line: {line!r}')
+        digests[parts[1]] = parts[0].lower()
+    need(tuple(sorted(digests)) == expected_files,
+         f'{subdir}/SHA256SUMS.txt files {sorted(digests)} != {list(expected_files)}')
+    for rel, want in digests.items():
+        got = sha256_file(_m1_file(root, subdir, rel, label))
+        need(got == want, f'{subdir}/{rel}: sha256 {got[:12]} != {want[:12]}')
+    return digests
+
+
+def _m1c_file(root: Path, rel: str) -> Path:
+    return _m1_file(root, M1_CLOSEOUT, rel, 'Member #1 closeout')
+
+
+def check_m1_closeout_sha256_and_firewall(root: Path, allow_partial: bool) -> dict:
+    """All 10 mirrored Member #1 receipts match ``SHA256SUMS.txt`` bit-exact, ``NOTES.md`` exists, and all audited
+    firewall records report 0 reserved / fold-locked / Os80_IIb_05 reads and ``torch_imported is False``."""
+    digests = _verify_m1_sha256sums(root, M1_CLOSEOUT, M1_CLOSEOUT_FILES, 'Member #1 closeout')
+    audits = {}
+    for fw_rel in ('dual_model_robustness/firewall_audit.json',
+                   'cavity_bracketed_proto/firewall_audit.json',
+                   'gap_pattern_discovery/firewall_audit.json'):
+        doc = load_json(_m1c_file(root, fw_rel))
+        need(doc.get('n_reserved_frames_read') == 0 and doc.get('n_fold_locked_read') == 0
+             and doc.get('n_os80_iib_05_read') == 0 and doc.get('torch_imported') is False,
+             f'{M1_CLOSEOUT}/{fw_rel}: firewall/torch violation {doc}')
+        audits[fw_rel] = doc.get('n_legal_frames_read', doc.get('n_tem_frames_read', doc.get('n_tem_highmag_frames_read')))
+    dm_fw = load_json(_m1c_file(root, 'dual_model_robustness/dual_model_cluster_summary.json')).get('firewall', {})
+    need(dm_fw.get('n_legal_tem_frames') == 34 and dm_fw.get('n_high_mag_frames') == 28
+         and dm_fw.get('n_high_mag_clusters') == 24 and dm_fw.get('n_reserved_frames_read') == 0
+         and dm_fw.get('n_fold_locked_read') == 0 and dm_fw.get('n_os80_iib_05_read') == 0,
+         f'{M1_CLOSEOUT}/dual_model_robustness/dual_model_cluster_summary.json: firewall violation {dm_fw}')
+    audits['dual_model_robustness/dual_model_cluster_summary.json'] = dm_fw['n_legal_tem_frames']
+    return {'n_verified': len(digests), 'audits': audits, 'n_reserved_frames_read': 0, 'torch_imported': False}
+
+
+def check_m1_closeout_key_metrics(root: Path, allow_partial: bool) -> dict:
+    """Verify key parsed invariants across the mirrored cluster CCC, pairing-radius, cavity, TEM/SBF-SEM gap, and kidney files."""
+    dm = load_json(_m1c_file(root, 'dual_model_robustness/dual_model_cluster_summary.json'))
+    hm = dm['high_mag_28frames_24clusters']
+    tau = hm['tau_densa_unfiltered_median_nm']
+    frag = hm['fragmentation_per_10um']
+    need(tau['n_clusters'] == 24 and tau['n_frames'] == 28 and frag['n_clusters'] == 24 and frag['n_frames'] == 28,
+         f'dual_model_cluster_summary counts tau=({tau["n_clusters"]},{tau["n_frames"]}) frag=({frag["n_clusters"]},{frag["n_frames"]})')
+    tau_ccc = float(tau['cluster_diff_m1_minus_m2']['lins_ccc'])
+    frag_ccc = float(frag['cluster_diff_m1_minus_m2']['lins_ccc'])
+    need(0.779 <= tau_ccc <= 0.783 and 0.178 <= frag_ccc <= 0.182,
+         f'24-cluster Lin CCC out of range: tau={tau_ccc:.4f}, frag={frag_ccc:.4f}')
+
+    with _m1c_file(root, 'dual_model_robustness/pairing_radius_sensitivity.csv').open(encoding='utf-8', newline='') as f:
+        pr_rows = [r for r in csv.DictReader(f) if r.get('scope') == 'pooled_28_frames']
+    r1500 = [r for r in pr_rows if float(r['sep_max_nm']) == 1500.0]
+    need(len(r1500) == 1, f'pairing_radius_sensitivity missing pooled_28_frames 1500 nm row')
+    flip_1500 = float(r1500[0]['base_fused_flip_to_split_pct'])
+    need(19.5 <= flip_1500 <= 20.5, f'1500 nm flip_to_split {flip_1500}%')
+
+    tem = load_json(_m1c_file(root, 'gap_pattern_discovery/tem28_pattern_stats.json'))
+    rr600 = float(tem['pattern4_compartment_density']['sep_600nm']['split_paired_vs_single_band_rate_ratio'])
+    rr1500 = float(tem['pattern4_compartment_density']['sep_1500nm']['split_paired_vs_single_band_rate_ratio'])
+    need(0.53 <= rr600 <= 0.56 and 1.70 <= rr1500 <= 1.76, f'rate ratio 600={rr600}, 1500={rr1500}')
+    need(tem['corpus']['n_paired_gaps'] == 147, f'n_paired_gaps {tem["corpus"]["n_paired_gaps"]}')
+    p1 = tem['pattern1_size_distribution']
+    sharp_med = float(p1['by_subtype']['sharp_clean_opening']['median_nm'])
+    graz_med = float(p1['by_subtype']['grazing_attenuated_fade']['median_nm'])
+    tem_p = float(p1['sharp_vs_grazing_mwu_p'])
+    need(477.0 <= sharp_med <= 478.2 and 144.2 <= graz_med <= 145.2 and tem_p < 1e-6,
+         f'TEM gaps {sharp_med}/{graz_med} p={tem_p}')
+
+    cav = load_json(_m1c_file(root, 'cavity_bracketed_proto/cavity_bracketed_summary.json'))['nominal']
+    need(float(cav['direct_swap_rate_all_bm']) == 0.0 and float(cav['direct_swap_rate_both_resolved']) == 0.0
+         and 0.105 <= float(cav['coverage_resolved']) <= 0.115, f'cavity nominal {cav}')
+
+    sbf = load_json(_m1c_file(root, 'gap_pattern_discovery/sbfsem_3d_pattern_stats.json'))
+    sam_t = sbf['sam2_tracks']['n_transient_1slice'] / sbf['sam2_tracks']['n_tracks']
+    em_t = sbf['independent_emdino_tracks']['n_transient_1slice'] / sbf['independent_emdino_tracks']['n_tracks']
+    need(0.70 <= sam_t <= 0.71 and 0.80 <= em_t <= 0.815, f'SBF transients sam2={sam_t:.4f}, emdino={em_t:.4f}')
+    sbf_l = sbf['independent_emdino_ge3_vs_transient_1slice']['L_gap_nm']
+    ge3_med, tr_med, sbf_p = float(sbf_l['ge3_median']), float(sbf_l['transient1_median']), float(sbf_l['mwu_p'])
+    need(359.0 <= ge3_med <= 361.0 and 146.0 <= tr_med <= 147.0 and 0.006 <= sbf_p <= 0.007,
+         f'SBF >=3 vs 1-slice {ge3_med}/{tr_med} p={sbf_p}')
+
+    with _m1c_file(root, 'kidney_transfer/kidney_transfer_metrics.csv').open(encoding='utf-8', newline='') as f:
+        k_rows = list(csv.DictReader(f))
+    need(len(k_rows) == 38, f'kidney rows {len(k_rows)}')
+    cross_org = [float(r['dice']) for r in k_rows
+                 if r['method'].startswith('forknetv5_') or r['method'] == 'gbmseg_kidney1shot_full560']
+    need(bool(cross_org) and max(cross_org) <= 0.11, f'kidney cross-organ max Dice {max(cross_org):.4f}')
+    return {'dual_model_24cluster_ccc': {'tau_densa': round(tau_ccc, 4), 'fragmentation': round(frag_ccc, 4)},
+            'flip_1500_pct': round(flip_1500, 2), 'rate_ratio_600_1500': [round(rr600, 3), round(rr1500, 3)],
+            'cavity_resolved': float(cav['coverage_resolved']), 'tem_sharp_vs_grazing_p': tem_p,
+            'sbf_transients': [round(sam_t, 4), round(em_t, 4)], 'sbf_ge3_vs_1_p': sbf_p,
+            'kidney_cross_organ_max_dice': round(max(cross_org), 4)}
+
+
+# ============================================================ DEC-41i Member #1 density-physics & SAM2 cycle checks ==
+M1_DENSITY_PHYSICS = '2026-12-18-1-11-m1-density-physics-receipts'
+M1_DENSITY_PHYSICS_FILES = (
+    'bm_followup/emdino_lora_a1_cnull_summary.csv',
+    'bm_followup/gaussian_phantom.csv',
+    'bm_followup/sam2_cycle_brush_reference.csv',
+    'bm_followup/sam2_cycle_metrics.csv',
+    'density_geometry/density_agreement.csv',
+    'density_geometry/density_sbf_planes.csv',
+    'density_geometry/density_shared_agreement.csv',
+    'density_geometry/density_tem_by_pitch.csv',
+    'density_geometry/density_tem_clusters.csv',
+    'density_geometry/dinov2_geometry_all_layers.csv',
+    'density_geometry/emdino_geometry_all_layers.csv',
+    'density_geometry/firewall_audit.json',
+)
+_M1DP_BLOCKED_IDS = frozenset({'03', '04', '05', '09', '19', '20', '25', '27', '30', '34', '36', '37'})
+_M1DP_BLOCKED_FRAMES = frozenset(f'Os80_IIb_{i}' for i in _M1DP_BLOCKED_IDS)
+
+
+def _m1dp_file(root: Path, rel: str) -> Path:
+    return _m1_file(root, M1_DENSITY_PHYSICS, rel, 'Member #1 density-physics')
+
+
+def check_m1_density_physics_sha256_and_firewall(root: Path, allow_partial: bool) -> dict:
+    """All 12 mirrored density-physics / SAM2 cycle receipts match ``SHA256SUMS.txt`` bit-exact, ``NOTES.md`` exists,
+    and ``density_geometry/firewall_audit.json`` confirms 0 reserved / fold-locked / Os80_IIb_05 reads."""
+    digests = _verify_m1_sha256sums(root, M1_DENSITY_PHYSICS, M1_DENSITY_PHYSICS_FILES, 'Member #1 density-physics')
+    fw = load_json(_m1dp_file(root, 'density_geometry/firewall_audit.json'))
+    need(fw.get('n_reserved_frames_read') == 0 and fw.get('n_fold_locked_read') == 0,
+         f'{M1_DENSITY_PHYSICS}/density_geometry/firewall_audit.json: firewall violation {fw}')
+    need(fw.get('tem_clusters') == 24 and fw.get('sbf_layers') == [25, 26, 27, 28, 29, 30, 31],
+         f'{M1_DENSITY_PHYSICS}/density_geometry/firewall_audit.json: unexpected cluster/sbf scope')
+    need(set(fw.get('blocked_ids', [])) == _M1DP_BLOCKED_IDS,
+         f'{M1_DENSITY_PHYSICS}/density_geometry/firewall_audit.json: blocked_ids mismatch')
+    tem_frames = fw.get('tem_frames', [])
+    need(len(tem_frames) == 28 and len(set(tem_frames)) == 28 and not (set(tem_frames) & _M1DP_BLOCKED_FRAMES),
+         f'{M1_DENSITY_PHYSICS}/density_geometry/firewall_audit.json: invalid or blocked tem_frames')
+    return {'n_verified': len(digests), 'n_tem_frames': len(tem_frames), 'tem_clusters': fw['tem_clusters'],
+            'n_sbf_layers': len(fw['sbf_layers']), 'n_reserved_frames_read': 0, 'n_fold_locked_read': 0}
+
+
+def check_m1_density_physics_key_metrics(root: Path, allow_partial: bool) -> dict:
+    """Verify key parsed invariants across density decoupling, Gaussian phantom, degradation, and SAM 2.1 cycle CSVs."""
+    with _m1dp_file(root, 'density_geometry/density_agreement.csv').open(encoding='utf-8', newline='') as f:
+        da_rows = list(csv.DictReader(f))
+    need(len(da_rows) == 28, f'density_agreement rows {len(da_rows)}')
+    da = {(r['modality'], r['scale_nm'], r['metric']): r for r in da_rows}
+    mw = da[('TEM', '80', 'mask_width_nm')]
+    fwhm = da[('TEM', '80', 'band_fwhm_nm')]
+    integ = da[('TEM', '80', 'integral_nm')]
+    need(int(mw['n_pairs']) == 24 and 83.5 <= float(mw['emdino']) <= 83.8 and 51.8 <= float(mw['dinov2']) <= 52.2
+         and 0.020 <= float(mw['ccc']) <= 0.026, f'TEM mask_width_nm {mw}')
+    need(int(fwhm['n_pairs']) == 24 and 29.4 <= float(fwhm['emdino']) <= 29.7 and 28.7 <= float(fwhm['dinov2']) <= 29.1
+         and 0.875 <= float(fwhm['ccc']) <= 0.885, f'TEM band_fwhm_nm {fwhm}')
+    need(int(integ['n_pairs']) == 24 and 20.3 <= float(integ['emdino']) <= 20.6 and 21.0 <= float(integ['dinov2']) <= 21.4
+         and 0.780 <= float(integ['ccc']) <= 0.788, f'TEM integral_nm {integ}')
+    het_ccc = float(da[('TEM', '80', 'heterogeneity')]['ccc'])
+    tort_ccc = float(da[('TEM', '80', 'tortuosity')]['ccc'])
+    tilt50_ccc = float(da[('SBF-SEM', '50', 'tilt_deg')]['ccc'])
+    tilt70_ccc = float(da[('SBF-SEM', '70', 'tilt_deg')]['ccc'])
+    need(0.320 <= het_ccc <= 0.327 and 0.534 <= tort_ccc <= 0.541
+         and 0.065 <= tilt50_ccc <= 0.072 and 0.094 <= tilt70_ccc <= 0.102,
+         f'non-confirmatory bounds het={het_ccc}, tort={tort_ccc}, tilt={tilt50_ccc}/{tilt70_ccc}')
+
+    with _m1dp_file(root, 'bm_followup/gaussian_phantom.csv').open(encoding='utf-8', newline='') as f:
+        gp_rows = list(csv.DictReader(f))
+    need(len(gp_rows) == 21, f'gaussian_phantom rows {len(gp_rows)}')
+    gp_max_err = max(abs(float(r['error'])) for r in gp_rows)
+    need(0.480 <= gp_max_err <= 0.482, f'gaussian_phantom max error {gp_max_err}')
+
+    with _m1dp_file(root, 'bm_followup/emdino_lora_a1_cnull_summary.csv').open(encoding='utf-8', newline='') as f:
+        deg_rows = list(csv.DictReader(f))
+    need(len(deg_rows) == 9, f'degradation rows {len(deg_rows)}')
+    need(all(int(r['n_dual']) == 0 for r in deg_rows), 'expected n_dual == 0 across all 9 degradation rows')
+    ds_551 = [float(r['rematched_medae_nm']) for r in deg_rows
+              if float(r['pitch_nm']) == 5.51 and float(r['blur_fwhm_nm']) == 0 and float(r['noise']) == 0]
+    ds_700 = [float(r['rematched_medae_nm']) for r in deg_rows
+              if float(r['pitch_nm']) == 7.0 and float(r['blur_fwhm_nm']) == 0 and float(r['noise']) == 0]
+    blur_only = [float(r['rematched_medae_nm']) for r in deg_rows
+                 if float(r['blur_fwhm_nm']) in (20.0, 40.0) and float(r['noise']) == 0]
+    need(len(ds_551) == 1 and 1.96 <= ds_551[0] <= 2.00 and len(ds_700) == 1 and 2.55 <= ds_700[0] <= 2.60,
+         f'downsample medae shift {ds_551}/{ds_700}')
+    need(len(blur_only) == 4 and 12.05 <= min(blur_only) <= 12.10 and 27.84 <= max(blur_only) <= 27.89,
+         f'defocus blur medae range {blur_only}')
+
+    with _m1dp_file(root, 'bm_followup/sam2_cycle_metrics.csv').open(encoding='utf-8', newline='') as f:
+        sam_rows = list(csv.DictReader(f))
+    need(len(sam_rows) == 45, f'sam2_cycle_metrics rows {len(sam_rows)}')
+    sam = {(r['arm'], r['region'], r['z'], r['ref']): r for r in sam_rows}
+    mf = sam[('model', 'full', '31', 'outbound')]
+    bf = sam[('brush', 'full', '31', 'outbound')]
+    ma = sam[('model', 'arc', '31', 'outbound')]
+    mt = sam[('model', 'turn', '31', 'outbound')]
+    need(0.665 <= float(mf['f1_50nm']) <= 0.670 and 0.434 <= float(mf['iou']) <= 0.440, f'SAM2 model full {mf}')
+    need(0.508 <= float(bf['f1_50nm']) <= 0.514 and 0.231 <= float(bf['iou']) <= 0.237, f'SAM2 brush full {bf}')
+    need(0.904 <= float(ma['f1_50nm']) <= 0.909 and int(sam[('model', 'arc', '31', 'brush')]['reference_px']) == 0,
+         f'SAM2 model arc {ma}')
+    need(0.170 <= float(mt['f1_50nm']) <= 0.176, f'SAM2 model turn {mt}')
+    with _m1dp_file(root, 'bm_followup/sam2_cycle_brush_reference.csv').open(encoding='utf-8', newline='') as f:
+        bref_rows = list(csv.DictReader(f))
+    need(len(bref_rows) == 2 and {r['stage'] for r in bref_rows} == {'initial', 'return'},
+         f'sam2_cycle_brush_reference rows {bref_rows}')
+
+    return {'tem80_ccc': {'mask_width_nm': round(float(mw['ccc']), 4),
+                          'band_fwhm_nm': round(float(fwhm['ccc']), 4),
+                          'integral_nm': round(float(integ['ccc']), 4)},
+            'gaussian_phantom_max_err_nm': round(gp_max_err, 4),
+            'downsample_medae_nm': [round(ds_551[0], 2), round(ds_700[0], 2)],
+            'defocus_medae_range_nm': [round(min(blur_only), 2), round(max(blur_only), 2)],
+            'degradation_n_dual_all_9': 0,
+            'sam2_cycle_z31': {'model_full': [round(float(mf['f1_50nm']), 3), round(float(mf['iou']), 3)],
+                               'brush_full': [round(float(bf['f1_50nm']), 3), round(float(bf['iou']), 3)],
+                               'model_arc_f1': round(float(ma['f1_50nm']), 3),
+                               'model_turn_f1': round(float(mt['f1_50nm']), 3)}}
+
+
 CHECKS = [
     ('synthetic/m0_phantoms', check_m0_phantoms),
     ('synthetic/targets', check_targets),
@@ -632,6 +1267,19 @@ CHECKS = [
     ('artifact/all_sha256_sidecars', check_all_sidecars),
     ('artifact/all_json_parse', check_all_json_parse),
     ('artifact/summary_m4d_bio', check_summary_m4d_bio),
+    ('artifact/dec41f_sidecars', check_dec41f_sidecars),
+    ('artifact/dec41f_freeze_parity', check_dec41f_freeze_parity),
+    ('artifact/dec41f_f1_custody_parity', check_dec41f_f1_custody_parity),
+    ('artifact/dec41f_f2_atlas', check_dec41f_f2_atlas),
+    ('artifact/dec41f_f3_patterns', check_dec41f_f3_patterns),
+    ('artifact/dec41g_sidecars', check_dec41g_sidecars),
+    ('artifact/dec41g_freeze_r1_preservation', check_dec41g_freeze_r1_preservation),
+    ('artifact/dec41g_custody', check_dec41g_custody),
+    ('artifact/dec41g_statistics', check_dec41g_statistics),
+    ('artifact/m1_closeout_sha256_and_firewall', check_m1_closeout_sha256_and_firewall),
+    ('artifact/m1_closeout_key_metrics', check_m1_closeout_key_metrics),
+    ('artifact/m1_density_physics_sha256_and_firewall', check_m1_density_physics_sha256_and_firewall),
+    ('artifact/m1_density_physics_key_metrics', check_m1_density_physics_key_metrics),
 ]
 
 

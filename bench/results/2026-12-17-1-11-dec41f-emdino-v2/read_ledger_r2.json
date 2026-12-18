@@ -1,0 +1,2455 @@
+{
+ "cache_verification": {
+  "e2_comparator": {
+   "disclosure": "no tracked E2 r2 receipt holds their SHA-256, so they were first pinned in F3's own Round-1 read_ledger.json; R2 enforces that pin before use",
+   "n_consumed": 123,
+   "n_pinned_in_source": 123,
+   "n_verified_against_r1_read_ledger": 123,
+   "source": "read_ledger.json (F3 Round 1)",
+   "upstream_e2_hash_available": false
+  },
+  "f2_cache": {
+   "enforced_before_use": true,
+   "n_consumed": 168,
+   "n_mismatch": 0,
+   "n_pinned_in_source": 223,
+   "n_verified": 168,
+   "on_mismatch_or_unpinned": "ValueError (before the bytes are parsed)",
+   "source": "summary_f1_f2_atlas.json f2_read_ledger.per_frame_cache_sha256"
+  }
+ },
+ "date_jst": "2026-12-17",
+ "decision_id": "DEC-41f.1",
+ "evidence_split": "dev only (single specimen Os80_IIb)",
+ "files": [
+  {
+   "bytes": 15837,
+   "n_reads": 3,
+   "path": "bench/results/2026-12-15-1-11-rd-m0/split_1_11_v1.json",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "60fdefc23a67c4e15e173d6be2bfd850afaf82b2ef903f4d68ac60eb46c3b182"
+  },
+  {
+   "bytes": 1360524,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-16-1-11-rd-m2b-dec41a/summary_m2b.json",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "39113e27de82579a7a556229b2b163b6fd615e8e4ea2ed27fe92e4001ae071fb"
+  },
+  {
+   "bytes": 132499,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-16-1-11-rd-m3-sbfsem/summary_m3.json",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "84510187cd6aa64f31c35cb27e956f03ddcc57b81a40f6bd1516b50811424869"
+  },
+  {
+   "bytes": 27837,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-16-1-11-rd-m4-morph/dev_grazing_diagnostic.json",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "daac2d857bbc8dec1602b0155e33150b29e60d8669c1a75e67de658e86eac3d9"
+  },
+  {
+   "bytes": 245462,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-16-1-11-rd-m4-morph/summary_m4.json",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "2ea52e8dcf1d71ec45e6a84a6719c6f2530390aaccc679a3eea2b9b1ac28478b"
+  },
+  {
+   "bytes": 37026,
+   "n_reads": 3,
+   "path": "bench/results/2026-12-17-1-11-dec41e-atlas-r2/atlas_frames.csv",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "9b7bea1c06024620b1eaee729abf8afcc254c8470549dc42258401c08d5b5c09"
+  },
+  {
+   "bytes": 119283,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-17-1-11-dec41e-atlas-r2/atlas_summary.json",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "55ff1a7dbcec50a731c526680270cf530c86fae9ea94fe2cceda4da093d91cbf"
+  },
+  {
+   "bytes": 354444,
+   "n_reads": 3,
+   "path": "bench/results/2026-12-17-1-11-dec41e-atlas-r2/eigenmodes_m5b.json",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "35f88f23c04e7254833c0b8c916fc896e995e23ed841a8a1fbdea5321b69d1cb"
+  },
+  {
+   "bytes": 260847,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-17-1-11-dec41e-atlas-r2/irregularity_catalogue.json",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "3b5f3d6f1b5e0a3aaf1fa21323095dbaac8bd9ef707c67212c98e13a04db5e19"
+  },
+  {
+   "bytes": 296268,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-17-1-11-dec41e-ext/summary_e3.json",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "983bdbfa5171a7835d75029836a49701354abdda4542aa8789701a3ba3222621"
+  },
+  {
+   "bytes": 164223,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-17-1-11-dec41e-ext/summary_e4_sam2.json",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "de1ea529417d2cd1693fa0985543357aa09a7151bde4329e5050585a648c207b"
+  },
+  {
+   "bytes": 37143,
+   "n_reads": 3,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/atlas_frames_emdino.csv",
+   "purpose": "frozen DEC-41f receipt (pre verification)",
+   "sha256": "5dc3aece067c230585b4e679f35d141ec4cdd5019644e44a8bb07926a9c53dcd"
+  },
+  {
+   "bytes": 90,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/atlas_frames_emdino.sha256",
+   "purpose": "frozen sidecar (pre verification)",
+   "sha256": "a070fc4fd18537354210ec09fd59401fa84506c971ccfaf9adff8a7976e7c9eb"
+  },
+  {
+   "bytes": 127240,
+   "n_reads": 4,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/f1_custody_parity.json",
+   "purpose": "frozen DEC-41f receipt (pre verification)",
+   "sha256": "b9c239d48d14aedef825baa37e792623e61836a3740736112fd65b257855d827"
+  },
+  {
+   "bytes": 89,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/f1_custody_parity.sha256",
+   "purpose": "frozen sidecar (pre verification)",
+   "sha256": "9f2a5c3e29890a0f59c78af3405a037173c67008a195981b9e9f50b0ea2494aa"
+  },
+  {
+   "bytes": 13434,
+   "n_reads": 3,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/protocol_freeze.json",
+   "purpose": "frozen DEC-41f receipt (pre verification)",
+   "sha256": "3ef97d3fa81737be6637660a64983cbaba27a9db0e0130493dd8e5a6a0a01e25"
+  },
+  {
+   "bytes": 87,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/protocol_freeze.sha256",
+   "purpose": "frozen sidecar (pre verification)",
+   "sha256": "f2c898308cd50cb25acf332cb55a8e86793196bba779bf924e39a22a9c7d5c6f"
+  },
+  {
+   "bytes": 88317,
+   "n_reads": 3,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/read_ledger.json",
+   "purpose": "frozen DEC-41f receipt (pre verification)",
+   "sha256": "bcdc236c74a4f05fc036cfa15ec9b37c0d2d6a10fb798a256132224dadd29dd3"
+  },
+  {
+   "bytes": 83,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/read_ledger.sha256",
+   "purpose": "frozen sidecar (pre verification)",
+   "sha256": "a910f5d4cba7b5229c6216cffc9e6017ac5f37387c7f544a39a5ec1b56427e95"
+  },
+  {
+   "bytes": 733306,
+   "n_reads": 4,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/summary_f1_f2_atlas.json",
+   "purpose": "frozen DEC-41f receipt (pre verification)",
+   "sha256": "465f19e37ee2d020dd4426249599546ba73f4b69682d5469d41a282c49555a1d"
+  },
+  {
+   "bytes": 91,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/summary_f1_f2_atlas.sha256",
+   "purpose": "frozen sidecar (pre verification)",
+   "sha256": "05ad1cb3e93958e82bd43634f096026f26decdd2f1cd6b714f2d76d03cbb95c8"
+  },
+  {
+   "bytes": 625422,
+   "n_reads": 3,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/summary_f3_patterns.json",
+   "purpose": "frozen DEC-41f receipt (pre verification)",
+   "sha256": "da876cb70b0ef17e8fd89e42e0500e9d5926138cd6ffb708288ac21c7bad8811"
+  },
+  {
+   "bytes": 91,
+   "n_reads": 2,
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/summary_f3_patterns.sha256",
+   "purpose": "frozen sidecar (pre verification)",
+   "sha256": "603a608871c40077fa1cbdcc7578ee1d0ee702865d58d3c3b5029feff3e1404b"
+  },
+  {
+   "bytes": 3201,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/index/sbfsem_alignment.json",
+   "purpose": "SBF-SEM registration shifts (cumulative, 0025 anchor)",
+   "sha256": "6211f2f869281225ccded9557689736698ae6d71b4c57d2120084f33338dca74"
+  },
+  {
+   "bytes": 18129334,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/03_Image_sequence_sorted_Hackathon0025.png",
+   "purpose": "legal SBF-SEM grey slice (crop visualisation only)",
+   "sha256": "4ed710ae4960a48eba4bc14c003f64b56eb9c4c5356c0bd32ca4b9b21b028a92"
+  },
+  {
+   "bytes": 18127721,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/03_Image_sequence_sorted_Hackathon0026.png",
+   "purpose": "legal SBF-SEM grey slice (crop visualisation only)",
+   "sha256": "77c6cfe00bc2ba02b997ae61156b0f4711f8d6e8d5216acb46a5301ccf5793df"
+  },
+  {
+   "bytes": 18126469,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/03_Image_sequence_sorted_Hackathon0027.png",
+   "purpose": "legal SBF-SEM grey slice (crop visualisation only)",
+   "sha256": "b9131e1e8aa8ed058b55e3b5689f5979211dca8067faf37174c9a1f6c9f0778b"
+  },
+  {
+   "bytes": 18124476,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/03_Image_sequence_sorted_Hackathon0028.png",
+   "purpose": "legal SBF-SEM grey slice (crop visualisation only)",
+   "sha256": "b2ee610b27e49b7456e4f974e8accee624db14b24a01036e5a5a1c083d26d397"
+  },
+  {
+   "bytes": 18123783,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/03_Image_sequence_sorted_Hackathon0029.png",
+   "purpose": "legal SBF-SEM grey slice (crop visualisation only)",
+   "sha256": "2a196c4329f792fa2aa03971e99b5a7905a315339622289bc6330c0796e5e6bd"
+  },
+  {
+   "bytes": 18127760,
+   "n_reads": 1,
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/03_Image_sequence_sorted_Hackathon0030.png",
+   "purpose": "legal SBF-SEM grey slice (crop visualisation only)",
+   "sha256": "9eee010ce10894d9de507cd401616d84019aee9e448b874dc95f138a6f659cda"
+  },
+  {
+   "bytes": 87364,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0025/irregularities.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "0fdf81d44ad68b69bc404aae346169ec9ddfea79032e54aad3817482754d8d28"
+  },
+  {
+   "bytes": 12071,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0025/morphometry.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice morphometry",
+   "sha256": "e1a579df956c8955cd11f1e9bc9afdb8041a6f9f7393e45d74587e53e35c5a1c"
+  },
+  {
+   "bytes": 3027432,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0025/sites.csv",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "fd487ef09e1719bf3178e1b9687a92c039705634f5b082249b69b672cd0d4d11"
+  },
+  {
+   "bytes": 85637,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0026/irregularities.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "ed9b8ce4bf1fc9eb447aa1f0ce63cb5bcd99c08653d086cd06557af65a788e41"
+  },
+  {
+   "bytes": 12063,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0026/morphometry.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice morphometry",
+   "sha256": "3ecb613d342f5363701cea1a6396bf95d62b2c6e7bb518ebfb422b0d2e382266"
+  },
+  {
+   "bytes": 2890218,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0026/sites.csv",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "cfe1c8303faad97e6cfeaf7301de2b82e58616f135de3c41b238096a272586ab"
+  },
+  {
+   "bytes": 86697,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0027/irregularities.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "c0d99ad76769b8856c78dfa9aa939ead8efd768327aea17d35ea163f25703470"
+  },
+  {
+   "bytes": 12013,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0027/morphometry.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice morphometry",
+   "sha256": "cb865360363d455330a2da7e4de74b150a360e2dc5c5a9fa841b0aebbf7abe83"
+  },
+  {
+   "bytes": 3047105,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0027/sites.csv",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "9edd2a5de8dcbbf6c3612e982a5d60570a0910d5127ba5884792d7898736976d"
+  },
+  {
+   "bytes": 86166,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0028/irregularities.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "4d034104d0c84b1723e2cf80fc8b686966fa21d0ac3204146af35809d038fbc3"
+  },
+  {
+   "bytes": 12048,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0028/morphometry.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice morphometry",
+   "sha256": "69e2f8dfe24f1fa069fee28081492a9bb48079db3a0a6f94063f5e18fa947965"
+  },
+  {
+   "bytes": 3315422,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0028/sites.csv",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "333a3989c3bf7bd1ff399edd43cbcced1a4b2f5f758260845a7a6fd8084a0614"
+  },
+  {
+   "bytes": 89273,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0029/irregularities.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "8f00789911020bb935574277094cf7363f168b2fb5d56364a3c6196fce0855c1"
+  },
+  {
+   "bytes": 12068,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0029/morphometry.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice morphometry",
+   "sha256": "0fd034a00ea7f90c6bcb832535765cc28de6dd79ce01dc08b17403198cfa9efd"
+  },
+  {
+   "bytes": 2767035,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0029/sites.csv",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "50716236b18f4e9fa8911d1bacd4bdfa9c3a073aaa27b77dcffcf15d24c15f3e"
+  },
+  {
+   "bytes": 90126,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0030/irregularities.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "53ce72f1cc53a72eda4b3a0499d8d0f14ee4a29f5356c68b569ba3686bdbee77"
+  },
+  {
+   "bytes": 12065,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0030/morphometry.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice morphometry",
+   "sha256": "1151344be600aa5fb65e82966f0168669d9dadf2af450d8539837d69887eb9c8"
+  },
+  {
+   "bytes": 3058481,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0030/sites.csv",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "0c388438acfc615ac2585666c3a6604507b6fb2c5aa4b88b1ea1df91519dfbbf"
+  },
+  {
+   "bytes": 88018,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0031/irregularities.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "13173fbe04cbef6d78fb4968715678f9ead392c95b1da0c035b4e216112d110c"
+  },
+  {
+   "bytes": 12043,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0031/morphometry.json",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM slice morphometry",
+   "sha256": "0c54c188de28efe2289a205785b09b3162ce79b713d08c0e2dcf8a6d734baee9"
+  },
+  {
+   "bytes": 2858956,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/03_Image_sequence_sorted_Hackathon0031/sites.csv",
+   "purpose": "dinov2_vfm_nnpu_l8_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "5251230ec16d6eb9005a1bea427b8b7dbfa3d1a83f1cc90796ec8569c34e270b"
+  },
+  {
+   "bytes": 45642,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_01/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "b24d2467f4c8b4b4b4037b44dbcee000ed6d120c696673d0119ba2c72c84bc8a"
+  },
+  {
+   "bytes": 9838,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_01/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "ce9c85e281c3a5f0c04e54bf9623603e14f4a93456cef3bd180c61946d077174"
+  },
+  {
+   "bytes": 335059,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_01/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "8824f69bab1404906bb6abcc07fde799685edad600c590cd5ad8eab88e3cc021"
+  },
+  {
+   "bytes": 36489,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_02/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "84703fa842647d721f55b87a328ffa1f8423d896d7bf87cb17707223ca0d4cd4"
+  },
+  {
+   "bytes": 13222,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_02/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "ec07e4e7672130309e1695fd161ff44bda6ba00c9d7b07441d5de54a623f7977"
+  },
+  {
+   "bytes": 544711,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_02/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "03525de48eb54c764fc23251ba7513aba855f06aa7cce982062b321f41a6201d"
+  },
+  {
+   "bytes": 39905,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_06/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "6966df471cd34ddf0068fc86101bb9c3f446a84a6e9de84016a174e73a1584a2"
+  },
+  {
+   "bytes": 13252,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_06/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "1bb1d7a433c430bb492e204c76245a39d57e075ee00b2be4d917397285043c17"
+  },
+  {
+   "bytes": 538295,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_06/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "3e378c833b5753beae2062fe3ac12027def0a9079723d57e6ccd92f7c729a2de"
+  },
+  {
+   "bytes": 49470,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_07/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "c3f6dc009f471ca5ab8567f99e4ffca0a4648c5bb6fa033939a1b9c7b2762343"
+  },
+  {
+   "bytes": 13269,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_07/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "c94f71c04843489b8255645294757aae420b9cc2a27d2d494de5bd7b65f0f326"
+  },
+  {
+   "bytes": 545046,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_07/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "2719c460d4f9eaac5ce3ff85f410d815cebee4e05cc0999987196dafd89f8461"
+  },
+  {
+   "bytes": 72012,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_08/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "dae0a366cc89083b1193874886842aba9908320f93a273103e45698e959f6caa"
+  },
+  {
+   "bytes": 13320,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_08/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "7274bd02673a25fc2b25e43d94e0c435d7d26c36a477860048d22d99ed587b66"
+  },
+  {
+   "bytes": 534444,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_08/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "5d84ead4e61b1b22561cd8c273d409f222dfb3985da296a5b775d506c74680e5"
+  },
+  {
+   "bytes": 46811,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_10/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "e8f60cf5a7ef8fd071b173aa4ef47dad2f3781f988b333638772859ab8628c72"
+  },
+  {
+   "bytes": 9877,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_10/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "fff70ca7b08c6f2e6f07d9dc4b721f12b0076ef4c18d94f33f64dc059f213254"
+  },
+  {
+   "bytes": 373868,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_10/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "206e3720ffe1d85287d0c0070ddfaad1aab44ad7dd229e93ed4a43176cdb5869"
+  },
+  {
+   "bytes": 48749,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_11/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "cf2fa175cd5f172d0cc2bb77a61b8735356cfae6b2b34870ef4844d4fa2d5eae"
+  },
+  {
+   "bytes": 13136,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_11/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "f128d1192780f897221ab6453c488be8cf5190a3555fce45c445c834935c76a4"
+  },
+  {
+   "bytes": 546739,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_11/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "20d2e4b1a43b5c305ced1257b77a18f99b38be5961f828a18fe8300f9fc4a8e5"
+  },
+  {
+   "bytes": 41899,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_12/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "1d27a338f1d948ffddbeea2ac569aa1e7c9cba478cc89e0603daf13fe3c7fa3f"
+  },
+  {
+   "bytes": 13306,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_12/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "bb80856f623b6f381e7facdf25ecf5eed5d2a19cbabfadb026658ae5620d2bd9"
+  },
+  {
+   "bytes": 531956,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_12/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "fbfe93e5ffa9d09e884f90f02b4e57735cf9df7601cb586a61ad0ece3655295c"
+  },
+  {
+   "bytes": 40626,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_13/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "57808c60df2c585e3c52c0e0092457058cdbccc75ac7bdc5b776df0f4e8b1295"
+  },
+  {
+   "bytes": 13087,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_13/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "928d6f69ea7a33de7b33878f793a72f144f4af7c038e6b0b6954ae9daf461bb1"
+  },
+  {
+   "bytes": 456631,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_13/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "62f951f68ca878b5b55e5a9634e6f9423eccf1d65b2c4abe14bf59c9e89b21c2"
+  },
+  {
+   "bytes": 50039,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_14/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "324c73685d221a1195fcecec6bdfd87317bccdc3df1db479ff5aa62e8c025dbd"
+  },
+  {
+   "bytes": 13274,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_14/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "7dbf64ec0e5e5c791a3cba3cb4a23f6712e7d5392f6b2425a9c063a82a8560f6"
+  },
+  {
+   "bytes": 549077,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_14/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "e18c59cf3e039090f30736ac9499790a685b0ce4baa396a05f16df8dfe418a15"
+  },
+  {
+   "bytes": 56247,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_15/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "83f340f233d892992578dc1d036af574b17d697036063ae92ba9e8715f77d41d"
+  },
+  {
+   "bytes": 13145,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_15/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "66033ef0e270eacecd059362f416c5c0bd8d50a9e42d9a7905488dd354587a24"
+  },
+  {
+   "bytes": 535623,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_15/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "d136548fde38b94695acde47abceb63c9c82393fce384d169242f3fe997f74f8"
+  },
+  {
+   "bytes": 35020,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_16/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "71d05db51ed448cd24020cdb9d613b50b49952c6ff981f7c03b2118b4aa0b149"
+  },
+  {
+   "bytes": 13164,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_16/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "662379f50c65d272cdca65a20f92d7a9d3957abc6abfc8e6f1be263976e44d12"
+  },
+  {
+   "bytes": 470235,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_16/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "2ef8ccf37903fd5879ec05bea8332744baed890d0a72517b76a26dba8f75954e"
+  },
+  {
+   "bytes": 38496,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_17/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "1be1c1e735fca8d387d0b8706e2a31a8bb8fbbe89e6182a5045542bb117145dd"
+  },
+  {
+   "bytes": 12866,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_17/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "cf9be602e3974282662bcce1b7fbd9f67bc58cafb203cf0f95b492f77dc22051"
+  },
+  {
+   "bytes": 308470,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_17/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "8692c6c7e419389f3cbd3c78aeb7e97bf85d48e0964c4d75670804eb09c4903f"
+  },
+  {
+   "bytes": 36150,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_18/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "b69110b5b9185c03c6c4ca0c2bb78e70749067e9a923d2b445d710117c3f2f0a"
+  },
+  {
+   "bytes": 13185,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_18/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "dae28f2cc985fb4cca998af5111dea822fb5600cb03b7dbf768aa0f8f3ca6412"
+  },
+  {
+   "bytes": 424225,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_18/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "e1bf0589e32aa8262aca33d87189e312184952c9fe33a34510d34362273a6b93"
+  },
+  {
+   "bytes": 38548,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_21/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "53a35b8f49e8eb200b4cd154e6a437fc23b16579e71052f044d7569e87fb4dc2"
+  },
+  {
+   "bytes": 13205,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_21/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "ce084bcf8305eb6f0a6606339c790763fcb45a9c1cfd50a9e5c5da6fdafd9a63"
+  },
+  {
+   "bytes": 537712,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_21/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "f52bf51dd6cf7735faba09c30a51565c4f931e978fc3c387d5cb8e46e911602e"
+  },
+  {
+   "bytes": 42017,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_22/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "9f2d31e9a707adb49a5d2baec025808d4df1977ef1633b0d9df00f14748ba661"
+  },
+  {
+   "bytes": 13154,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_22/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "ded6b78709f16cb67c537d0129744d0200fa5fc0f0cc6ecb1e3bd0ce02590b93"
+  },
+  {
+   "bytes": 536841,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_22/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "24e522d7a24fb3b5e286f34758e8a47271b1316da8fe85a79210f672cf60536e"
+  },
+  {
+   "bytes": 37892,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_23/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "f8e32063bbde0e6afb8f01b36761b5dae183d884beebc78052969422ec3cbec5"
+  },
+  {
+   "bytes": 13072,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_23/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "3c713452651b6575e10dae40db2991ca83b1307af730ec1727818361c16e5050"
+  },
+  {
+   "bytes": 369532,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_23/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "2bfdd7fd974aa0f5e36a9c2dc6a0f6206e9f4a9186a9889538803daf6138773c"
+  },
+  {
+   "bytes": 44620,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_24/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "864538de2f4412df8acb42a2becc077dd9d09697fd52ee253582dfbb22a29e10"
+  },
+  {
+   "bytes": 13230,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_24/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "88917aac25a7d27008f889e932d462e8a83e79c137f4172845aa5c150bc9d800"
+  },
+  {
+   "bytes": 536810,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_24/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "a78108cdd941777c033cfd60b2230053c2bde050b738a7a4e7861b7d4d2500ec"
+  },
+  {
+   "bytes": 38586,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_26/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "7baf60f1aad43ae1ada8aa5f176006ce346123a18cefad4b253529b0d7d5ebf2"
+  },
+  {
+   "bytes": 13015,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_26/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "8dd78a48ccdb6a15f74f86ff0ca09eb07ee96b08cb3483143ba65893faacda79"
+  },
+  {
+   "bytes": 502308,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_26/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "1275ab5bbbd400203f9c69c887f0fd6d34d73ae39e80833dfa918d08756286b7"
+  },
+  {
+   "bytes": 51701,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_28/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "b4ed5c5f201e5cae2b18f10a7802916e5cfb15803aeff327012c12d94e8a57ea"
+  },
+  {
+   "bytes": 13078,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_28/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "fbe74e61a8ae0ddc878be2fc792544da0d0e8d0c0dfd242cf085536938c69187"
+  },
+  {
+   "bytes": 534183,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_28/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "bdaa6cf8c6620256bd79da7ea3557da7cbe0e9a3f1db3aba4cdb37517fa98f3f"
+  },
+  {
+   "bytes": 42724,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_29/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "b86136f2261bd2665b049cc61f1b8e5b5095e7f1b037612344580fa89e8cf6f9"
+  },
+  {
+   "bytes": 13171,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_29/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "4263bfbc29f44147b3f44962170211ab80abb0669b0d01bd94e43466af78f1a0"
+  },
+  {
+   "bytes": 535166,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_29/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "a83ed337f0be9fe9e6db08d3ed7dd8af3973080b0bc88ead010216a5e13fd7e5"
+  },
+  {
+   "bytes": 44484,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_31/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "d380afd43b7e6d53f904d978151ccc41d0a73fbc6f9983b95567102161b8bb83"
+  },
+  {
+   "bytes": 13102,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_31/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "fc6a9a57157a7707d26bcc5791cb965d0bc617a13c099918874b95e6ddaa424b"
+  },
+  {
+   "bytes": 506786,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_31/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "e1bf6a3255b014a71c46e83da48ec5fbbcd33f0e5722f43a09a219fccfd64aa5"
+  },
+  {
+   "bytes": 18388,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_32/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "7f0f771b8d94064cdf805dc71be232ef7c184a545e84303b73e6f79fadd91b27"
+  },
+  {
+   "bytes": 9800,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_32/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "9ceae66d1e3567d8d0832a166935c5934eb70faa90de9c1da85b18e729c3bb15"
+  },
+  {
+   "bytes": 70627,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_32/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "09202516003dc8ff19a1302286442170e2074dfbf76db1c4fb89662000147cb8"
+  },
+  {
+   "bytes": 45476,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_33/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "5cef1f91706fdc6f2edb061d5174859c4e4c6ebf4c9754fe3b1f44b7ebd8fb12"
+  },
+  {
+   "bytes": 9907,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_33/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "2fccb644060de9395a9f1b2c4ad75fd1a9b3aefd19693280645fe63e73f66a14"
+  },
+  {
+   "bytes": 183706,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_33/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "42fb55d10587de40e3d742ff51d5878475c8a25640df9026bf1284c2a568061b"
+  },
+  {
+   "bytes": 43164,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_35/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "f2189e8b2290ab21effb1b767e9ffb59a279a63b5d00f32689df1cf3f15c8b8d"
+  },
+  {
+   "bytes": 13117,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_35/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "d9dc9a313e28bb71afadc07ba14efe790c9fdbd683d9943334e8b2c920f247d3"
+  },
+  {
+   "bytes": 356990,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_35/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "756856556441aab47fe8f17d7b04891265c975abcec8a360d33bb26ab60d233a"
+  },
+  {
+   "bytes": 38834,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_38/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "3bb9d977915319cefea2e20040a4768a32b952fdb8cdce340e41dbe4ddb2e400"
+  },
+  {
+   "bytes": 13090,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_38/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "425b20c6b5149d83cfea38e167ad3c02a12b59239189d5e15cb8178ca11dec54"
+  },
+  {
+   "bytes": 543111,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_38/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "5b21cc310047fbcad6617e19e6a3cb8a76c071e5ead87709529b5c65df745be7"
+  },
+  {
+   "bytes": 44522,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_39/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "286d1b05cf5d7857f285de853ae73b69623eda854fef7f2b454fb5123a01c4b3"
+  },
+  {
+   "bytes": 12988,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_39/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "ec451a02c9c0f4415f55dacb8e071fe75def8723fda044265bb1a4c90c4e55b0"
+  },
+  {
+   "bytes": 546516,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_39/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "e66401fc8e8c0b8f9fbac55ff6322c7af8b515798d2641091f3dc74e4b4beca8"
+  },
+  {
+   "bytes": 47419,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_40/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "ce0411ba1887490f3adf459cdf33592a417b89b991ffac13909298894bf43a33"
+  },
+  {
+   "bytes": 10114,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_40/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "83e1d6e467b91ce12d5e69154484b44e7c2585b927c2e7dc56a3ce0aca954014"
+  },
+  {
+   "bytes": 431682,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_40/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "86a4fef3d97697779ca50cffdfe3ce38876581b2dcd399e98e67486717cfe597"
+  },
+  {
+   "bytes": 50522,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_41/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "670acf90bf4f144f4217ef5c843bfc1b9492de8b17ddf19e6648645b5bfec5f6"
+  },
+  {
+   "bytes": 10116,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_41/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "90c42ebeec5252c9255ea7156d14f72504d88d3d154b1901e7beedbbda63ed62"
+  },
+  {
+   "bytes": 397545,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_41/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "4d08b962cdf193d7cbf87e6155f2ee033df04d80e05336abc1a70d1477b14e85"
+  },
+  {
+   "bytes": 57113,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_42/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "66650ff53971d5d744b9ab6c25fc1d817196a4e3575dde4904385c5b030c0ae7"
+  },
+  {
+   "bytes": 13268,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_42/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "32de690c8b6b49915ed2d4fb7384d22f779cf5df4885ff59880e12474fea9f1c"
+  },
+  {
+   "bytes": 542436,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_42/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "c1b202b6f93c920d286e33db0a9ad2af393a91aba217af98ccd2215b77ebac81"
+  },
+  {
+   "bytes": 38841,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_43/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "f9f8600ec48ebc22f39f41a28dd528fffd60e99956fe9cb3a534158ecb3a12bb"
+  },
+  {
+   "bytes": 13259,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_43/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "f131dd114ab5a7c9ef5920926b2458b3e159e7284ba78f3e52d7f9866b47fc37"
+  },
+  {
+   "bytes": 539711,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_43/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "9bcf97534c27967b1ff29f0932112be7770ff07e51fc8e18d528dfe8a34946a4"
+  },
+  {
+   "bytes": 36669,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_44/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "660dca4a19ed471bf667751dbdc18fdf9ad5b13aea3802405ce691052f2fece4"
+  },
+  {
+   "bytes": 13184,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_44/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "c8efacb76b7c8effed6f4eba4ec354c1fbb22741dfbe93532be6e8167040149e"
+  },
+  {
+   "bytes": 529206,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_44/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "9a9a816ea5c2d41d8a182e7dc46bd8dae9cd3e3e347a69a6479ecfcecd0ca6a3"
+  },
+  {
+   "bytes": 36973,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_45/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "c1969de5b6b68026c786b9cac72974b886572416b496035cbc12730cfbab7a83"
+  },
+  {
+   "bytes": 13097,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_45/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "965eacfef27ad0f96f47f02c1af62b906495e080282a131eb36eac46c3a1bf29"
+  },
+  {
+   "bytes": 469955,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_45/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "810b2a4a8f55da907745ba1b1a4436b5119f04374a60ee577f4692a1d73233b6"
+  },
+  {
+   "bytes": 41327,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_46/irregularities.json",
+   "purpose": "dinov2 TEM irregularity / gap list",
+   "sha256": "b4cc482e7a36072847cae11f77dc3a57619dfe8d8fa3d9bc3d37277c1c766447"
+  },
+  {
+   "bytes": 13024,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_46/morphometry.json",
+   "purpose": "dinov2 TEM frame morphometry",
+   "sha256": "7249af489487db40b9ff8fae97d48e92a219c2261c1184da3c480c308313c139"
+  },
+  {
+   "bytes": 383848,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41e_e2/r2/frames/Os80_IIb_46/sites.csv",
+   "purpose": "dinov2 TEM per-site morphometry",
+   "sha256": "db02395029ebf434653edeb3b3cd9854844bb2e1880eb535ec26058c2ca37e20"
+  },
+  {
+   "bytes": 561,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/dec41f_gpu_ledger.json",
+   "purpose": "DEC-41f GPU ledger (parity metering check)",
+   "sha256": "0c9ec06bc4ce9f6634e004c3472dd0422d53100f1c60eeac44fb278636ad0fb1"
+  },
+  {
+   "bytes": 73599,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0025/irregularities.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "cfbccccda64b80d6be91de596c4b8cdb523255aef3e77623507ffe90cf460dbe"
+  },
+  {
+   "bytes": 12162,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0025/morphometry.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice morphometry",
+   "sha256": "9db48057a66f93c4da58c612b2c2749c35ad84ef08de81e38f382e2ba21aa1b2"
+  },
+  {
+   "bytes": 2806462,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0025/sites.csv",
+   "purpose": "emdino_nnpu_q010 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "66b17ce7445427e6b1ed31698981842663a155c5d43a9e19e0ee246b6f82df46"
+  },
+  {
+   "bytes": 70814,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0026/irregularities.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "a25552454363f84028ae3d1940be8be584880ac9b260eda590b5e16ee0b20e63"
+  },
+  {
+   "bytes": 12167,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0026/morphometry.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice morphometry",
+   "sha256": "69db565489f83c28d41d4b6c11636c74049c8976154a2dfc02bfc043a707d200"
+  },
+  {
+   "bytes": 2489279,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0026/sites.csv",
+   "purpose": "emdino_nnpu_q010 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "863caf2d6b6dacc41b541b8535b3dcc601d94358b9959e8a16a60821c917a432"
+  },
+  {
+   "bytes": 67445,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0027/irregularities.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "0577cc7b7f9232e22f79dcfce073409a240edcd9dc38c5a72c68ccf49e057fbd"
+  },
+  {
+   "bytes": 12165,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0027/morphometry.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice morphometry",
+   "sha256": "82df2494437f1739095afee6000bf2f231506ecf2113899bee0b0f12d0517ff5"
+  },
+  {
+   "bytes": 2804386,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0027/sites.csv",
+   "purpose": "emdino_nnpu_q010 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "7390725e2affcc9f920eba87d637a49939cd266ded77f771386445580ca5bc13"
+  },
+  {
+   "bytes": 69294,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0028/irregularities.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "59260754ac9ed5a96f0133af36552f0705ecf3cadc91a31792dd015b9b5168f2"
+  },
+  {
+   "bytes": 12083,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0028/morphometry.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice morphometry",
+   "sha256": "9fe5cda84630f9164c9bde14b0ec97b5b502bf2cd37f8ff4b267f7b891edeaf0"
+  },
+  {
+   "bytes": 2908876,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0028/sites.csv",
+   "purpose": "emdino_nnpu_q010 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "e0c44d23d8b689b63727ac683da3a5cc06ff000d924162b6556dfbb346e3d69a"
+  },
+  {
+   "bytes": 78184,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0029/irregularities.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "f880a4d041fed567942cdf46c77f73aa6772fdfa70e5b731a38aba08634c382b"
+  },
+  {
+   "bytes": 12187,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0029/morphometry.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice morphometry",
+   "sha256": "a691e8c33b037dd0e4a3c31fb23d2138f787e033b39d134cb0841d25d8d23d57"
+  },
+  {
+   "bytes": 2693259,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0029/sites.csv",
+   "purpose": "emdino_nnpu_q010 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "94bab11aa3b50de6159839fbd1deb02769fd2dbdaa69f0c5265ee94df1f6733d"
+  },
+  {
+   "bytes": 67019,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0030/irregularities.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "a7a239247908b4f2c022fece22c5b49cff268b7781c8b6b74a7fc65664250865"
+  },
+  {
+   "bytes": 12057,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0030/morphometry.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice morphometry",
+   "sha256": "fe9d42a21f4a674d599489b743f553b885ff96f51fec598311db223d063ecb24"
+  },
+  {
+   "bytes": 2819644,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0030/sites.csv",
+   "purpose": "emdino_nnpu_q010 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "fa0997b6c4655532ea658bf0df5b612d8851ed1677922762a3c08c3f90067555"
+  },
+  {
+   "bytes": 63619,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0031/irregularities.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "ec4036a2b7eccd90ccfd22cf5e031ac39a1bb872671a43f13d4b840db3b5278c"
+  },
+  {
+   "bytes": 12035,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0031/morphometry.json",
+   "purpose": "emdino_nnpu_q010 SBF-SEM slice morphometry",
+   "sha256": "dec9ecc202f0078c9d177b7e7467a554195793764026aff670452842af847621"
+  },
+  {
+   "bytes": 2645485,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/03_Image_sequence_sorted_Hackathon0031/sites.csv",
+   "purpose": "emdino_nnpu_q010 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "d1e30b0c8805652badd17d634d6f2714b6f1067701ce577f0724aa5987e6292c"
+  },
+  {
+   "bytes": 105115,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q010/sbfsem_nnpu_q010_stack_summary.json",
+   "purpose": "emdino_nnpu_q010 F2 stack summary (3D gap cross-check)",
+   "sha256": "368e9a525f10eca5aa43b381c18e449c60ae1c7815cb4629c05595292d95fdb7"
+  },
+  {
+   "bytes": 59206,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0025/irregularities.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "71503a7028e9729063a10b48225152702811e76c8c244735d1789e6bf0c9517b"
+  },
+  {
+   "bytes": 12170,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0025/morphometry.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice morphometry",
+   "sha256": "9e107120797d7b17eed437bd2967d8ddf140280c8a3dbd6542eba4882b1a819e"
+  },
+  {
+   "bytes": 3331918,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0025/sites.csv",
+   "purpose": "emdino_nnpu_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "5505602dae25b3936a080563735422079d33534d9d5b7edf9cf87a5b2225d95a"
+  },
+  {
+   "bytes": 69058,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0026/irregularities.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "f2b08fffff047046b9506295789b05b30f73eb3006d20f50ccf6452de51a18c9"
+  },
+  {
+   "bytes": 12188,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0026/morphometry.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice morphometry",
+   "sha256": "2fedf547b7e3f5b394cdee6ee9fcff0683d335d9587477b7f863ebff7e80f687"
+  },
+  {
+   "bytes": 3212156,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0026/sites.csv",
+   "purpose": "emdino_nnpu_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "ec58c214a57badc54b4deb8fb6cc8473848b0a04ac11b89f00e60c80e7b1d6d8"
+  },
+  {
+   "bytes": 57928,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0027/irregularities.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "f1bbc61e527563ce0f06dc9d78c9b390196c7c4ce4c0defc2356976769caa019"
+  },
+  {
+   "bytes": 12160,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0027/morphometry.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice morphometry",
+   "sha256": "f902efaa51db2cdc8cf1d1b4706559072e7e9f0de7dc455d3ee8a3ed79e882f1"
+  },
+  {
+   "bytes": 3434893,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0027/sites.csv",
+   "purpose": "emdino_nnpu_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "5915f254ecfeb81100300f86228d03772bffde52c2a092082574f7508a8446be"
+  },
+  {
+   "bytes": 54907,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0028/irregularities.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "a710a47e1caf56c7f7df5996d086fcfc06e8d367e2d408e9a8d6e215524f91da"
+  },
+  {
+   "bytes": 12069,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0028/morphometry.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice morphometry",
+   "sha256": "528cb09ed778cd330626a2a9a054a9d5ac2c40359802f331121a74d5d7f562c5"
+  },
+  {
+   "bytes": 3491926,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0028/sites.csv",
+   "purpose": "emdino_nnpu_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "f838e262ffa8697664b23aa08a33fee9d8c807ac06a161f45cc955ba181b3e84"
+  },
+  {
+   "bytes": 59069,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0029/irregularities.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "28b7dcad6c4856ec8ec2add6463873662c02d9b6440e329f4261f32f07a7a3de"
+  },
+  {
+   "bytes": 12167,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0029/morphometry.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice morphometry",
+   "sha256": "8d6cdcb82fe53779589faba48e3dca0fbe235378914017f47a94d49e197690f6"
+  },
+  {
+   "bytes": 3351515,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0029/sites.csv",
+   "purpose": "emdino_nnpu_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "34d5a5dd4129820548b51fee08a53ac6cc08ae090c1ad2b8dc8635f2328bba53"
+  },
+  {
+   "bytes": 62758,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0030/irregularities.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "97abd94421beb27f36e5bba1674dcd108eb8082e3c481e53bf3df4ee13708e1b"
+  },
+  {
+   "bytes": 12169,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0030/morphometry.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice morphometry",
+   "sha256": "c0a4222f1e4b213c52da7da702f00ed67e435b53c3672fc4ddbe84b8e4090cab"
+  },
+  {
+   "bytes": 3387275,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0030/sites.csv",
+   "purpose": "emdino_nnpu_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "0c51c3533400b07e2f8fcf13fada941e1499be48f4e394b72e641dd83a3a082d"
+  },
+  {
+   "bytes": 54081,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0031/irregularities.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "704eb86d21f2054fb9988706ecb6710384d351103f7a731acd45d52fdf508627"
+  },
+  {
+   "bytes": 12058,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0031/morphometry.json",
+   "purpose": "emdino_nnpu_q015 SBF-SEM slice morphometry",
+   "sha256": "b0a785a7a0a161f45fcce0ed0a766bf334cc14e01285c41016bb6ff8ad1228ce"
+  },
+  {
+   "bytes": 3084963,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/03_Image_sequence_sorted_Hackathon0031/sites.csv",
+   "purpose": "emdino_nnpu_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "3d3a6a4e5544be22d3be826a3e65a6785e62d1894cf202c681e3fec2094d4027"
+  },
+  {
+   "bytes": 76378,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_nnpu_q015/sbfsem_nnpu_q015_stack_summary.json",
+   "purpose": "emdino_nnpu_q015 F2 stack summary (3D gap cross-check)",
+   "sha256": "50449c2b50d9ae7393a10c373a6865b84d9d6be4ba6477bd17f7c3ccf33ddd04"
+  },
+  {
+   "bytes": 82700,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0025/irregularities.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "2eb2d44883e7f1a0ff60abd83a32e2e3396d329f5b87fad068b76c9a55805c61"
+  },
+  {
+   "bytes": 11865,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0025/morphometry.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice morphometry",
+   "sha256": "b52c517c2d626cf34cec1b87754d79c628028ca211a8b6ef48b92d9a67bcdfa1"
+  },
+  {
+   "bytes": 3486766,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0025/sites.csv",
+   "purpose": "emdino_sam2_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "7060a9733e675ef2fc7c8900cb793e70cbecf46c4a3d533175f3751b67f7171c"
+  },
+  {
+   "bytes": 80155,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0026/irregularities.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "6a671d25ccff598985349911eb68a7d90e7bfe19bcf3bd5b674f27d52884176d"
+  },
+  {
+   "bytes": 11862,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0026/morphometry.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice morphometry",
+   "sha256": "24ae55554ad8ef04d82d574481daa5f4ab2740b9d263f470019721ddac34d642"
+  },
+  {
+   "bytes": 3606893,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0026/sites.csv",
+   "purpose": "emdino_sam2_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "63f5d074af6ccfa2f023680fd0c4b55092628b0ec925170f8f6ced9d5e252c79"
+  },
+  {
+   "bytes": 79648,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0027/irregularities.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "610b2e6fc9e64fe2975d08b35ec5d6cd0fc1fff815c7d565ca4350dd2bfbb342"
+  },
+  {
+   "bytes": 11878,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0027/morphometry.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice morphometry",
+   "sha256": "72eee3b6b54ab8772f87fe800ae8e0378359e216203d18851271ad3126653530"
+  },
+  {
+   "bytes": 3254935,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0027/sites.csv",
+   "purpose": "emdino_sam2_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "37a0b9b60616689551a4a1ea9aca8843da4cde49357d3c7cb8893ff8ed678579"
+  },
+  {
+   "bytes": 78219,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0028/irregularities.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "63645515a8ca00aa55d8141106ed5c6c461f91cf883e0a2ad1eefca643515c06"
+  },
+  {
+   "bytes": 11869,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0028/morphometry.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice morphometry",
+   "sha256": "526bd8f0f84d66fac32bd482eb482bd851a24f1562854c4014c891bf3cc9db7a"
+  },
+  {
+   "bytes": 3314827,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0028/sites.csv",
+   "purpose": "emdino_sam2_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "fe36f789264acddd325b015e11b01ce2d5e38be5748ffa7209bdf11600390e37"
+  },
+  {
+   "bytes": 77467,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0029/irregularities.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "9deadcbe23b5342fe75b0de735609549740e5e224d07b94540917c19f07d52c7"
+  },
+  {
+   "bytes": 11829,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0029/morphometry.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice morphometry",
+   "sha256": "62436129e7bf7bd4ddde6dcbaa430517266772dec9eb25892ce336949967164d"
+  },
+  {
+   "bytes": 3223472,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0029/sites.csv",
+   "purpose": "emdino_sam2_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "a6aaa8d59397d18a9287330f8ef7413be661f40c48a2897dd040c92f22eaf3d8"
+  },
+  {
+   "bytes": 72627,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0030/irregularities.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "2e40a97f47a7fa83e0a4757027d21c98ec0d9fa67973853dacdeb46f6aad0147"
+  },
+  {
+   "bytes": 11825,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0030/morphometry.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice morphometry",
+   "sha256": "84a60e4a99ab595d74c14368b5bc73f6ec0ee4f65acb670982f369e0206464bf"
+  },
+  {
+   "bytes": 3198608,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0030/sites.csv",
+   "purpose": "emdino_sam2_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "a5ac61bef32a99989b937b1e1e3e0a9ff2167e292bbef196b49c55754de443bb"
+  },
+  {
+   "bytes": 52154,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0031/irregularities.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice irregularity list (hash only)",
+   "sha256": "2c59f554f7e60c9dcb375ceb37a777f59d1ea3cd928b3df732b09f583db5b958"
+  },
+  {
+   "bytes": 11725,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0031/morphometry.json",
+   "purpose": "emdino_sam2_q015 SBF-SEM slice morphometry",
+   "sha256": "e6590fd6633f25796141e6510013f7d850e9a1702383c27394ee4c6947167564"
+  },
+  {
+   "bytes": 2776702,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/03_Image_sequence_sorted_Hackathon0031/sites.csv",
+   "purpose": "emdino_sam2_q015 SBF-SEM per-site morphometry (0031 grid)",
+   "sha256": "577c9e4e3e3655c09201bb55c9341c79c39f600d323048b083050f3875f9bad3"
+  },
+  {
+   "bytes": 190139,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/sbfsem_sam2_q015/sbfsem_sam2_q015_stack_summary.json",
+   "purpose": "emdino_sam2_q015 F2 stack summary (3D gap cross-check)",
+   "sha256": "aedea94f8237545afa2d7b91cfebd6f5ffdc7177f82121e23647fe8a68eff0d8"
+  },
+  {
+   "bytes": 9355,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_01/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "24efc790c73a2b25bb44488e6c615c6ce9d8b8435552ee5e713be276cf0f8d92"
+  },
+  {
+   "bytes": 10691,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_01/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "cdb74dc0a947f4e67c387b171ae8d7086c4786e1fd6214fc34ae71c29a5d68f6"
+  },
+  {
+   "bytes": 385264,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_01/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "a21af1281dd43219b9d9cd33c680af25cc912a6ac192dc148ece95b6eb646358"
+  },
+  {
+   "bytes": 32351,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_02/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "0d700b75f8b62c18dcf538fa3a3fecb3406db8c3d800b6e62fd80fe5a54becc4"
+  },
+  {
+   "bytes": 13920,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_02/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "88233869799df4e79120780f21346374098411224530d8067d25e9f395330820"
+  },
+  {
+   "bytes": 532608,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_02/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "f785f13aba922c6e4eb7b0239484504c5a3df4dcf67fa0a3e1e82312f0e1399f"
+  },
+  {
+   "bytes": 37200,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_06/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "7c0d7038e35e9d62ce1633961b18b24cc35cd18dad2e04d217c8eb7311b0045a"
+  },
+  {
+   "bytes": 13993,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_06/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "153fe5e38c1e47f940623c204533ef97445b15e4cd505ccc4904925a6414ed33"
+  },
+  {
+   "bytes": 536691,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_06/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "1d15c14f7a14c1d7d78a02f344dd94a40670576987a3a10100cb8b6ede6f3f5c"
+  },
+  {
+   "bytes": 44715,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_07/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "1a9b66cbe9655c0e82dfc135bc9c9f1a4df389b4cdb14845dbeba55ff050bc28"
+  },
+  {
+   "bytes": 13955,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_07/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "0bece5006807606bb530455874a6118dba9d5c9bdf8cb1a05e53b02dd7ce2ff4"
+  },
+  {
+   "bytes": 537761,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_07/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "28d318c92040eaecc20bdde93031a8d0d4c079f4a13404ad5e10306d7ec79574"
+  },
+  {
+   "bytes": 41597,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_08/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "5ecac6e21659b885a88b267b4891bcb1a30360a280b6e39be4bc5d362eed302f"
+  },
+  {
+   "bytes": 13965,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_08/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "5c6510d4d25cf904a2d74ab5863fa9abdf728f69434a8eaf48be73e646fd8f23"
+  },
+  {
+   "bytes": 534542,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_08/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "311c329799eef8156bea20f99bd4c29d0dc2c5e40b7e995293fba0df5d6a6428"
+  },
+  {
+   "bytes": 7737,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_10/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "253f3792d9cfa34c91e9a051d7b1667cd3721ba9619553f4949e739948db6e86"
+  },
+  {
+   "bytes": 10740,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_10/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "547aa804ba9a766170e96919a2f6660855a33bfe28e15c21a8071447fb6f4972"
+  },
+  {
+   "bytes": 387216,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_10/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "82ebc752ba24a53b6146441122f825975f523411c00b9a07f7ab14c107a004b0"
+  },
+  {
+   "bytes": 35941,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_11/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "62dd25dedc439f738e6e2d7875b841797b61b25e921ed8cbb123f1145a1c7662"
+  },
+  {
+   "bytes": 13563,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_11/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "025a524f13fca980ba481cc62559e715e01430859659326cd0235657f1c3a8dc"
+  },
+  {
+   "bytes": 547824,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_11/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "4ab5b185cd5f7c724b5c371c16290893886145a944304c80dd3fdd4468f6bde6"
+  },
+  {
+   "bytes": 35112,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_12/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "d951003b643043032885ab9cf5d742b324d4a3a50e22ad20a9da39ff3deae8c6"
+  },
+  {
+   "bytes": 14043,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_12/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "bc11889b76225ad9e2f9948005f39d52057c1a078259e6211d59a938ef2f1a54"
+  },
+  {
+   "bytes": 522299,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_12/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "2654d2ca84d36582f45e1ea29797a21d9fc11536fcdcae8daf2e7bc588f99b4f"
+  },
+  {
+   "bytes": 35082,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_13/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "c1204edbb9c3eee99a43df7eb64dcb5021c921798363f73459f0290a6bca4a7e"
+  },
+  {
+   "bytes": 13868,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_13/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "2c379e443de5fa66cbcaaa8f30202084a2712452b38e8e321678509d38add055"
+  },
+  {
+   "bytes": 535443,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_13/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "dadb64b87de79963035b218bd6ae05abb9ce02b83ea7942165222c7817ad6689"
+  },
+  {
+   "bytes": 37492,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_14/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "1fb4225541fede18d0ae68e49e19ac848a7c64cf35df8e94ef3560713e7cbcc4"
+  },
+  {
+   "bytes": 14025,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_14/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "1f1c0d4286a5a31aef74a7a70cf84955afee897ca697ee94f01558d282bfdac7"
+  },
+  {
+   "bytes": 540478,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_14/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "a8be4ef7177571566a82dfec471423e883826ff0eb3e5c94b5bb421c9b2da057"
+  },
+  {
+   "bytes": 54803,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_15/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "6ba11d5e6bab57eac7cb4902db7e5f71df467a3c6ed4b690423761a2d8255901"
+  },
+  {
+   "bytes": 13974,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_15/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "7af21e59cb99a06b945f2ddabbdd4c57556e9c918efe8d80223ba9c4394182eb"
+  },
+  {
+   "bytes": 529903,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_15/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "a624637d27220dc6654623204da75adbbcb2ee0fb24f8440f5e4d8a9bb647c6e"
+  },
+  {
+   "bytes": 34960,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_16/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "c33937a34b5c220280776a4851de9d49096d7ef1b1697fddc2cafd0a8ac360b3"
+  },
+  {
+   "bytes": 14080,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_16/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "47c81fb57d0a30f78d87fd2f7fc1a862e01b33487406ca1d19fdba7ddc9076c6"
+  },
+  {
+   "bytes": 542301,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_16/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "2545d4b1c94a7e9350bee7806fe016fa9e1af427d64b5ee52a196b1e1918d762"
+  },
+  {
+   "bytes": 35254,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_17/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "e6b4c477662c36db6e4e04c4d888d53636bb8747487e12d0e6b3293e3c809197"
+  },
+  {
+   "bytes": 13352,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_17/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "a9e02f7007e89316217f49e811b129cac1d5d5468d1832305e612ba58cd8c04a"
+  },
+  {
+   "bytes": 311920,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_17/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "74af70bff2ef6a7d8affc4d62ca45bfb25ef5c570b51e9c4e11ec51d927ce878"
+  },
+  {
+   "bytes": 34166,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_18/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "70026748394e8153753e7830038f70d55d8afc0ff2a9e2ac65baa41e08eccb51"
+  },
+  {
+   "bytes": 13897,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_18/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "3b69ed22fd5ac710115c4852dd99b928ab4846c902e15a6c32a3b44143557424"
+  },
+  {
+   "bytes": 382788,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_18/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "98b2764e58998b2572b40e35eea89997276c776c73a2dab204a24fc50c046589"
+  },
+  {
+   "bytes": 33792,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_21/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "69e4f1fb1c00b8c3f3a20027c8737cfd9deea0ce211366eddc650c2c22928341"
+  },
+  {
+   "bytes": 14006,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_21/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "e25a461f1d2e37b3460528f532d8cb24bf61bf69103a7c02a0fbe1c73aaf6cb3"
+  },
+  {
+   "bytes": 533225,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_21/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "67c173b8cc577db2790f29c086003f03ae70095a42c77d01112f02a51e13676d"
+  },
+  {
+   "bytes": 35120,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_22/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "e16fb417322f1e0446b37acce9cd563ceb9a3e62edfb8a3cd6b3821b68224100"
+  },
+  {
+   "bytes": 13983,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_22/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "186d38385b83a581a206e002c5c5c18cee440434482b33876890611d5f91e517"
+  },
+  {
+   "bytes": 532280,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_22/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "e740ec58d206c14288bf18262e4f5e0dc96308ea3b5796308b6907d1c6df6e32"
+  },
+  {
+   "bytes": 36163,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_23/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "5a28b376ce8fdd812ff6d52059a7d3b3778404a1e7e0459533ab0e1df3366653"
+  },
+  {
+   "bytes": 13913,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_23/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "89bcd3cb6ade2551ad65adf228f36b930f0d18556a25b0d1460fb8006ed6aceb"
+  },
+  {
+   "bytes": 424129,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_23/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "6f09e05b99da6952714d617567192b4d210c764f0fb589f93d815b3ed6f1dbe5"
+  },
+  {
+   "bytes": 36600,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_24/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "c429220a6d88c8d07ea76d64e8b19b2335d05ff2883dda39b494f06954b17c0e"
+  },
+  {
+   "bytes": 14021,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_24/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "a3c431329468fe1029401037e3d1c565d980c000e368e37698637c594d121108"
+  },
+  {
+   "bytes": 528624,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_24/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "4213141fce3e98554e23c640a9a8f88de8bbabcbe876ef1769fc2f0057273da0"
+  },
+  {
+   "bytes": 33950,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_26/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "d128f5d15440b8010798dc88aa15d82d5529cb39971362caceaa54e373723955"
+  },
+  {
+   "bytes": 13482,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_26/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "e72c2c17f83d75da4c4d82d499d84f10b59f5a214534f7a09e6a556b583d5a70"
+  },
+  {
+   "bytes": 513087,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_26/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "01432d0f845ac72c524f3eff399083c4d819ef718b5ddb8da4fe01d98c0e01fd"
+  },
+  {
+   "bytes": 45336,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_28/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "5454fe987b0e9714221c00b88a8cd559736290c0f8a5e3daff6c1fc5aea244fe"
+  },
+  {
+   "bytes": 13526,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_28/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "19b1d0eab8a5b9ffea1a040cfa75f98a1e237dcff404569edff0a32e9c0c4af5"
+  },
+  {
+   "bytes": 541103,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_28/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "500709f65ca41a06dcc5f57fc883291091ea38dc3545a73d83fc2df72e5357f0"
+  },
+  {
+   "bytes": 30855,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_29/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "66b7a4780257288fbe24556c19848cd668dd5dc2b81de2e7e926e99c240abb14"
+  },
+  {
+   "bytes": 13860,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_29/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "cdf3e130acd402d03148912518740896836e34ba676ea07136ca7f31a1e996ba"
+  },
+  {
+   "bytes": 529204,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_29/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "6dcb789d27b8fcf952d95073e0d015410e3b5e6f6bfb2e4ba043d5e64648285c"
+  },
+  {
+   "bytes": 42597,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_31/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "70236c0366bcfa52a97bf5ba5e6c31561e0b232f24096adadeb5d1e00b39d037"
+  },
+  {
+   "bytes": 14039,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_31/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "f1c86cd9de23085ffcc07266acc7ab179f236be4159a9fd1d4ba32c261489ddd"
+  },
+  {
+   "bytes": 528659,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_31/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "35ca046655b8842cd669057f17c619b5e3cdfadd1d0e29ebbecbb305d93666e6"
+  },
+  {
+   "bytes": 6573,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_32/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "d31388ccd9e98e0ac08b2256f98226f8db923e043c0cf5f24bf6d83f972074ba"
+  },
+  {
+   "bytes": 10744,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_32/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "2f0288a5f14c992e7051c6697cc4788c93fb882af8a6036eabea8362e8d770df"
+  },
+  {
+   "bytes": 401038,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_32/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "df5f0e5f6c7db9d0473cf17d9fe2cfe7f8664ae5c69fe4612407acd22d77d738"
+  },
+  {
+   "bytes": 4220,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_33/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "6b7d601b60090aa6b622822da10a526e2ed9a9116f1dedd58391bd4d5984b011"
+  },
+  {
+   "bytes": 10702,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_33/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "694474e0ae3911dd04cb899f524d3d61a71a2aa1c201b2b4723657397af54947"
+  },
+  {
+   "bytes": 406037,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_33/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "869a02a0656209c0dc6a8d00b03d9dc793af2baaccbf851a2a505f1e3c531268"
+  },
+  {
+   "bytes": 40031,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_35/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "e77b63b7ffc98fab81797684176916c796721dee0836d85097bc5637024e6246"
+  },
+  {
+   "bytes": 14074,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_35/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "e87ad85c72280486d72f33c4e450577158589f3ff488140ffaeca88567aafc10"
+  },
+  {
+   "bytes": 556448,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_35/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "e6362b75b650bd20255e58729e7e9f79568eeee8ed987206023a8fc93f8e4cbc"
+  },
+  {
+   "bytes": 35935,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_38/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "5c1c15febc0ac6e31ce4bc4c5d87b62121d9f61c68f2d8d8784d3dbadd114c03"
+  },
+  {
+   "bytes": 13544,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_38/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "f9a3fa82e57ffcf04a986203cd61492795288076ed6b15dc8a66a3fdfca961b9"
+  },
+  {
+   "bytes": 541980,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_38/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "9437401ddec5c4b4beafb0391cb9d48317bbaeab380c217302ca23b897982efe"
+  },
+  {
+   "bytes": 36101,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_39/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "e521c40798404b9209ff526235d0f715ae56eeec77b2d413de01f936de56ca7b"
+  },
+  {
+   "bytes": 13389,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_39/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "0d93382da4341d790cf068ab29427aeb88e5d86aeccecfc27fe45d1d2b381c19"
+  },
+  {
+   "bytes": 453416,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_39/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "2504c3c9452bb0f1dd4c639d9f69b3d724ba78beeb1b752bd1c1738c8fe0be49"
+  },
+  {
+   "bytes": 5388,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_40/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "53b2ff1dc8e63a6c4bf54517d14b1b179bc09a287a6d867212d3fb380bea49c4"
+  },
+  {
+   "bytes": 10803,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_40/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "71225ed5c3aacbfcf42524bb577b64ab76ba55ce6d5c850c9d3e2604f36629e5"
+  },
+  {
+   "bytes": 407223,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_40/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "f8b61f14a928390cc7c4a712bdecedc3b1a58b997ee40107c7fed7bf85d01ef9"
+  },
+  {
+   "bytes": 5394,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_41/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "b8b0b6bb94a3fe44f2ff3567973692fa9a943c5c05886cf8b368b7f0000f0325"
+  },
+  {
+   "bytes": 10866,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_41/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "0f5bc933b77c083a32a5aaaafb87b39141a62048c840fb2c8fbe89e04fbfb4e8"
+  },
+  {
+   "bytes": 388373,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_41/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "d550db7e0b74cd40c79b6f6a8c274ced914c6bcef89edd44b98b11edc2181cd4"
+  },
+  {
+   "bytes": 34569,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_42/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "3ce1dd43d56d1e6d37acd8d422412f91852dfd48ad3c25d363efb290bef4f8e7"
+  },
+  {
+   "bytes": 14021,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_42/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "415ffca78741dbddaae7adfaf036c376eb4b36175029a5594a23e166687628f1"
+  },
+  {
+   "bytes": 534626,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_42/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "46a5e7c80bd92818117446d80b7f4f4c9fa10acd8d60f19e059515c3fd1e9d21"
+  },
+  {
+   "bytes": 35236,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_43/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "b66b19d184ea47e9bd2d589077f1e702ae3f22f59f60718485a94013a68c9971"
+  },
+  {
+   "bytes": 13977,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_43/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "a7f177efc15a887175bea74d300ddefee40b6f187f6bda8973e681db82f364b9"
+  },
+  {
+   "bytes": 535816,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_43/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "29f17b9f9cbf1c168808c63525db3050b3f77f66c69745354530088731c849cc"
+  },
+  {
+   "bytes": 33568,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_44/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "d7c90e95e22ca889fc3061cf11cd0fe63eb44fc01d66c25124490534b56af8b0"
+  },
+  {
+   "bytes": 13558,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_44/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "95b14c6e07091ea0059b0c1136d2a6380e948579f5510336bb0d93b6cd2ae5f5"
+  },
+  {
+   "bytes": 533966,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_44/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "6758e611da537cecf5fb472dcb32bfa6f8af9a540853071115fe329ca1260353"
+  },
+  {
+   "bytes": 34193,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_45/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "7ea1b5af4819891eee526dc2c8d71fa784b92d13a2b5e4ad4c4ee511fcf16d43"
+  },
+  {
+   "bytes": 13874,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_45/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "d896877df876e4188c3b88c4c964b405deaa8ea07a811df1058dd838885db9e7"
+  },
+  {
+   "bytes": 459212,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_45/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "bbe9eae66b68785ebbbb105df1aca2d344978f74928dfea38b56d2ca69fd3ddd"
+  },
+  {
+   "bytes": 33893,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_46/irregularities.json",
+   "purpose": "emdino TEM irregularity / gap list",
+   "sha256": "f5418dd711d65a58bbd027128afa429d84d8d8e17d9a9e3b02c807b58bfd5486"
+  },
+  {
+   "bytes": 13400,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_46/morphometry.json",
+   "purpose": "emdino TEM frame morphometry",
+   "sha256": "21c874813ab3abf3cfd1d476869dab0ae5df91e58dac1b1bb7957608977ae684"
+  },
+  {
+   "bytes": 433856,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/f2_frames/tem_34/Os80_IIb_46/sites.csv",
+   "purpose": "emdino TEM per-site morphometry",
+   "sha256": "cd885a899dfc5edf579a2be72e1b49d459d6a21466b069d93badc4e986d31980"
+  },
+  {
+   "bytes": 161824,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/figures/f3_crop_01_z1_r1430_c1730.png",
+   "purpose": "git-ignored crop PNG (R2 byte check, never rewritten)",
+   "sha256": "8979e302e322a4d967e16ce486d1712d2f318290df3a048632a8f446aa2d8de9"
+  },
+  {
+   "bytes": 160492,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/figures/f3_crop_02_z4_r3782_c3068.png",
+   "purpose": "git-ignored crop PNG (R2 byte check, never rewritten)",
+   "sha256": "f3049bcf68688c12fc47cd99eae863fe0a1444522e6524824ff6f9010783f983"
+  },
+  {
+   "bytes": 161641,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/figures/f3_crop_03_z1_r1240_c580.png",
+   "purpose": "git-ignored crop PNG (R2 byte check, never rewritten)",
+   "sha256": "cca2243116fd6b93eb31488ec09fba3b21f9a892175ff9cba4635afbf7b5488d"
+  },
+  {
+   "bytes": 160809,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/figures/f3_crop_04_z3_r2478_c2916.png",
+   "purpose": "git-ignored crop PNG (R2 byte check, never rewritten)",
+   "sha256": "11a5b3fb5b5c5bba341bceb89dc8e109a17148b1b55ca3074dbdb138c1d4ff0e"
+  },
+  {
+   "bytes": 161209,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/figures/f3_crop_05_z3_r2628_c3146.png",
+   "purpose": "git-ignored crop PNG (R2 byte check, never rewritten)",
+   "sha256": "6c700e6e533c8dd60fa7016754a0c0ad8d3d47a1b675208e51f930252a915f59"
+  },
+  {
+   "bytes": 161217,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/figures/f3_crop_06_z2_r1132_c370.png",
+   "purpose": "git-ignored crop PNG (R2 byte check, never rewritten)",
+   "sha256": "292161d9c89055d4b3dcce407b68b8846893b64b4048e46a9325b564fec77bfa"
+  },
+  {
+   "bytes": 162136,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/figures/f3_crop_07_z2_r402_c3738.png",
+   "purpose": "git-ignored crop PNG (R2 byte check, never rewritten)",
+   "sha256": "ce8fa6afddac0b2a9ba6ee4b628e0d27fbdf9e4b778d7a0e619c7c38a5a4a9cd"
+  },
+  {
+   "bytes": 161682,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/figures/f3_crop_08_z1_r746_c1880.png",
+   "purpose": "git-ignored crop PNG (R2 byte check, never rewritten)",
+   "sha256": "8b51f92b1d782a0ecba2b267fbf952cc1f9c67a01877090c62b944a583dd209d"
+  },
+  {
+   "bytes": 3352,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/release_adapters/MODEL_CARD_v2.md",
+   "purpose": "refreshed MODEL_CARD_v2.md (digest only)",
+   "sha256": "40fb0af4d5c1c3ab21f6af3ce91132e2e5fc73c05d7e76f9c046be6d3f1842f9"
+  },
+  {
+   "bytes": 1652,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/emdino_v2/release_adapters/SHA256SUMS.txt",
+   "purpose": "adapter SHA256SUMS.txt (unchanged check)",
+   "sha256": "8b963d0c3c36e3185651294bd10139c6fddb186cb0124ff76b07aab603c39b1e"
+  },
+  {
+   "bytes": 5432,
+   "n_reads": 2,
+   "path": "runs/1_11_rd/gpu_budget_ledger.json",
+   "purpose": "protocol_freeze upstream (pre verification)",
+   "sha256": "742ef649e724c1eabff54aee4aac257035c45d2ea25d26d40eb2b8c5f0921503"
+  },
+  {
+   "bytes": 16604,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/reviews/dec41f_r1_fable52.md",
+   "purpose": "Round-1 blind review text (requirements source)",
+   "sha256": "888216a1431d9d63b4653cd6b3aeb5c19704dce3d960c1201f33d13f77a945da"
+  },
+  {
+   "bytes": 13384,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/reviews/dec41f_r1_gpt63.md",
+   "purpose": "Round-1 blind review text (requirements source)",
+   "sha256": "e47d76ab9bba1188b25000dfeaab8fb5d65e83db80da5cc3b23528fe0588a101"
+  },
+  {
+   "bytes": 7474,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/wheel_controller/audits/eval_20261217_1136_fable52.md",
+   "purpose": "Audit #19 blocker text (requirements source)",
+   "sha256": "afca94b757b276ce2f5d38a5e4e2ccba44e35894ecd327acd781933558782cb8"
+  },
+  {
+   "bytes": 4813,
+   "n_reads": 1,
+   "path": "runs/1_11_rd/wheel_controller/audits/eval_20261217_1136_gpt63.md",
+   "purpose": "Audit #19 blocker text (requirements source)",
+   "sha256": "bada7631411f662776a2298238630c21edabe26ad7bb69c45bd20c8e9acb6cad"
+  }
+ ],
+ "fold_locked_frames": [
+  "Os80_IIb_19",
+  "Os80_IIb_20",
+  "Os80_IIb_37"
+ ],
+ "frames_read": [
+  "03_Image_sequence_sorted_Hackathon0025",
+  "03_Image_sequence_sorted_Hackathon0026",
+  "03_Image_sequence_sorted_Hackathon0027",
+  "03_Image_sequence_sorted_Hackathon0028",
+  "03_Image_sequence_sorted_Hackathon0029",
+  "03_Image_sequence_sorted_Hackathon0030",
+  "03_Image_sequence_sorted_Hackathon0031",
+  "Os80_IIb_01",
+  "Os80_IIb_02",
+  "Os80_IIb_06",
+  "Os80_IIb_07",
+  "Os80_IIb_08",
+  "Os80_IIb_10",
+  "Os80_IIb_11",
+  "Os80_IIb_12",
+  "Os80_IIb_13",
+  "Os80_IIb_14",
+  "Os80_IIb_15",
+  "Os80_IIb_16",
+  "Os80_IIb_17",
+  "Os80_IIb_18",
+  "Os80_IIb_21",
+  "Os80_IIb_22",
+  "Os80_IIb_23",
+  "Os80_IIb_24",
+  "Os80_IIb_26",
+  "Os80_IIb_28",
+  "Os80_IIb_29",
+  "Os80_IIb_31",
+  "Os80_IIb_32",
+  "Os80_IIb_33",
+  "Os80_IIb_35",
+  "Os80_IIb_38",
+  "Os80_IIb_39",
+  "Os80_IIb_40",
+  "Os80_IIb_41",
+  "Os80_IIb_42",
+  "Os80_IIb_43",
+  "Os80_IIb_44",
+  "Os80_IIb_45",
+  "Os80_IIb_46"
+ ],
+ "guard_rule": "every path is checked for Os80_IIb_NN before any byte is read; reserved (03, 04, 09, 25, 27, 30, 34, 36), fold-locked (19, 20, 37) and Os80_IIb_05 paths are refused and stop the run; F2 / E2 cache files must match their pinned SHA-256 before use",
+ "n_files": 337,
+ "n_fold_locked_read": 0,
+ "n_frames_read": 41,
+ "n_reserved_frames_read": 0,
+ "os80_iib_05_read": false,
+ "parent_decision": "DEC-41f",
+ "refused_requests": [],
+ "reserved_frames": [
+  "Os80_IIb_03",
+  "Os80_IIb_04",
+  "Os80_IIb_09",
+  "Os80_IIb_25",
+  "Os80_IIb_27",
+  "Os80_IIb_30",
+  "Os80_IIb_34",
+  "Os80_IIb_36"
+ ],
+ "schema_version": "dec41f_f3_read_ledger/v2_r2",
+ "stage": "F3 R2",
+ "upstream_verification_post_all_match": true,
+ "upstream_verification_pre_all_match": true
+}

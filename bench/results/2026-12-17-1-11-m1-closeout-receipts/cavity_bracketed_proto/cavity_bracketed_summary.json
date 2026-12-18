@@ -1,0 +1,999 @@
+{
+  "firewall_audit": {
+    "timestamp_utc": "2026-12-17T11:09:49Z",
+    "cuda_visible_devices": "",
+    "torch_imported": 0,
+    "n_tem_frames_read": 28,
+    "n_tem_clusters": 24,
+    "n_reserved_frames_read": 0,
+    "n_fold_locked_read": 0,
+    "n_os80_iib_05_read": 0,
+    "tem_frames_processed": [
+      "Os80_IIb_02",
+      "Os80_IIb_06",
+      "Os80_IIb_07",
+      "Os80_IIb_08",
+      "Os80_IIb_11",
+      "Os80_IIb_12",
+      "Os80_IIb_13",
+      "Os80_IIb_14",
+      "Os80_IIb_15",
+      "Os80_IIb_16",
+      "Os80_IIb_17",
+      "Os80_IIb_18",
+      "Os80_IIb_21",
+      "Os80_IIb_22",
+      "Os80_IIb_23",
+      "Os80_IIb_24",
+      "Os80_IIb_26",
+      "Os80_IIb_28",
+      "Os80_IIb_29",
+      "Os80_IIb_31",
+      "Os80_IIb_35",
+      "Os80_IIb_38",
+      "Os80_IIb_39",
+      "Os80_IIb_42",
+      "Os80_IIb_43",
+      "Os80_IIb_44",
+      "Os80_IIb_45",
+      "Os80_IIb_46"
+    ],
+    "sbfsem_slice_processed": "0031",
+    "total_files_opened": 117
+  },
+  "total_wall_s": 31.56,
+  "nominal": {
+    "r_max_nm": 4000.0,
+    "r_max_label": "4000nm",
+    "t_single_nm": 800.0,
+    "frac_single_fused": 0.0326,
+    "frac_split_double": 0.0778,
+    "frac_unresolved": 0.8897,
+    "coverage_resolved": 0.1103,
+    "direct_swap_rate_all_bm": 0.0,
+    "direct_swap_rate_both_resolved": 0.0,
+    "unresolved_reasons_bm_frac": {
+      "fov_border_exit": 0.4128,
+      "no_cavity_within_Rmax": 0.22,
+      "ge_3_bm": 0.0822,
+      "single_span_gt_T": 0.0801,
+      "split_outer_gt_T": 0.0696,
+      "same_cavity": 0.0181,
+      "smoothed_unresolved": 0.004,
+      "grazing_own_bm": 0.0029
+    },
+    "vascular_evidence_among_resolved": {
+      "confirmed_blood_air": 0.7775,
+      "bright_lumen_only": 0.2225,
+      "both_rbc_excluded": 0.0
+    },
+    "compartments": {
+      "single_fused": {
+        "n_gaps": 0,
+        "bm_um": 22.73,
+        "rate_per_10um": 0.0,
+        "boot_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "split_double": {
+        "n_gaps": 12,
+        "bm_um": 54.05,
+        "rate_per_10um": 2.22,
+        "boot_ci95": [
+          0.8723,
+          3.1278
+        ]
+      },
+      "transition": {
+        "n_gaps": 0,
+        "bm_um": 0.0,
+        "rate_per_10um": null,
+        "boot_ci95": [
+          null,
+          null
+        ]
+      },
+      "unresolved": {
+        "n_gaps": 135,
+        "bm_um": 600.82,
+        "rate_per_10um": 2.2469,
+        "boot_ci95": [
+          1.5182,
+          3.0144
+        ]
+      }
+    },
+    "split_over_single_ratio": "inf",
+    "split_over_single_ci95": [
+      null,
+      null
+    ],
+    "split_over_single_haldane_ratio": 10.5123,
+    "split_over_single_haldane_ci95": [
+      2.0548,
+      23.9169
+    ],
+    "split_minus_single_per_10um": 2.22,
+    "split_minus_single_ci95": [
+      0.8723,
+      3.1278
+    ]
+  },
+  "sweep_r_max_at_T800": [
+    {
+      "r_max_nm": 1500.0,
+      "r_max_label": "1500nm",
+      "t_single_nm": 800.0,
+      "frac_single_fused": 0.0326,
+      "frac_split_double": 0.0568,
+      "frac_unresolved": 0.9107,
+      "coverage_resolved": 0.0893,
+      "direct_swap_rate_all_bm": 0.0,
+      "direct_swap_rate_both_resolved": 0.0,
+      "unresolved_reasons_bm_frac": {
+        "no_cavity_within_Rmax": 0.6447,
+        "fov_border_exit": 0.1704,
+        "single_span_gt_T": 0.0388,
+        "split_outer_gt_T": 0.0274,
+        "ge_3_bm": 0.0245,
+        "grazing_own_bm": 0.0029,
+        "smoothed_unresolved": 0.0021
+      },
+      "vascular_evidence_among_resolved": {
+        "confirmed_blood_air": 0.9274,
+        "bright_lumen_only": 0.0726,
+        "both_rbc_excluded": 0.0
+      },
+      "compartments": {
+        "single_fused": {
+          "n_gaps": 0,
+          "bm_um": 22.73,
+          "rate_per_10um": 0.0,
+          "boot_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "split_double": {
+          "n_gaps": 11,
+          "bm_um": 39.41,
+          "rate_per_10um": 2.7911,
+          "boot_ci95": [
+            1.1834,
+            3.7857
+          ]
+        },
+        "transition": {
+          "n_gaps": 0,
+          "bm_um": 0.0,
+          "rate_per_10um": null,
+          "boot_ci95": [
+            null,
+            null
+          ]
+        },
+        "unresolved": {
+          "n_gaps": 136,
+          "bm_um": 615.47,
+          "rate_per_10um": 2.2097,
+          "boot_ci95": [
+            1.4941,
+            2.9644
+          ]
+        }
+      },
+      "split_over_single_ratio": "inf",
+      "split_over_single_ci95": [
+        null,
+        null
+      ],
+      "split_over_single_haldane_ratio": 13.265,
+      "split_over_single_haldane_ci95": [
+        2.723,
+        29.8897
+      ],
+      "split_minus_single_per_10um": 2.7911,
+      "split_minus_single_ci95": [
+        1.1834,
+        3.7857
+      ]
+    },
+    {
+      "r_max_nm": 2500.0,
+      "r_max_label": "2500nm",
+      "t_single_nm": 800.0,
+      "frac_single_fused": 0.0326,
+      "frac_split_double": 0.0654,
+      "frac_unresolved": 0.902,
+      "coverage_resolved": 0.098,
+      "direct_swap_rate_all_bm": 0.0,
+      "direct_swap_rate_both_resolved": 0.0,
+      "unresolved_reasons_bm_frac": {
+        "no_cavity_within_Rmax": 0.4639,
+        "fov_border_exit": 0.2665,
+        "single_span_gt_T": 0.0608,
+        "ge_3_bm": 0.0518,
+        "split_outer_gt_T": 0.0492,
+        "same_cavity": 0.004,
+        "smoothed_unresolved": 0.003,
+        "grazing_own_bm": 0.0029
+      },
+      "vascular_evidence_among_resolved": {
+        "confirmed_blood_air": 0.8698,
+        "bright_lumen_only": 0.1302,
+        "both_rbc_excluded": 0.0
+      },
+      "compartments": {
+        "single_fused": {
+          "n_gaps": 0,
+          "bm_um": 22.73,
+          "rate_per_10um": 0.0,
+          "boot_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "split_double": {
+          "n_gaps": 12,
+          "bm_um": 45.43,
+          "rate_per_10um": 2.6412,
+          "boot_ci95": [
+            1.3021,
+            3.4003
+          ]
+        },
+        "transition": {
+          "n_gaps": 0,
+          "bm_um": 0.0,
+          "rate_per_10um": null,
+          "boot_ci95": [
+            null,
+            null
+          ]
+        },
+        "unresolved": {
+          "n_gaps": 135,
+          "bm_um": 609.44,
+          "rate_per_10um": 2.2151,
+          "boot_ci95": [
+            1.4895,
+            2.9784
+          ]
+        }
+      },
+      "split_over_single_ratio": "inf",
+      "split_over_single_ci95": [
+        null,
+        null
+      ],
+      "split_over_single_haldane_ratio": 12.507,
+      "split_over_single_haldane_ci95": [
+        2.7929,
+        27.3053
+      ],
+      "split_minus_single_per_10um": 2.6412,
+      "split_minus_single_ci95": [
+        1.3021,
+        3.4003
+      ]
+    },
+    {
+      "r_max_nm": 4000.0,
+      "r_max_label": "4000nm",
+      "t_single_nm": 800.0,
+      "frac_single_fused": 0.0326,
+      "frac_split_double": 0.0778,
+      "frac_unresolved": 0.8897,
+      "coverage_resolved": 0.1103,
+      "direct_swap_rate_all_bm": 0.0,
+      "direct_swap_rate_both_resolved": 0.0,
+      "unresolved_reasons_bm_frac": {
+        "fov_border_exit": 0.4128,
+        "no_cavity_within_Rmax": 0.22,
+        "ge_3_bm": 0.0822,
+        "single_span_gt_T": 0.0801,
+        "split_outer_gt_T": 0.0696,
+        "same_cavity": 0.0181,
+        "smoothed_unresolved": 0.004,
+        "grazing_own_bm": 0.0029
+      },
+      "vascular_evidence_among_resolved": {
+        "confirmed_blood_air": 0.7775,
+        "bright_lumen_only": 0.2225,
+        "both_rbc_excluded": 0.0
+      },
+      "compartments": {
+        "single_fused": {
+          "n_gaps": 0,
+          "bm_um": 22.73,
+          "rate_per_10um": 0.0,
+          "boot_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "split_double": {
+          "n_gaps": 12,
+          "bm_um": 54.05,
+          "rate_per_10um": 2.22,
+          "boot_ci95": [
+            0.8723,
+            3.1278
+          ]
+        },
+        "transition": {
+          "n_gaps": 0,
+          "bm_um": 0.0,
+          "rate_per_10um": null,
+          "boot_ci95": [
+            null,
+            null
+          ]
+        },
+        "unresolved": {
+          "n_gaps": 135,
+          "bm_um": 600.82,
+          "rate_per_10um": 2.2469,
+          "boot_ci95": [
+            1.5182,
+            3.0144
+          ]
+        }
+      },
+      "split_over_single_ratio": "inf",
+      "split_over_single_ci95": [
+        null,
+        null
+      ],
+      "split_over_single_haldane_ratio": 10.5123,
+      "split_over_single_haldane_ci95": [
+        2.0548,
+        23.9169
+      ],
+      "split_minus_single_per_10um": 2.22,
+      "split_minus_single_ci95": [
+        0.8723,
+        3.1278
+      ]
+    },
+    {
+      "r_max_nm": 6000.0,
+      "r_max_label": "6000nm",
+      "t_single_nm": 800.0,
+      "frac_single_fused": 0.0326,
+      "frac_split_double": 0.0846,
+      "frac_unresolved": 0.8828,
+      "coverage_resolved": 0.1172,
+      "direct_swap_rate_all_bm": 0.0,
+      "direct_swap_rate_both_resolved": 0.0,
+      "unresolved_reasons_bm_frac": {
+        "fov_border_exit": 0.5127,
+        "ge_3_bm": 0.086,
+        "single_span_gt_T": 0.0835,
+        "no_cavity_within_Rmax": 0.0831,
+        "split_outer_gt_T": 0.0772,
+        "same_cavity": 0.0328,
+        "smoothed_unresolved": 0.0048,
+        "grazing_own_bm": 0.0029
+      },
+      "vascular_evidence_among_resolved": {
+        "confirmed_blood_air": 0.7319,
+        "bright_lumen_only": 0.2681,
+        "both_rbc_excluded": 0.0
+      },
+      "compartments": {
+        "single_fused": {
+          "n_gaps": 0,
+          "bm_um": 22.73,
+          "rate_per_10um": 0.0,
+          "boot_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "split_double": {
+          "n_gaps": 12,
+          "bm_um": 58.85,
+          "rate_per_10um": 2.0389,
+          "boot_ci95": [
+            0.7533,
+            3.0236
+          ]
+        },
+        "transition": {
+          "n_gaps": 0,
+          "bm_um": 0.0,
+          "rate_per_10um": null,
+          "boot_ci95": [
+            null,
+            null
+          ]
+        },
+        "unresolved": {
+          "n_gaps": 135,
+          "bm_um": 596.02,
+          "rate_per_10um": 2.265,
+          "boot_ci95": [
+            1.5324,
+            3.0355
+          ]
+        }
+      },
+      "split_over_single_ratio": "inf",
+      "split_over_single_ci95": [
+        null,
+        null
+      ],
+      "split_over_single_haldane_ratio": 9.6551,
+      "split_over_single_haldane_ci95": [
+        1.8365,
+        22.6738
+      ],
+      "split_minus_single_per_10um": 2.0389,
+      "split_minus_single_ci95": [
+        0.7533,
+        3.0236
+      ]
+    },
+    {
+      "r_max_nm": null,
+      "r_max_label": "inf",
+      "t_single_nm": 800.0,
+      "frac_single_fused": 0.0326,
+      "frac_split_double": 0.0942,
+      "frac_unresolved": 0.8732,
+      "coverage_resolved": 0.1268,
+      "direct_swap_rate_all_bm": 0.0,
+      "direct_swap_rate_both_resolved": 0.0,
+      "unresolved_reasons_bm_frac": {
+        "fov_border_exit": 0.5856,
+        "single_span_gt_T": 0.0885,
+        "split_outer_gt_T": 0.0783,
+        "ge_3_bm": 0.0781,
+        "same_cavity": 0.0341,
+        "smoothed_unresolved": 0.0056,
+        "grazing_own_bm": 0.0029
+      },
+      "vascular_evidence_among_resolved": {
+        "confirmed_blood_air": 0.6765,
+        "bright_lumen_only": 0.3235,
+        "both_rbc_excluded": 0.0
+      },
+      "compartments": {
+        "single_fused": {
+          "n_gaps": 0,
+          "bm_um": 22.73,
+          "rate_per_10um": 0.0,
+          "boot_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "split_double": {
+          "n_gaps": 12,
+          "bm_um": 65.56,
+          "rate_per_10um": 1.8305,
+          "boot_ci95": [
+            0.6256,
+            2.8215
+          ]
+        },
+        "transition": {
+          "n_gaps": 0,
+          "bm_um": 0.0,
+          "rate_per_10um": null,
+          "boot_ci95": [
+            null,
+            null
+          ]
+        },
+        "unresolved": {
+          "n_gaps": 135,
+          "bm_um": 589.32,
+          "rate_per_10um": 2.2908,
+          "boot_ci95": [
+            1.541,
+            3.0983
+          ]
+        }
+      },
+      "split_over_single_ratio": "inf",
+      "split_over_single_ci95": [
+        null,
+        null
+      ],
+      "split_over_single_haldane_ratio": 8.6681,
+      "split_over_single_haldane_ci95": [
+        1.6329,
+        20.3826
+      ],
+      "split_minus_single_per_10um": 1.8305,
+      "split_minus_single_ci95": [
+        0.6256,
+        2.8215
+      ]
+    }
+  ],
+  "sweep_t_single_at_R4000": [
+    {
+      "r_max_nm": 4000.0,
+      "r_max_label": "4000nm",
+      "t_single_nm": 600.0,
+      "frac_single_fused": 0.0163,
+      "frac_split_double": 0.0561,
+      "frac_unresolved": 0.9276,
+      "coverage_resolved": 0.0724,
+      "direct_swap_rate_all_bm": 0.0,
+      "direct_swap_rate_both_resolved": 0.0,
+      "unresolved_reasons_bm_frac": {
+        "fov_border_exit": 0.4127,
+        "no_cavity_within_Rmax": 0.2192,
+        "single_span_gt_T": 0.0959,
+        "split_outer_gt_T": 0.0929,
+        "ge_3_bm": 0.0815,
+        "same_cavity": 0.0181,
+        "smoothed_unresolved": 0.0044,
+        "grazing_own_bm": 0.0029
+      },
+      "vascular_evidence_among_resolved": {
+        "confirmed_blood_air": 0.7388,
+        "bright_lumen_only": 0.2612,
+        "both_rbc_excluded": 0.0
+      },
+      "compartments": {
+        "single_fused": {
+          "n_gaps": 0,
+          "bm_um": 11.4,
+          "rate_per_10um": 0.0,
+          "boot_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "split_double": {
+          "n_gaps": 5,
+          "bm_um": 38.93,
+          "rate_per_10um": 1.2844,
+          "boot_ci95": [
+            0.0,
+            2.5935
+          ]
+        },
+        "transition": {
+          "n_gaps": 0,
+          "bm_um": 0.0,
+          "rate_per_10um": null,
+          "boot_ci95": [
+            null,
+            null
+          ]
+        },
+        "unresolved": {
+          "n_gaps": 142,
+          "bm_um": 627.28,
+          "rate_per_10um": 2.2637,
+          "boot_ci95": [
+            1.5307,
+            3.0277
+          ]
+        }
+      },
+      "split_over_single_ratio": "inf",
+      "split_over_single_ci95": [
+        null,
+        null
+      ],
+      "split_over_single_haldane_ratio": 3.2205,
+      "split_over_single_haldane_ci95": [
+        0.1665,
+        9.22
+      ],
+      "split_minus_single_per_10um": 1.2844,
+      "split_minus_single_ci95": [
+        0.0,
+        2.5909
+      ]
+    },
+    {
+      "r_max_nm": 4000.0,
+      "r_max_label": "4000nm",
+      "t_single_nm": 800.0,
+      "frac_single_fused": 0.0326,
+      "frac_split_double": 0.0778,
+      "frac_unresolved": 0.8897,
+      "coverage_resolved": 0.1103,
+      "direct_swap_rate_all_bm": 0.0,
+      "direct_swap_rate_both_resolved": 0.0,
+      "unresolved_reasons_bm_frac": {
+        "fov_border_exit": 0.4128,
+        "no_cavity_within_Rmax": 0.22,
+        "ge_3_bm": 0.0822,
+        "single_span_gt_T": 0.0801,
+        "split_outer_gt_T": 0.0696,
+        "same_cavity": 0.0181,
+        "smoothed_unresolved": 0.004,
+        "grazing_own_bm": 0.0029
+      },
+      "vascular_evidence_among_resolved": {
+        "confirmed_blood_air": 0.7775,
+        "bright_lumen_only": 0.2225,
+        "both_rbc_excluded": 0.0
+      },
+      "compartments": {
+        "single_fused": {
+          "n_gaps": 0,
+          "bm_um": 22.73,
+          "rate_per_10um": 0.0,
+          "boot_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "split_double": {
+          "n_gaps": 12,
+          "bm_um": 54.05,
+          "rate_per_10um": 2.22,
+          "boot_ci95": [
+            0.8723,
+            3.1278
+          ]
+        },
+        "transition": {
+          "n_gaps": 0,
+          "bm_um": 0.0,
+          "rate_per_10um": null,
+          "boot_ci95": [
+            null,
+            null
+          ]
+        },
+        "unresolved": {
+          "n_gaps": 135,
+          "bm_um": 600.82,
+          "rate_per_10um": 2.2469,
+          "boot_ci95": [
+            1.5182,
+            3.0144
+          ]
+        }
+      },
+      "split_over_single_ratio": "inf",
+      "split_over_single_ci95": [
+        null,
+        null
+      ],
+      "split_over_single_haldane_ratio": 10.5123,
+      "split_over_single_haldane_ci95": [
+        2.0548,
+        23.9169
+      ],
+      "split_minus_single_per_10um": 2.22,
+      "split_minus_single_ci95": [
+        0.8723,
+        3.1278
+      ]
+    },
+    {
+      "r_max_nm": 4000.0,
+      "r_max_label": "4000nm",
+      "t_single_nm": 1000.0,
+      "frac_single_fused": 0.0452,
+      "frac_split_double": 0.1042,
+      "frac_unresolved": 0.8506,
+      "coverage_resolved": 0.1494,
+      "direct_swap_rate_all_bm": 0.0,
+      "direct_swap_rate_both_resolved": 0.0,
+      "unresolved_reasons_bm_frac": {
+        "fov_border_exit": 0.413,
+        "no_cavity_within_Rmax": 0.2209,
+        "ge_3_bm": 0.0819,
+        "single_span_gt_T": 0.0668,
+        "split_outer_gt_T": 0.0435,
+        "same_cavity": 0.0181,
+        "smoothed_unresolved": 0.0034,
+        "grazing_own_bm": 0.0029,
+        "ray_disagreement": 0.0001
+      },
+      "vascular_evidence_among_resolved": {
+        "confirmed_blood_air": 0.7946,
+        "bright_lumen_only": 0.2054,
+        "both_rbc_excluded": 0.0
+      },
+      "compartments": {
+        "single_fused": {
+          "n_gaps": 1,
+          "bm_um": 31.51,
+          "rate_per_10um": 0.3173,
+          "boot_ci95": [
+            0.0,
+            1.1829
+          ]
+        },
+        "split_double": {
+          "n_gaps": 13,
+          "bm_um": 72.5,
+          "rate_per_10um": 1.793,
+          "boot_ci95": [
+            0.7865,
+            2.6549
+          ]
+        },
+        "transition": {
+          "n_gaps": 0,
+          "bm_um": 0.0,
+          "rate_per_10um": null,
+          "boot_ci95": [
+            null,
+            null
+          ]
+        },
+        "unresolved": {
+          "n_gaps": 133,
+          "bm_um": 573.59,
+          "rate_per_10um": 2.3187,
+          "boot_ci95": [
+            1.5734,
+            3.0936
+          ]
+        }
+      },
+      "split_over_single_ratio": 5.6502,
+      "split_over_single_ci95": [
+        0.8647,
+        11.4477
+      ],
+      "split_over_single_haldane_ratio": 3.9117,
+      "split_over_single_haldane_ci95": [
+        0.8671,
+        21.1326
+      ],
+      "split_minus_single_per_10um": 1.4757,
+      "split_minus_single_ci95": [
+        0.0212,
+        2.5147
+      ]
+    }
+  ],
+  "sbfsem_0031_crop_invariance": {
+    "n_crops_total": 16,
+    "n_crops_with_bm": 12,
+    "crop_fov_um": [
+      7.12,
+      8.12
+    ],
+    "full_fov_um": [
+      28.48,
+      32.47
+    ],
+    "n_sites_matched": 2913,
+    "total_bm_um": 139.26,
+    "labels_order": [
+      "single_fused",
+      "split_double",
+      "unresolved"
+    ],
+    "matrix_counts": [
+      [
+        140,
+        0,
+        18
+      ],
+      [
+        0,
+        195,
+        179
+      ],
+      [
+        2,
+        4,
+        2375
+      ]
+    ],
+    "matrix_bm_um": [
+      [
+        6.947,
+        0.0,
+        0.9
+      ],
+      [
+        0.0,
+        9.326,
+        8.836
+      ],
+      [
+        0.1,
+        0.109,
+        113.041
+      ]
+    ],
+    "direct_swap_rate_all_bm": 0.0,
+    "direct_swap_rate_both_resolved": 0.0,
+    "resolved_shifted_to_unresolved_frac": 0.3743,
+    "full_fracs": {
+      "single_fused": 0.0563,
+      "split_double": 0.1304,
+      "unresolved": 0.8132
+    },
+    "crop_fracs": {
+      "single_fused": 0.0506,
+      "split_double": 0.0677,
+      "unresolved": 0.8816
+    }
+  },
+  "blind_audit_n_distinct_frames": 20,
+  "gates": {
+    "G1_rmax_swap_le_5pct": {
+      "max_swap_all_bm": 0.0,
+      "pass": 1
+    },
+    "G2_tsingle_swap_le_5pct": {
+      "max_swap_all_bm": 0.0,
+      "pass": 1
+    },
+    "G3_gap_ratio_direction_stable_across_rmax": {
+      "ratios_by_rmax": {
+        "1500nm": "inf",
+        "2500nm": "inf",
+        "4000nm": "inf",
+        "6000nm": "inf",
+        "inf": "inf"
+      },
+      "haldane_ratios_by_rmax": {
+        "1500nm": 13.265,
+        "2500nm": 12.507,
+        "4000nm": 10.5123,
+        "6000nm": 9.6551,
+        "inf": 8.6681
+      },
+      "rate_diff_by_rmax": {
+        "1500nm": 2.7911,
+        "2500nm": 2.6412,
+        "4000nm": 2.22,
+        "6000nm": 2.0389,
+        "inf": 1.8305
+      },
+      "pass": 1
+    },
+    "G4_sbfsem_crop_invariance_swap_le_5pct": {
+      "swap_all_bm": 0.0,
+      "swap_both_resolved": 0.0,
+      "pass": 1
+    },
+    "G5_nominal_coverage": {
+      "resolved_frac": 0.1103,
+      "single_frac": 0.0326,
+      "split_frac": 0.0778,
+      "unresolved_frac": 0.8897
+    }
+  },
+  "lowest_coverage_frames": [
+    {
+      "frame_id": "Os80_IIb_07",
+      "cluster_id": "Os80_IIb_07",
+      "role": "rd_m2_unlabelled_pool",
+      "px_nm": 4.187873,
+      "bm_um": 34.36,
+      "n_sites": 732,
+      "n_bridged_gaps": 7,
+      "cavity_area_frac": 0.0815,
+      "n_air_border": 1,
+      "n_flushed": 0,
+      "n_rbc": 0,
+      "frac_single": 0.0,
+      "frac_split": 0.0,
+      "frac_unres": 1.0,
+      "frac_no_cav_rmax": 0.3389,
+      "frac_single_span_gt_T": 0.0,
+      "frac_fov_border": 0.6163,
+      "frac_vasc_ba": 0.0,
+      "top_unres_reasons": "fov_border_exit:466; no_cavity_within_Rmax:234"
+    },
+    {
+      "frame_id": "Os80_IIb_12",
+      "cluster_id": "cluster_12_13_14",
+      "role": "rd_m2_unlabelled_pool",
+      "px_nm": 5.510343,
+      "bm_um": 24.67,
+      "n_sites": 505,
+      "n_bridged_gaps": 1,
+      "cavity_area_frac": 0.1821,
+      "n_air_border": 1,
+      "n_flushed": 0,
+      "n_rbc": 1,
+      "frac_single": 0.0,
+      "frac_split": 0.0,
+      "frac_unres": 1.0,
+      "frac_no_cav_rmax": 0.3262,
+      "frac_single_span_gt_T": 0.0,
+      "frac_fov_border": 0.6099,
+      "frac_vasc_ba": 0.0,
+      "top_unres_reasons": "fov_border_exit:310; no_cavity_within_Rmax:163"
+    },
+    {
+      "frame_id": "Os80_IIb_13",
+      "cluster_id": "cluster_12_13_14",
+      "role": "rd_m2_unlabelled_pool",
+      "px_nm": 5.510343,
+      "bm_um": 19.15,
+      "n_sites": 406,
+      "n_bridged_gaps": 3,
+      "cavity_area_frac": 0.1707,
+      "n_air_border": 1,
+      "n_flushed": 0,
+      "n_rbc": 0,
+      "frac_single": 0.0,
+      "frac_split": 0.0,
+      "frac_unres": 1.0,
+      "frac_no_cav_rmax": 0.1552,
+      "frac_single_span_gt_T": 0.0,
+      "frac_fov_border": 0.8448,
+      "frac_vasc_ba": 0.0,
+      "top_unres_reasons": "fov_border_exit:342; no_cavity_within_Rmax:64"
+    },
+    {
+      "frame_id": "Os80_IIb_17",
+      "cluster_id": "Os80_IIb_17",
+      "role": "dev_cv",
+      "px_nm": 3.37705,
+      "bm_um": 10.31,
+      "n_sites": 214,
+      "n_bridged_gaps": 3,
+      "cavity_area_frac": 0.0771,
+      "n_air_border": 1,
+      "n_flushed": 0,
+      "n_rbc": 0,
+      "frac_single": 0.0,
+      "frac_split": 0.0,
+      "frac_unres": 1.0,
+      "frac_no_cav_rmax": 0.2939,
+      "frac_single_span_gt_T": 0.0,
+      "frac_fov_border": 0.7061,
+      "frac_vasc_ba": 0.0,
+      "top_unres_reasons": "fov_border_exit:152; no_cavity_within_Rmax:62"
+    },
+    {
+      "frame_id": "Os80_IIb_21",
+      "cluster_id": "cluster_21_22_23",
+      "role": "rd_m2_unlabelled_pool",
+      "px_nm": 3.37705,
+      "bm_um": 22.6,
+      "n_sites": 493,
+      "n_bridged_gaps": 1,
+      "cavity_area_frac": 0.2446,
+      "n_air_border": 2,
+      "n_flushed": 0,
+      "n_rbc": 0,
+      "frac_single": 0.0,
+      "frac_split": 0.0,
+      "frac_unres": 1.0,
+      "frac_no_cav_rmax": 0.0729,
+      "frac_single_span_gt_T": 0.0,
+      "frac_fov_border": 0.9255,
+      "frac_vasc_ba": 0.0,
+      "top_unres_reasons": "fov_border_exit:453; no_cavity_within_Rmax:33"
+    },
+    {
+      "frame_id": "Os80_IIb_35",
+      "cluster_id": "Os80_IIb_35",
+      "role": "rd_m2_unlabelled_pool",
+      "px_nm": 4.187873,
+      "bm_um": 29.59,
+      "n_sites": 730,
+      "n_bridged_gaps": 6,
+      "cavity_area_frac": 0.1532,
+      "n_air_border": 1,
+      "n_flushed": 0,
+      "n_rbc": 0,
+      "frac_single": 0.0,
+      "frac_split": 0.0,
+      "frac_unres": 1.0,
+      "frac_no_cav_rmax": 0.0209,
+      "frac_single_span_gt_T": 0.0,
+      "frac_fov_border": 0.7842,
+      "frac_vasc_ba": 0.0,
+      "top_unres_reasons": "fov_border_exit:548; ge_3_bm:140"
+    }
+  ]
+}

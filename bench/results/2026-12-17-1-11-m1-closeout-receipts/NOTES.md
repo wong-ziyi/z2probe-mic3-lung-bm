@@ -1,0 +1,25 @@
+# DEC-41h: Mirrored Member #1 Closeout Receipts (Challenge 1.11)
+
+- **Decision:** `DEC-41h` (`2026-12-17` JST, additive pure-CPU receipt mirror; zero edits to `submission/challenge_1_11/*`, `v1.0.0` `d72e0d4`, or earlier frozen `bench/results/*` receipts).
+- **Source commit:** `origin/member-1@9240695b58e5991d29ecad2e5e073f8cbdefcc53` (mirrored verbatim via `git show 9240695:<path>` with `0` teammate Python code or unlicensed code copied per `L-2`).
+- **Scope & Verification Limits (`R-2` / `R-5`):**
+  - Offline CPU replay (`scripts/bm_1_11_replay.py`) verifies the cryptographic `SHA256SUMS.txt` integrity of all `10` mirrored data/doc receipts (`12` total files including `SHA256SUMS.txt` and `NOTES.md`), all audited firewall ledgers, and key parsed CSV/JSON summary metrics. It does **not** re-execute Member #1's external scripts (whose source scripts and external caches are not shipped in the MIT kit).
+  - Every result is **development only, single specimen `Os80_IIb`** (no held-out or reserved generalization claims), under the `DEC-39` apparent 2D width ceiling, unresolved dual `{50, 70} nm` SBF-SEM Z-pitch, and `H1-2b = UNRESOLVED (0/8 reserved)`.
+
+## Firewall & Isolation Verification (3 Audited Ledgers + Dual-Model Summary)
+
+- `dual_model_robustness/firewall_audit.json`: `n_legal_frames_read = 34` (`28` high-mag + `6` low-mag), `n_reserved_frames_read = 0/8`, `n_fold_locked_read = 0/3`, `n_os80_iib_05_read = 0`, `torch_imported = false`, `pairing_radius_parity_mismatches_at_600nm = 0`.
+- `dual_model_robustness/dual_model_cluster_summary.json` (`firewall` block): `n_legal_tem_frames = 34`, `n_high_mag_frames = 28` (`24` clusters), `n_low_mag_frames = 6` (`6` clusters), `n_reserved_frames_read = 0/8`, `n_fold_locked_read = 0/3`, `n_os80_iib_05_read = 0`, `compute`: 100% pure CPU, zero GPU, zero `torch` imports.
+- `cavity_bracketed_proto/firewall_audit.json`: `n_tem_frames_read = 28` (`24` clusters) + SBF-SEM `0031`, `n_reserved_frames_read = 0/8`, `n_fold_locked_read = 0/3`, `n_os80_iib_05_read = 0`, `torch_imported = false`.
+- `gap_pattern_discovery/firewall_audit.json`: `n_tem_highmag_frames_read = 28` + `7` SBF-SEM slices (`0025`–`0031`), `n_reserved_frames_read = 0/8`, `n_fold_locked_read = 0/3`, `n_os80_iib_05_read = 0`, `torch_imported = false`.
+
+## Key Verified Numbers & Negative Controls
+
+1. **Dual-Model Cluster Concordance & Pairing-Radius Sensitivity (`dual_model_robustness/dual_model_cluster_summary.json` & `pairing_radius_sensitivity.csv`, `28` high-mag TEM frames / `24` clusters, `39,703` sites):**
+   - Across `24` high-mag clusters (`EM-DINO` vs `C2 DINOv2-base`), unfiltered `tau_densa` median achieves Lin's CCC = `0.7810` (`0.781`, mean bias `-3.99 nm`, Spearman `rho = 0.798`), whereas `fragmentation_per_10um` shows Lin's CCC = `0.1798` (`0.180`, mean bias `-3.71/10 um`, `m1/m2` mean ratio `0.290`).
+   - Increasing the dual-lamina pairing cutoff from `600 nm` to `1500 nm` flips `19.98%` (`20.0%`) of baseline single/fused sites to split-paired and flips the `split_paired_vs_single_band_rate_ratio` (`gap_pattern_discovery/tem28_pattern_stats.json`) from `0.5438x` (`0.54x` at `600 nm`) to `1.7291x` (`1.73x` at `1500 nm`) — documenting that compartment rate ratios depend sharply on the spatial pairing radius choice rather than remaining invariant.
+2. **Cavity-Bracketed Epithelial/Endothelial Topology (`cavity_bracketed_proto/cavity_bracketed_summary.json`):** Only `11.03%` (`coverage_resolved = 0.1103`) of TEM contour resolves into unambiguous single/fused (`3.26%`) vs split-double (`7.78%`) air–blood compartments (`88.97%` unresolved), with `0.00%` direct flip (`direct_swap_rate_all_bm = 0.0`, `direct_swap_rate_both_resolved = 0.0`) on resolved segments.
+3. **TEM & 3D SBF-SEM Gap Pattern Discovery (`gap_pattern_discovery/tem28_pattern_stats.json` & `sbfsem_3d_pattern_stats.json`):**
+   - Across `147` paired gaps on `28` high-mag TEM frames: `24` sharp clean openings have median length `477.56 nm` (`477.6 nm`) vs `104` grazing attenuated fades with median `144.70 nm` (`144.7 nm`), Mann-Whitney `p = 2.079e-7` (`2.08e-7`).
+   - Across `7` SBF-SEM slices (`0025`–`0031`, dual `{50, 70} nm` Z-pitch): single-slice transients constitute `81/115` (`70.43%`) of `EM-DINO+SAM 2.1` tracks and `168/208` (`80.77%`) of independent `EM-DINO` tracks; in `independent_emdino_ge3_vs_transient_1slice`, `>= 3`-slice persistent gaps (`n = 11`) have median length `359.99 nm` (`360.0 nm`) vs `146.51 nm` (`146.5 nm`) for 1-slice transients (`n = 168`), Mann-Whitney `p = 0.00657` (`0.0066`).
+4. **Cross-Organ Zero-Shot / 1-Shot Negative Controls (`kidney_transfer/kidney_transfer_metrics.csv` & `README.md`, `38` rows):** Pretrained kidney `ForkNet v5` (`max Dice = 0.1076`) and kidney 1-shot `GBMSeg` (`max Dice = 0.0384`) both fail (`Dice <= 0.11`) on `Os80_IIb` human lung TEM (`17`, `46`, `05`); even lung-to-lung 1-shot `GBMSeg` reaches at most `Dice = 0.1668` and is excluded from the segmentation mainline. `GBMSeg` carries no root licence file and zero code from it is used or redistributed (`L-2`).

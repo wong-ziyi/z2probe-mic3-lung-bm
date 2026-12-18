@@ -1,0 +1,2017 @@
+{
+ "schema": "mic111_viewer_predictions/v1",
+ "project_title": "Measuring the Human Alveolar Basement Membrane from Native Electron Micrographs",
+ "generated_at_jst": "2026-12-18T10:02:00+09:00",
+ "generator": "scripts/build_1_11_viewer_predictions.py",
+ "counts": {
+  "frames": 32,
+  "tem": 26,
+  "sbf": 6
+ },
+ "human_annotations": 0,
+ "max_side_px": 576,
+ "total_bytes": 4809219,
+ "claim_scope": "Qualitative model outputs on frames with no human annotation; no accuracy can be computed here. Single specimen (Os80_IIb). Thresholds were frozen upstream; nothing was re-run.",
+ "layers": {
+  "base": "greyscale palette PNG (24 grey levels after a 0.5-99.5 % stretch and a 0.6 px Gaussian), same display grid as overlays",
+  "cal": "palette PNG + tRNS: 0 transparent, 1 cyan fill, 2 cyan edge (calibrated operating point)",
+  "p05": "palette PNG + tRNS: 0 transparent, 1 orange fill, 2 orange edge (p >= 0.5)",
+  "prob": "P48 palette PNG + tRNS: index 0 transparent below prob_p0, 1..47 plasma",
+  "prop": "SBF-SEM only, palette PNG + tRNS (magenta): SAM 2.1 propagation, BINARY mask (no probability); draw it distinct from the model masks"
+ },
+ "models": {
+  "A": {
+   "label": "A · EM-DINO",
+   "short": "EM-DINO",
+   "prob_p0": 0.25,
+   "prob_floor_label": "probability shown from p = 0.25; transparent means p < 0.25, not p = 0",
+   "tem_rule": "p >= 0.8875 (<= 10 nm/px); hysteresis 0.50/0.85, 150 nm (> 10 nm/px)",
+   "sbf_rule": "logit >= 5.412349",
+   "prop_rule": "SAM 2.1 binary propagation from the EM-DINO mask on slice 0031",
+   "prop_binary": true,
+   "licence_note": "external EM-DINO weights; file terms unverified; no weights bundled"
+  },
+  "B": {
+   "label": "B · DINOv2-base",
+   "short": "DINOv2-base",
+   "prob_p0": 0.45,
+   "prob_floor_label": "probability shown from p = 0.45; transparent means p < 0.45, not p = 0 (background sits near p = 0.3)",
+   "tem_rule": "p >= 0.98695 (logit >= 4.32604325)",
+   "sbf_rule": "logit >= 3.1277756690979004",
+   "prop_rule": "SAM 2.1 binary propagation from the DINOv2-base mask on slice 0031",
+   "prop_binary": true,
+   "licence_note": "DINOv2-base Apache-2.0"
+  }
+ },
+ "default_frame": "Os80_IIb_02",
+ "default_frame_rule": "first in-domain TEM frame in id order (not selected by result)",
+ "checks": {
+  "frozen_thresholds": {
+   "A_sbf": {
+    "value": 5.412349,
+    "receipt": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/summary_f1_f2_atlas.json",
+    "receipt_value": 5.412349
+   },
+   "B_sbf": {
+    "value": 3.1277756690979004,
+    "receipt": "bench/results/2026-12-16-1-11-rd-m3-sbfsem/summary_m3.json",
+    "receipt_value": 3.127776
+   },
+   "B_tem": {
+    "value": 4.32604325,
+    "receipt": "bench/results/2026-12-17-1-11-dec41e-atlas/atlas_summary.json",
+    "receipt_value": 4.32604325
+   }
+  },
+  "A_tem_cached_mask_vs_threshold_min_agreement": 0.999989
+ },
+ "frames": [
+  {
+   "id": "Os80_IIb_01",
+   "label": "TEM 01",
+   "modality": "TEM",
+   "group": "tem_ood",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 19.979629,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 71.0387,
+   "base": "base/Os80_IIb_01.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_01_cal.png",
+     "p05": "A/Os80_IIb_01_p05.png",
+     "prob": "A/Os80_IIb_01_prob.png",
+     "prop": null,
+     "cal_rule": "coarse pixel size (> 10 nm/px, outside the training range): hysteresis 0.50 / 0.85 with a 150 nm minimum centreline length, frozen before this gallery",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.6799,
+      "p05_fg_pct": 0.7456,
+      "prop_fg_pct": null,
+      "mean_prob": 0.0898,
+      "p99_prob": 0.35352
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_01_cal.png",
+     "p05": "B/Os80_IIb_01_p05.png",
+     "prob": "B/Os80_IIb_01_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.0682,
+      "p05_fg_pct": 1.5036,
+      "prop_fg_pct": null,
+      "mean_prob": 0.30476,
+      "p99_prob": 0.55016
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_02",
+   "label": "TEM 02",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 4.187873,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 14.8902,
+   "base": "base/Os80_IIb_02.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_02_cal.png",
+     "p05": "A/Os80_IIb_02_p05.png",
+     "prob": "A/Os80_IIb_02_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.7212,
+      "p05_fg_pct": 2.9665,
+      "prop_fg_pct": null,
+      "mean_prob": 0.11234,
+      "p99_prob": 0.96533
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_02_cal.png",
+     "p05": "B/Os80_IIb_02_p05.png",
+     "prob": "B/Os80_IIb_02_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.2588,
+      "p05_fg_pct": 3.8156,
+      "prop_fg_pct": null,
+      "mean_prob": 0.34011,
+      "p99_prob": 0.99727
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_06",
+   "label": "TEM 06",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 4.187873,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 14.8902,
+   "base": "base/Os80_IIb_06.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_06_cal.png",
+     "p05": "A/Os80_IIb_06_p05.png",
+     "prob": "A/Os80_IIb_06_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 3.2337,
+      "p05_fg_pct": 4.7992,
+      "prop_fg_pct": null,
+      "mean_prob": 0.13373,
+      "p99_prob": 0.98486
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_06_cal.png",
+     "p05": "B/Os80_IIb_06_p05.png",
+     "prob": "B/Os80_IIb_06_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.7504,
+      "p05_fg_pct": 5.2333,
+      "prop_fg_pct": null,
+      "mean_prob": 0.35114,
+      "p99_prob": 0.99971
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_07",
+   "label": "TEM 07",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 4.187873,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 14.8902,
+   "base": "base/Os80_IIb_07.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_07_cal.png",
+     "p05": "A/Os80_IIb_07_p05.png",
+     "prob": "A/Os80_IIb_07_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 3.6348,
+      "p05_fg_pct": 7.4039,
+      "prop_fg_pct": null,
+      "mean_prob": 0.15725,
+      "p99_prob": 0.98438
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_07_cal.png",
+     "p05": "B/Os80_IIb_07_p05.png",
+     "prob": "B/Os80_IIb_07_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.735,
+      "p05_fg_pct": 6.9872,
+      "prop_fg_pct": null,
+      "mean_prob": 0.36877,
+      "p99_prob": 0.99953
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_08",
+   "label": "TEM 08",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 5.510343,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 19.5923,
+   "base": "base/Os80_IIb_08.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_08_cal.png",
+     "p05": "A/Os80_IIb_08_p05.png",
+     "prob": "A/Os80_IIb_08_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 2.8525,
+      "p05_fg_pct": 5.2535,
+      "prop_fg_pct": null,
+      "mean_prob": 0.14,
+      "p99_prob": 0.97119
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_08_cal.png",
+     "p05": "B/Os80_IIb_08_p05.png",
+     "prob": "B/Os80_IIb_08_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.2447,
+      "p05_fg_pct": 7.5269,
+      "prop_fg_pct": null,
+      "mean_prob": 0.36475,
+      "p99_prob": 0.9919
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_10",
+   "label": "TEM 10",
+   "modality": "TEM",
+   "group": "tem_ood",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 19.979629,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 71.0387,
+   "base": "base/Os80_IIb_10.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_10_cal.png",
+     "p05": "A/Os80_IIb_10_p05.png",
+     "prob": "A/Os80_IIb_10_prob.png",
+     "prop": null,
+     "cal_rule": "coarse pixel size (> 10 nm/px, outside the training range): hysteresis 0.50 / 0.85 with a 150 nm minimum centreline length, frozen before this gallery",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.1435,
+      "p05_fg_pct": 1.2488,
+      "prop_fg_pct": null,
+      "mean_prob": 0.0948,
+      "p99_prob": 0.60379
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_10_cal.png",
+     "p05": "B/Os80_IIb_10_p05.png",
+     "prob": "B/Os80_IIb_10_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.0853,
+      "p05_fg_pct": 1.7584,
+      "prop_fg_pct": null,
+      "mean_prob": 0.31668,
+      "p99_prob": 0.63471
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_12",
+   "label": "TEM 12",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 5.510343,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 19.5923,
+   "base": "base/Os80_IIb_12.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_12_cal.png",
+     "p05": "A/Os80_IIb_12_p05.png",
+     "prob": "A/Os80_IIb_12_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.3942,
+      "p05_fg_pct": 2.474,
+      "prop_fg_pct": null,
+      "mean_prob": 0.11204,
+      "p99_prob": 0.93924
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_12_cal.png",
+     "p05": "B/Os80_IIb_12_p05.png",
+     "prob": "B/Os80_IIb_12_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.781,
+      "p05_fg_pct": 3.1769,
+      "prop_fg_pct": null,
+      "mean_prob": 0.34161,
+      "p99_prob": 0.956
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_13",
+   "label": "TEM 13",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 5.510343,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 19.5923,
+   "base": "base/Os80_IIb_13.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_13_cal.png",
+     "p05": "A/Os80_IIb_13_p05.png",
+     "prob": "A/Os80_IIb_13_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.9519,
+      "p05_fg_pct": 1.9032,
+      "prop_fg_pct": null,
+      "mean_prob": 0.10562,
+      "p99_prob": 0.87598
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_13_cal.png",
+     "p05": "B/Os80_IIb_13_p05.png",
+     "prob": "B/Os80_IIb_13_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.5844,
+      "p05_fg_pct": 2.8217,
+      "prop_fg_pct": null,
+      "mean_prob": 0.32734,
+      "p99_prob": 0.90575
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_14",
+   "label": "TEM 14",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 5.510343,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 19.5923,
+   "base": "base/Os80_IIb_14.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_14_cal.png",
+     "p05": "A/Os80_IIb_14_p05.png",
+     "prob": "A/Os80_IIb_14_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 2.5781,
+      "p05_fg_pct": 4.5085,
+      "prop_fg_pct": null,
+      "mean_prob": 0.12538,
+      "p99_prob": 0.96777
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_14_cal.png",
+     "p05": "B/Os80_IIb_14_p05.png",
+     "prob": "B/Os80_IIb_14_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.3031,
+      "p05_fg_pct": 5.0567,
+      "prop_fg_pct": null,
+      "mean_prob": 0.35522,
+      "p99_prob": 0.9957
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_15",
+   "label": "TEM 15",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 5.510343,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 19.5923,
+   "base": "base/Os80_IIb_15.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_15_cal.png",
+     "p05": "A/Os80_IIb_15_p05.png",
+     "prob": "A/Os80_IIb_15_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 3.5304,
+      "p05_fg_pct": 7.2459,
+      "prop_fg_pct": null,
+      "mean_prob": 0.15251,
+      "p99_prob": 0.9751
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_15_cal.png",
+     "p05": "B/Os80_IIb_15_p05.png",
+     "prob": "B/Os80_IIb_15_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.1977,
+      "p05_fg_pct": 7.1411,
+      "prop_fg_pct": null,
+      "mean_prob": 0.36273,
+      "p99_prob": 0.99298
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_16",
+   "label": "TEM 16",
+   "modality": "TEM",
+   "group": "tem_ood",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 2.547548,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 9.0579,
+   "base": "base/Os80_IIb_16.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_16_cal.png",
+     "p05": "A/Os80_IIb_16_p05.png",
+     "prob": "A/Os80_IIb_16_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 5.7009,
+      "p05_fg_pct": 8.9933,
+      "prop_fg_pct": null,
+      "mean_prob": 0.16928,
+      "p99_prob": 0.98535
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_16_cal.png",
+     "p05": "B/Os80_IIb_16_p05.png",
+     "prob": "B/Os80_IIb_16_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 3.6775,
+      "p05_fg_pct": 8.5827,
+      "prop_fg_pct": null,
+      "mean_prob": 0.38229,
+      "p99_prob": 0.99994
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_18",
+   "label": "TEM 18",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 3.37705,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 12.0073,
+   "base": "base/Os80_IIb_18.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_18_cal.png",
+     "p05": "A/Os80_IIb_18_p05.png",
+     "prob": "A/Os80_IIb_18_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.697,
+      "p05_fg_pct": 2.7811,
+      "prop_fg_pct": null,
+      "mean_prob": 0.12073,
+      "p99_prob": 0.96484
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_18_cal.png",
+     "p05": "B/Os80_IIb_18_p05.png",
+     "prob": "B/Os80_IIb_18_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.4272,
+      "p05_fg_pct": 3.8457,
+      "prop_fg_pct": null,
+      "mean_prob": 0.35651,
+      "p99_prob": 0.99915
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_21",
+   "label": "TEM 21",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 3.37705,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 12.0073,
+   "base": "base/Os80_IIb_21.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_21_cal.png",
+     "p05": "A/Os80_IIb_21_p05.png",
+     "prob": "A/Os80_IIb_21_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 4.0409,
+      "p05_fg_pct": 5.9165,
+      "prop_fg_pct": null,
+      "mean_prob": 0.13737,
+      "p99_prob": 0.98584
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_21_cal.png",
+     "p05": "B/Os80_IIb_21_p05.png",
+     "prob": "B/Os80_IIb_21_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 2.0216,
+      "p05_fg_pct": 5.5944,
+      "prop_fg_pct": null,
+      "mean_prob": 0.34961,
+      "p99_prob": 0.99956
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_22",
+   "label": "TEM 22",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 3.37705,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 12.0073,
+   "base": "base/Os80_IIb_22.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_22_cal.png",
+     "p05": "A/Os80_IIb_22_p05.png",
+     "prob": "A/Os80_IIb_22_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 3.6944,
+      "p05_fg_pct": 5.2413,
+      "prop_fg_pct": null,
+      "mean_prob": 0.13909,
+      "p99_prob": 0.98682
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_22_cal.png",
+     "p05": "B/Os80_IIb_22_p05.png",
+     "prob": "B/Os80_IIb_22_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.8884,
+      "p05_fg_pct": 5.3416,
+      "prop_fg_pct": null,
+      "mean_prob": 0.34625,
+      "p99_prob": 0.9992
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_23",
+   "label": "TEM 23",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 3.37705,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 12.0073,
+   "base": "base/Os80_IIb_23.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_23_cal.png",
+     "p05": "A/Os80_IIb_23_p05.png",
+     "prob": "A/Os80_IIb_23_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 2.1907,
+      "p05_fg_pct": 3.7838,
+      "prop_fg_pct": null,
+      "mean_prob": 0.12751,
+      "p99_prob": 0.97217
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_23_cal.png",
+     "p05": "B/Os80_IIb_23_p05.png",
+     "prob": "B/Os80_IIb_23_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.354,
+      "p05_fg_pct": 4.1168,
+      "prop_fg_pct": null,
+      "mean_prob": 0.3537,
+      "p99_prob": 0.99732
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_24",
+   "label": "TEM 24",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 3.37705,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 12.0073,
+   "base": "base/Os80_IIb_24.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_24_cal.png",
+     "p05": "A/Os80_IIb_24_p05.png",
+     "prob": "A/Os80_IIb_24_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 5.3328,
+      "p05_fg_pct": 7.7675,
+      "prop_fg_pct": null,
+      "mean_prob": 0.16092,
+      "p99_prob": 0.98633
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_24_cal.png",
+     "p05": "B/Os80_IIb_24_p05.png",
+     "prob": "B/Os80_IIb_24_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 2.8916,
+      "p05_fg_pct": 7.4085,
+      "prop_fg_pct": null,
+      "mean_prob": 0.35085,
+      "p99_prob": 0.99976
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_29",
+   "label": "TEM 29",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 5.510343,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 19.5923,
+   "base": "base/Os80_IIb_29.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_29_cal.png",
+     "p05": "A/Os80_IIb_29_p05.png",
+     "prob": "A/Os80_IIb_29_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 2.2005,
+      "p05_fg_pct": 3.23,
+      "prop_fg_pct": null,
+      "mean_prob": 0.12709,
+      "p99_prob": 0.97559
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_29_cal.png",
+     "p05": "B/Os80_IIb_29_p05.png",
+     "prob": "B/Os80_IIb_29_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.8279,
+      "p05_fg_pct": 2.656,
+      "prop_fg_pct": null,
+      "mean_prob": 0.34763,
+      "p99_prob": 0.97335
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_31",
+   "label": "TEM 31",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 5.510343,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 19.5923,
+   "base": "base/Os80_IIb_31.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_31_cal.png",
+     "p05": "A/Os80_IIb_31_p05.png",
+     "prob": "A/Os80_IIb_31_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.6392,
+      "p05_fg_pct": 3.3935,
+      "prop_fg_pct": null,
+      "mean_prob": 0.11789,
+      "p99_prob": 0.95117
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_31_cal.png",
+     "p05": "B/Os80_IIb_31_p05.png",
+     "prob": "B/Os80_IIb_31_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.7397,
+      "p05_fg_pct": 4.212,
+      "prop_fg_pct": null,
+      "mean_prob": 0.35065,
+      "p99_prob": 0.95443
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_32",
+   "label": "TEM 32",
+   "modality": "TEM",
+   "group": "tem_ood",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 25.734877,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 91.5018,
+   "base": "base/Os80_IIb_32.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_32_cal.png",
+     "p05": "A/Os80_IIb_32_p05.png",
+     "prob": "A/Os80_IIb_32_prob.png",
+     "prop": null,
+     "cal_rule": "coarse pixel size (> 10 nm/px, outside the training range): hysteresis 0.50 / 0.85 with a 150 nm minimum centreline length, frozen before this gallery",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.4787,
+      "p05_fg_pct": 0.52,
+      "prop_fg_pct": null,
+      "mean_prob": 0.10587,
+      "p99_prob": 0.25502
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_32_cal.png",
+     "p05": "B/Os80_IIb_32_p05.png",
+     "prob": "B/Os80_IIb_32_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.0122,
+      "p05_fg_pct": 2.1855,
+      "prop_fg_pct": null,
+      "mean_prob": 0.31398,
+      "p99_prob": 0.63688
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_33",
+   "label": "TEM 33",
+   "modality": "TEM",
+   "group": "tem_ood",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 15.610034,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 55.5023,
+   "base": "base/Os80_IIb_33.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_33_cal.png",
+     "p05": "A/Os80_IIb_33_p05.png",
+     "prob": "A/Os80_IIb_33_prob.png",
+     "prop": null,
+     "cal_rule": "coarse pixel size (> 10 nm/px, outside the training range): hysteresis 0.50 / 0.85 with a 150 nm minimum centreline length, frozen before this gallery",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.4023,
+      "p05_fg_pct": 0.5167,
+      "prop_fg_pct": null,
+      "mean_prob": 0.07705,
+      "p99_prob": 0.24939
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_33_cal.png",
+     "p05": "B/Os80_IIb_33_p05.png",
+     "prob": "B/Os80_IIb_33_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.0455,
+      "p05_fg_pct": 0.8643,
+      "prop_fg_pct": null,
+      "mean_prob": 0.29294,
+      "p99_prob": 0.48266
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_35",
+   "label": "TEM 35",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 4.187873,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 14.8902,
+   "base": "base/Os80_IIb_35.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_35_cal.png",
+     "p05": "A/Os80_IIb_35_p05.png",
+     "prob": "A/Os80_IIb_35_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 3.5529,
+      "p05_fg_pct": 6.7254,
+      "prop_fg_pct": null,
+      "mean_prob": 0.1586,
+      "p99_prob": 0.97266
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_35_cal.png",
+     "p05": "B/Os80_IIb_35_p05.png",
+     "prob": "B/Os80_IIb_35_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.6773,
+      "p05_fg_pct": 3.8119,
+      "prop_fg_pct": null,
+      "mean_prob": 0.33276,
+      "p99_prob": 0.95503
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_40",
+   "label": "TEM 40",
+   "modality": "TEM",
+   "group": "tem_ood",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 12.132856,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 43.139,
+   "base": "base/Os80_IIb_40.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_40_cal.png",
+     "p05": "A/Os80_IIb_40_p05.png",
+     "prob": "A/Os80_IIb_40_prob.png",
+     "prop": null,
+     "cal_rule": "coarse pixel size (> 10 nm/px, outside the training range): hysteresis 0.50 / 0.85 with a 150 nm minimum centreline length, frozen before this gallery",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.7199,
+      "p05_fg_pct": 1.7341,
+      "prop_fg_pct": null,
+      "mean_prob": 0.0958,
+      "p99_prob": 0.87528
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_40_cal.png",
+     "p05": "B/Os80_IIb_40_p05.png",
+     "prob": "B/Os80_IIb_40_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.4763,
+      "p05_fg_pct": 1.61,
+      "prop_fg_pct": null,
+      "mean_prob": 0.30117,
+      "p99_prob": 0.75946
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_41",
+   "label": "TEM 41",
+   "modality": "TEM",
+   "group": "tem_ood",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 12.132856,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 43.139,
+   "base": "base/Os80_IIb_41.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_41_cal.png",
+     "p05": "A/Os80_IIb_41_p05.png",
+     "prob": "A/Os80_IIb_41_prob.png",
+     "prop": null,
+     "cal_rule": "coarse pixel size (> 10 nm/px, outside the training range): hysteresis 0.50 / 0.85 with a 150 nm minimum centreline length, frozen before this gallery",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 2.623,
+      "p05_fg_pct": 2.6363,
+      "prop_fg_pct": null,
+      "mean_prob": 0.1082,
+      "p99_prob": 0.95996
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_41_cal.png",
+     "p05": "B/Os80_IIb_41_p05.png",
+     "prob": "B/Os80_IIb_41_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 0.6625,
+      "p05_fg_pct": 2.3994,
+      "prop_fg_pct": null,
+      "mean_prob": 0.30782,
+      "p99_prob": 0.93173
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_42",
+   "label": "TEM 42",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 4.187873,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 14.8902,
+   "base": "base/Os80_IIb_42.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_42_cal.png",
+     "p05": "A/Os80_IIb_42_p05.png",
+     "prob": "A/Os80_IIb_42_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 2.9159,
+      "p05_fg_pct": 4.421,
+      "prop_fg_pct": null,
+      "mean_prob": 0.12632,
+      "p99_prob": 0.98535
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_42_cal.png",
+     "p05": "B/Os80_IIb_42_p05.png",
+     "prob": "B/Os80_IIb_42_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.7653,
+      "p05_fg_pct": 4.5294,
+      "prop_fg_pct": null,
+      "mean_prob": 0.36501,
+      "p99_prob": 0.99978
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_43",
+   "label": "TEM 43",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 5.510343,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 19.5923,
+   "base": "base/Os80_IIb_43.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_43_cal.png",
+     "p05": "A/Os80_IIb_43_p05.png",
+     "prob": "A/Os80_IIb_43_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 2.4009,
+      "p05_fg_pct": 3.6167,
+      "prop_fg_pct": null,
+      "mean_prob": 0.12388,
+      "p99_prob": 0.98145
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_43_cal.png",
+     "p05": "B/Os80_IIb_43_p05.png",
+     "prob": "B/Os80_IIb_43_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.6683,
+      "p05_fg_pct": 3.7258,
+      "prop_fg_pct": null,
+      "mean_prob": 0.3365,
+      "p99_prob": 0.99978
+     }
+    }
+   }
+  },
+  {
+   "id": "Os80_IIb_45",
+   "label": "TEM 45",
+   "modality": "TEM",
+   "group": "tem_indomain",
+   "z": null,
+   "native_hw": [
+    2048,
+    2048
+   ],
+   "native_nm_per_px": 3.37705,
+   "display_hw": [
+    576,
+    576
+   ],
+   "display_nm_per_px": 12.0073,
+   "base": "base/Os80_IIb_45.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/Os80_IIb_45_cal.png",
+     "p05": "A/Os80_IIb_45_p05.png",
+     "prob": "A/Os80_IIb_45_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.8875 (mean of the four cross-validation fold cutoffs, frozen before this gallery)",
+     "source": "EM-DINO + LoRA, 12-checkpoint ensemble (4 folds x 3 seeds); cached probability map and mask, no re-run",
+     "stats": {
+      "cal_fg_pct": 3.0043,
+      "p05_fg_pct": 4.3966,
+      "prop_fg_pct": null,
+      "mean_prob": 0.13264,
+      "p99_prob": 0.98535
+     }
+    },
+    "B": {
+     "available": true,
+     "cal": "B/Os80_IIb_45_cal.png",
+     "p05": "B/Os80_IIb_45_p05.png",
+     "prob": "B/Os80_IIb_45_prob.png",
+     "prop": null,
+     "cal_rule": "p >= 0.98695 (logit >= 4.32604325; mean of the 12 cross-validation cutoffs, frozen before this gallery)",
+     "source": "DINOv2-base + LoRA, positive-unlabelled loss, 12-checkpoint ensemble (4 folds x 3 seeds); cached logits, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.8251,
+      "p05_fg_pct": 4.1789,
+      "prop_fg_pct": null,
+      "mean_prob": 0.36493,
+      "p99_prob": 0.99978
+     }
+    }
+   }
+  },
+  {
+   "id": "03_Image_sequence_sorted_Hackathon0025",
+   "label": "SBF-SEM z0025",
+   "modality": "SBF-SEM",
+   "group": "sbfsem",
+   "z": 25,
+   "native_hw": [
+    4068,
+    4638
+   ],
+   "native_nm_per_px": 7.0,
+   "display_hw": [
+    505,
+    576
+   ],
+   "display_nm_per_px": 56.3646,
+   "base": "base/03_Image_sequence_sorted_Hackathon0025.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/03_Image_sequence_sorted_Hackathon0025_cal.png",
+     "p05": "A/03_Image_sequence_sorted_Hackathon0025_p05.png",
+     "prob": "A/03_Image_sequence_sorted_Hackathon0025_prob.png",
+     "prop": "A/03_Image_sequence_sorted_Hackathon0025_prop.png",
+     "cal_rule": "logit >= 5.412349 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "EM-DINO + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.5186,
+      "p05_fg_pct": 5.1504,
+      "prop_fg_pct": 1.8559,
+      "mean_prob": 0.11944,
+      "p99_prob": 0.99863
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the EM-DINO mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    },
+    "B": {
+     "available": true,
+     "cal": "B/03_Image_sequence_sorted_Hackathon0025_cal.png",
+     "p05": "B/03_Image_sequence_sorted_Hackathon0025_p05.png",
+     "prob": "B/03_Image_sequence_sorted_Hackathon0025_prob.png",
+     "prop": "B/03_Image_sequence_sorted_Hackathon0025_prop.png",
+     "cal_rule": "logit >= 3.1277756690979004 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "DINOv2-base + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.4902,
+      "p05_fg_pct": 7.5951,
+      "prop_fg_pct": 1.7987,
+      "mean_prob": 0.3003,
+      "p99_prob": 0.98148
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the DINOv2-base mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    }
+   }
+  },
+  {
+   "id": "03_Image_sequence_sorted_Hackathon0026",
+   "label": "SBF-SEM z0026",
+   "modality": "SBF-SEM",
+   "group": "sbfsem",
+   "z": 26,
+   "native_hw": [
+    4068,
+    4638
+   ],
+   "native_nm_per_px": 7.0,
+   "display_hw": [
+    505,
+    576
+   ],
+   "display_nm_per_px": 56.3646,
+   "base": "base/03_Image_sequence_sorted_Hackathon0026.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/03_Image_sequence_sorted_Hackathon0026_cal.png",
+     "p05": "A/03_Image_sequence_sorted_Hackathon0026_p05.png",
+     "prob": "A/03_Image_sequence_sorted_Hackathon0026_prob.png",
+     "prop": "A/03_Image_sequence_sorted_Hackathon0026_prop.png",
+     "cal_rule": "logit >= 5.412349 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "EM-DINO + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.4023,
+      "p05_fg_pct": 5.0692,
+      "prop_fg_pct": 1.891,
+      "mean_prob": 0.11856,
+      "p99_prob": 0.99821
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the EM-DINO mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    },
+    "B": {
+     "available": true,
+     "cal": "B/03_Image_sequence_sorted_Hackathon0026_cal.png",
+     "p05": "B/03_Image_sequence_sorted_Hackathon0026_p05.png",
+     "prob": "B/03_Image_sequence_sorted_Hackathon0026_prob.png",
+     "prop": "B/03_Image_sequence_sorted_Hackathon0026_prop.png",
+     "cal_rule": "logit >= 3.1277756690979004 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "DINOv2-base + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.4525,
+      "p05_fg_pct": 7.6407,
+      "prop_fg_pct": 1.7677,
+      "mean_prob": 0.30501,
+      "p99_prob": 0.98153
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the DINOv2-base mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    }
+   }
+  },
+  {
+   "id": "03_Image_sequence_sorted_Hackathon0027",
+   "label": "SBF-SEM z0027",
+   "modality": "SBF-SEM",
+   "group": "sbfsem",
+   "z": 27,
+   "native_hw": [
+    4068,
+    4638
+   ],
+   "native_nm_per_px": 7.0,
+   "display_hw": [
+    505,
+    576
+   ],
+   "display_nm_per_px": 56.3646,
+   "base": "base/03_Image_sequence_sorted_Hackathon0027.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/03_Image_sequence_sorted_Hackathon0027_cal.png",
+     "p05": "A/03_Image_sequence_sorted_Hackathon0027_p05.png",
+     "prob": "A/03_Image_sequence_sorted_Hackathon0027_prob.png",
+     "prop": "A/03_Image_sequence_sorted_Hackathon0027_prop.png",
+     "cal_rule": "logit >= 5.412349 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "EM-DINO + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.6228,
+      "p05_fg_pct": 5.2937,
+      "prop_fg_pct": 1.8937,
+      "mean_prob": 0.13579,
+      "p99_prob": 0.99882
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the EM-DINO mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    },
+    "B": {
+     "available": true,
+     "cal": "B/03_Image_sequence_sorted_Hackathon0027_cal.png",
+     "p05": "B/03_Image_sequence_sorted_Hackathon0027_p05.png",
+     "prob": "B/03_Image_sequence_sorted_Hackathon0027_prob.png",
+     "prop": "B/03_Image_sequence_sorted_Hackathon0027_prop.png",
+     "cal_rule": "logit >= 3.1277756690979004 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "DINOv2-base + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.5332,
+      "p05_fg_pct": 7.1916,
+      "prop_fg_pct": 1.7867,
+      "mean_prob": 0.29824,
+      "p99_prob": 0.98374
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the DINOv2-base mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    }
+   }
+  },
+  {
+   "id": "03_Image_sequence_sorted_Hackathon0028",
+   "label": "SBF-SEM z0028",
+   "modality": "SBF-SEM",
+   "group": "sbfsem",
+   "z": 28,
+   "native_hw": [
+    4068,
+    4638
+   ],
+   "native_nm_per_px": 7.0,
+   "display_hw": [
+    505,
+    576
+   ],
+   "display_nm_per_px": 56.3646,
+   "base": "base/03_Image_sequence_sorted_Hackathon0028.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/03_Image_sequence_sorted_Hackathon0028_cal.png",
+     "p05": "A/03_Image_sequence_sorted_Hackathon0028_p05.png",
+     "prob": "A/03_Image_sequence_sorted_Hackathon0028_prob.png",
+     "prop": "A/03_Image_sequence_sorted_Hackathon0028_prop.png",
+     "cal_rule": "logit >= 5.412349 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "EM-DINO + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.5966,
+      "p05_fg_pct": 5.1203,
+      "prop_fg_pct": 1.8712,
+      "mean_prob": 0.12449,
+      "p99_prob": 0.99884
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the EM-DINO mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    },
+    "B": {
+     "available": true,
+     "cal": "B/03_Image_sequence_sorted_Hackathon0028_cal.png",
+     "p05": "B/03_Image_sequence_sorted_Hackathon0028_p05.png",
+     "prob": "B/03_Image_sequence_sorted_Hackathon0028_prob.png",
+     "prop": "B/03_Image_sequence_sorted_Hackathon0028_prop.png",
+     "cal_rule": "logit >= 3.1277756690979004 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "DINOv2-base + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.6614,
+      "p05_fg_pct": 7.3889,
+      "prop_fg_pct": 1.7803,
+      "mean_prob": 0.29901,
+      "p99_prob": 0.9867
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the DINOv2-base mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    }
+   }
+  },
+  {
+   "id": "03_Image_sequence_sorted_Hackathon0029",
+   "label": "SBF-SEM z0029",
+   "modality": "SBF-SEM",
+   "group": "sbfsem",
+   "z": 29,
+   "native_hw": [
+    4068,
+    4638
+   ],
+   "native_nm_per_px": 7.0,
+   "display_hw": [
+    505,
+    576
+   ],
+   "display_nm_per_px": 56.3646,
+   "base": "base/03_Image_sequence_sorted_Hackathon0029.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/03_Image_sequence_sorted_Hackathon0029_cal.png",
+     "p05": "A/03_Image_sequence_sorted_Hackathon0029_p05.png",
+     "prob": "A/03_Image_sequence_sorted_Hackathon0029_prob.png",
+     "prop": "A/03_Image_sequence_sorted_Hackathon0029_prop.png",
+     "cal_rule": "logit >= 5.412349 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "EM-DINO + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.5006,
+      "p05_fg_pct": 5.0658,
+      "prop_fg_pct": 1.8366,
+      "mean_prob": 0.12551,
+      "p99_prob": 0.9985
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the EM-DINO mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    },
+    "B": {
+     "available": true,
+     "cal": "B/03_Image_sequence_sorted_Hackathon0029_cal.png",
+     "p05": "B/03_Image_sequence_sorted_Hackathon0029_p05.png",
+     "prob": "B/03_Image_sequence_sorted_Hackathon0029_prob.png",
+     "prop": "B/03_Image_sequence_sorted_Hackathon0029_prop.png",
+     "cal_rule": "logit >= 3.1277756690979004 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "DINOv2-base + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.3809,
+      "p05_fg_pct": 7.053,
+      "prop_fg_pct": 1.7515,
+      "mean_prob": 0.29953,
+      "p99_prob": 0.97952
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the DINOv2-base mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    }
+   }
+  },
+  {
+   "id": "03_Image_sequence_sorted_Hackathon0030",
+   "label": "SBF-SEM z0030",
+   "modality": "SBF-SEM",
+   "group": "sbfsem",
+   "z": 30,
+   "native_hw": [
+    4068,
+    4638
+   ],
+   "native_nm_per_px": 7.0,
+   "display_hw": [
+    505,
+    576
+   ],
+   "display_nm_per_px": 56.3646,
+   "base": "base/03_Image_sequence_sorted_Hackathon0030.png",
+   "human_annotation": null,
+   "models": {
+    "A": {
+     "available": true,
+     "cal": "A/03_Image_sequence_sorted_Hackathon0030_cal.png",
+     "p05": "A/03_Image_sequence_sorted_Hackathon0030_p05.png",
+     "prob": "A/03_Image_sequence_sorted_Hackathon0030_prob.png",
+     "prop": "A/03_Image_sequence_sorted_Hackathon0030_prop.png",
+     "cal_rule": "logit >= 5.412349 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "EM-DINO + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.5255,
+      "p05_fg_pct": 4.9376,
+      "prop_fg_pct": 1.7889,
+      "mean_prob": 0.12346,
+      "p99_prob": 0.99863
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the EM-DINO mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    },
+    "B": {
+     "available": true,
+     "cal": "B/03_Image_sequence_sorted_Hackathon0030_cal.png",
+     "p05": "B/03_Image_sequence_sorted_Hackathon0030_p05.png",
+     "prob": "B/03_Image_sequence_sorted_Hackathon0030_prob.png",
+     "prop": "B/03_Image_sequence_sorted_Hackathon0030_prop.png",
+     "cal_rule": "logit >= 3.1277756690979004 (top 1.5 % of the labelled slice 0031, frozen once and applied unchanged to every slice)",
+     "source": "DINOv2-base + LoRA trained on slice 0031, mean of 3 seeds; cached logits, shifted from the aligned stack back to the native slice grid, no re-run",
+     "stats": {
+      "cal_fg_pct": 1.4966,
+      "p05_fg_pct": 7.0072,
+      "prop_fg_pct": 1.7118,
+      "mean_prob": 0.30128,
+      "p99_prob": 0.98237
+     },
+     "prop_source": "SAM 2.1 (Apache-2.0) propagated slice to slice from the DINOv2-base mask on 0031, native 1024 px tiles (binary mask only; SAM gives no calibrated probability here)"
+    }
+   }
+  }
+ ],
+ "files_sha256": {
+  "A/03_Image_sequence_sorted_Hackathon0025_cal.png": "d65093e55d3b5e263bb41fe0fd162a52622a1a5da25f95e8f435199c57f4e118",
+  "A/03_Image_sequence_sorted_Hackathon0025_p05.png": "4a6869bd9d61fddb6f04f51f807d3935af386873812fd885fa7e8571ae6be1ca",
+  "A/03_Image_sequence_sorted_Hackathon0025_prob.png": "61759b500d37a7ffeaff59010fab5370ec9afc5319f9d7c511e3c78be6f5e8c5",
+  "A/03_Image_sequence_sorted_Hackathon0025_prop.png": "63369598b499f7761bb190070d8eea720cafcd4b29eb34d5eca51a8666612e00",
+  "A/03_Image_sequence_sorted_Hackathon0026_cal.png": "bf993d536f614b1fd82f049f1a84360e02e3b5c63531a3dffa8d4977eb8ffbed",
+  "A/03_Image_sequence_sorted_Hackathon0026_p05.png": "d01dc3f814c247eedde911e2234ac283f528128e4358cf9b2ea3d007775d8a0d",
+  "A/03_Image_sequence_sorted_Hackathon0026_prob.png": "ee31b320501f55626df0f0bc8d4ff5f5ba088a56bc77f15cb6eccaccbd3cebd3",
+  "A/03_Image_sequence_sorted_Hackathon0026_prop.png": "f5b893bf73ed6b295eeae049546a7ecae39d84e67e32cd78c18497f8f3a3a223",
+  "A/03_Image_sequence_sorted_Hackathon0027_cal.png": "e253e5790232bffc42160f675482a0e7fd23f6be31ea869a802d3d635aebd710",
+  "A/03_Image_sequence_sorted_Hackathon0027_p05.png": "62950a5700b6a303b3d287344463fba7400bfbe770e24bcc568babea86c74027",
+  "A/03_Image_sequence_sorted_Hackathon0027_prob.png": "2b45e1358b85b4858d759ce2549fba5ed21a7f8c3cf1a34de0cde89eff5bc07a",
+  "A/03_Image_sequence_sorted_Hackathon0027_prop.png": "7f330590856bc12960adea0a9f62322e93495800418d61ff038b1c4a856c718d",
+  "A/03_Image_sequence_sorted_Hackathon0028_cal.png": "03bb8450b27c4ee6528e256b5fc37cc00642b820eeb1d3720c0e12fe4706915a",
+  "A/03_Image_sequence_sorted_Hackathon0028_p05.png": "f15fa11bc6743c802eeeca3ac8deaeecee308025b54fb49b2711252bcc2a8cb7",
+  "A/03_Image_sequence_sorted_Hackathon0028_prob.png": "59fdb79ad22507fb679c0ed754bf297789f3f4afed69f60807d35b7f6091b5e4",
+  "A/03_Image_sequence_sorted_Hackathon0028_prop.png": "8186771de5ae6993d68c747d08bc0e9083b6e3b8f7d7fe517e23a41d108ed54e",
+  "A/03_Image_sequence_sorted_Hackathon0029_cal.png": "b76a152dc1f6493753e7b4a0d2acd55f889e5ccd5ed32695df2868baacd0e523",
+  "A/03_Image_sequence_sorted_Hackathon0029_p05.png": "126106785003fccfe1631b8cfd5ad96ce70aed99c2456ad7b495d697e5f1b10d",
+  "A/03_Image_sequence_sorted_Hackathon0029_prob.png": "550c01bd8cd48d555aad787a9de1c003aa57b0af9661231f37d6331f74118635",
+  "A/03_Image_sequence_sorted_Hackathon0029_prop.png": "0efb2d0361f605d7fa8cf47da8ba8ea21d17255b1c4499b115004c1c0502e417",
+  "A/03_Image_sequence_sorted_Hackathon0030_cal.png": "84753e43e2cfc83459beb26003f134bf365d7392eafdd9e9a214c12f59380b0a",
+  "A/03_Image_sequence_sorted_Hackathon0030_p05.png": "6fcabf943a031d88f2c93009fc175414e610d6fc2070c0f672af26df6b9aeb5c",
+  "A/03_Image_sequence_sorted_Hackathon0030_prob.png": "a82641a9023a64a966a32524ac6902f0d7c44419d406e895371628fdb11f0139",
+  "A/03_Image_sequence_sorted_Hackathon0030_prop.png": "cc97c0d0fcc0b40398fd6df240c851e08ec5b36cde9f03b86677cbae856742c2",
+  "A/Os80_IIb_01_cal.png": "38d28923affd1f95e17f02840cfbb60efe76cad0d9c0be5927460831c7e62429",
+  "A/Os80_IIb_01_p05.png": "4c4cae889c9f20d4dfc4b8fb60dce2c0f7d7b42932757d18c41e72c126956a74",
+  "A/Os80_IIb_01_prob.png": "eb4e97654ed62aede6860916ed2c38b2b225c44a9d46711ec8e84a5884789579",
+  "A/Os80_IIb_02_cal.png": "512f820aedf167807a23daa1b47bae14f3be8aa8d1ad841095e102ecf41ea566",
+  "A/Os80_IIb_02_p05.png": "0ec0eee1ebc39f30213c6f4acd5444cc0b3e46005b48828dc9320f7595426e59",
+  "A/Os80_IIb_02_prob.png": "dffaae8e7d546244292831c6b40792e080a88b6f9d866137562181746cb8f3e9",
+  "A/Os80_IIb_06_cal.png": "69a4289a12660c3b865434378cc75f13cfee1540e66c1f217d82781563c06041",
+  "A/Os80_IIb_06_p05.png": "16406307a594cf99cfb4ba62932f5b02aa559c0527874aea5c899147fbed9ebd",
+  "A/Os80_IIb_06_prob.png": "9cc6484cc64a4d9a05eda22791faa37aaa869f511811df8951a53e7b162358ca",
+  "A/Os80_IIb_07_cal.png": "2f035e2805bf47bc0de7d798960eccc333396bf87599e1d1b5712c9d6f30f080",
+  "A/Os80_IIb_07_p05.png": "add265e1dfb616a8458dd7b48b3dd9dd710cb5db3abb133bcc3f7820f4dc3b3c",
+  "A/Os80_IIb_07_prob.png": "7cb2848511761aee403c9fc74595e9eb24ceef417696fb63f1d6a2be8c213912",
+  "A/Os80_IIb_08_cal.png": "5bee599a957535d7e0a13f7f6e336933ca31b6be48e1ce18f83a488c420a2bf7",
+  "A/Os80_IIb_08_p05.png": "360573b56f702f19630047dd4c45957840cbef79294a7be91b17d9bed473ee62",
+  "A/Os80_IIb_08_prob.png": "5184840dfa9f28c2d23b7fe49367021181c91724ba65e31dea495aca0e19ffdc",
+  "A/Os80_IIb_10_cal.png": "2d94b7c21373bc94935811a38af84748d56f2499461181343bb86e13ba978703",
+  "A/Os80_IIb_10_p05.png": "94fda4db9d7a1ee7cae8a69ca25ad6e584de340dc77b787ea7fd13830fdd84af",
+  "A/Os80_IIb_10_prob.png": "6a8db1223ef7d996c6ff41f33b055d5588a13d2c079a49a46306468d0364babe",
+  "A/Os80_IIb_12_cal.png": "cf1cf847cb51ebea5cfca61de6c8af2b85bf32d2f8282753947b914cb93e739f",
+  "A/Os80_IIb_12_p05.png": "ecda097d57f138c6e865220a870702783546c006173e8838d6c96ff742ee5049",
+  "A/Os80_IIb_12_prob.png": "79568f85d4eeac2eb4ee168304658f8b627871f9434cc7dd104333f57a7bc38e",
+  "A/Os80_IIb_13_cal.png": "5f2834c943349f342aa41ea621f4347ec7c1b053283fad61cb1948fa00379510",
+  "A/Os80_IIb_13_p05.png": "16083fe5d4f28be947ba2b5914ae618ef2826f11497045fbb3e8b482fb75e762",
+  "A/Os80_IIb_13_prob.png": "09a1fdd250d115b721f37ad2649f890315daeb78776d281d90f040e0af2db5c2",
+  "A/Os80_IIb_14_cal.png": "1e616c69b1d4ff43775d2dcae5f8ff59bb0a9c7bdf90b7e04d4e9a97cbf267d1",
+  "A/Os80_IIb_14_p05.png": "14aa713076dc52fa74e0bb9c0cbcc0e29988bf3040f910c38ea9dcc1be93a897",
+  "A/Os80_IIb_14_prob.png": "0e4355917211d22c4cd4bf21709b88cd2dfe1ab952ee2d4d291afb80eab8b86c",
+  "A/Os80_IIb_15_cal.png": "c867f58996ec365ded6262a9e64c029cd08a1ef9626715a2c32cb008e5255744",
+  "A/Os80_IIb_15_p05.png": "f1fe6f977124cbf224328804dd1881833a65f045b8599c193582f168a48faba2",
+  "A/Os80_IIb_15_prob.png": "cbdc504816b35b97bdf6ad8433f05bff577475fc5dfc44a9e8553891c142992a",
+  "A/Os80_IIb_16_cal.png": "436aced34e1c79eaae46ca045bc5ed56ca0fa1594764118eb958543fa5ac3b87",
+  "A/Os80_IIb_16_p05.png": "e002e0b083a9e2fb39fd10d8ce97535ab1d4edb81ae2e17b0b12e204ae189ecb",
+  "A/Os80_IIb_16_prob.png": "cc82a765691aba2f4156ab7315fd5d4743567ce4646c033c1dea327a8896689c",
+  "A/Os80_IIb_18_cal.png": "12595d23927611314a8a4217ae0fc4e0c087ae6dcfcd9326e5371c0884b9d975",
+  "A/Os80_IIb_18_p05.png": "6405ecb99a11d4f535c6a4a7d873d2bebc5dd2cecea08b9107c2185229cbd836",
+  "A/Os80_IIb_18_prob.png": "4bc492f22f12950d3b9e3f9daef619ff3ea3ef5321bb9a9ca026f71447b69484",
+  "A/Os80_IIb_21_cal.png": "be280e15996153b945e139a783d9337c64c8f60f853d9570bd4c96a97ac77637",
+  "A/Os80_IIb_21_p05.png": "c21384084de2f3486d0763c75e642d0eea7c577eab8b7e192e56af5a85259621",
+  "A/Os80_IIb_21_prob.png": "89c09735f6f50623ec029280f21adeb8a2efd4e2a46438f69fbde26fe71423f8",
+  "A/Os80_IIb_22_cal.png": "a4ffa0c302018efdc6cbc6e8f4d8d3181207ed0ee72fbd66a11a63da1fd19e35",
+  "A/Os80_IIb_22_p05.png": "1be11ecac85bf35de023bad6fa0022e6562a3d30f252f9a740aa62e6ada0c82d",
+  "A/Os80_IIb_22_prob.png": "2e1f27d12054670ec01d7ce133beb7395fd09bb5c31354cc76d785b9a36e2071",
+  "A/Os80_IIb_23_cal.png": "348133e6fdfdf0c36a3ef22e55e10e2b835da27df3cf09af86324636c39a4718",
+  "A/Os80_IIb_23_p05.png": "2040be90967dc1d8f8fac1c4a02082db6c96c2f4c7663269f2747a1f38377bb4",
+  "A/Os80_IIb_23_prob.png": "8c4153e48a76712fa18cc5ca825f7ace8cff2bd7475697082df8ce7830be4b91",
+  "A/Os80_IIb_24_cal.png": "40e0d96faf3ed1d3cef6e398446e169423280f65c41c3eac440d4b511fa0abf2",
+  "A/Os80_IIb_24_p05.png": "808afc4e38230a5f385d856b71a6914c72adea68eac658c15a5d069818b865cf",
+  "A/Os80_IIb_24_prob.png": "4f0f7739c51731d189e18a592540bc018b8c991d0d14c4dfcd30f078637596ed",
+  "A/Os80_IIb_29_cal.png": "468335bfb118a6fb2340725357a9e6f1c8d06326ee8eb91f171526b33d401e59",
+  "A/Os80_IIb_29_p05.png": "c3ee8f748a3fe944ed841bdef26d672be20b82d74fc4d18eb933e598e633896c",
+  "A/Os80_IIb_29_prob.png": "457b3c1e47394a576b60cad33c404a37e24c81089e9b3e7eca90a51e98605f9a",
+  "A/Os80_IIb_31_cal.png": "b4d58e0829aff124720c84554628d7a78a279947150c5538a5011b83e3b883b3",
+  "A/Os80_IIb_31_p05.png": "7cf9e4c6c97f884606fb9c8cfcf5d8deaa2ebb686d42df7cfbd0269341828846",
+  "A/Os80_IIb_31_prob.png": "b0c71122a22478da73ad49d6ff190245756b648768ae1da169d87490e69474d5",
+  "A/Os80_IIb_32_cal.png": "c2fdfd9c772f73993cd4dac692c49c88ada134e6e202873002335db59610cb0c",
+  "A/Os80_IIb_32_p05.png": "ede08aa66c4b5fe96e80b64020ec65c52ab538934c36379665c56d7e5c2fea05",
+  "A/Os80_IIb_32_prob.png": "6e26645fa1e2a5d8c387a5a16fee025fd421b278357320e55bcb59f0a60a73bc",
+  "A/Os80_IIb_33_cal.png": "7e1ecf4e96d95db3aa86285467ceccf647cfc1ff38976ba2a5b2eaaccb096b02",
+  "A/Os80_IIb_33_p05.png": "f6849277d074979f95974cfad51e671af7b94ba8af32a2f7a90583c058f1575a",
+  "A/Os80_IIb_33_prob.png": "47bfa18877dd338db4f2dd5af42d52f7f6ca02eae33024e375951edf4355cfb3",
+  "A/Os80_IIb_35_cal.png": "5426b3f22523782bf98de03798a1c43249857fa567da721e6d0508698cfe0569",
+  "A/Os80_IIb_35_p05.png": "1a3f2a235e374f135f0bd73236e923058b5c857d209b86f037cb29fe3bdc114d",
+  "A/Os80_IIb_35_prob.png": "ac97f77621cb5f035d25378a8c233ebe9639c82bf56eff41bb83459b4c043714",
+  "A/Os80_IIb_40_cal.png": "53db9fe6577d87551fd71572f9521b5a227b9b026d091e08fd11dd5a6c248592",
+  "A/Os80_IIb_40_p05.png": "c8ee4786a09c236c4814d0eeed5a11257c538e72c47de4bd27c39c717080e7dc",
+  "A/Os80_IIb_40_prob.png": "9073092b3df0b1a88a409f628b6857a27a98a0c962209a7e5eca8740fabbedbb",
+  "A/Os80_IIb_41_cal.png": "be03c623d99536c8069abccecf0b731aa6919f621c31bf8a4c45c2939c218b06",
+  "A/Os80_IIb_41_p05.png": "603bb9e3169750f483ade4b379714f3fc468196e9aec5f72c6a4f1be36f3cef9",
+  "A/Os80_IIb_41_prob.png": "11b0a8d176ac82f3100411d14ad5d9e653199621bd80a4f89b52082cfd61425b",
+  "A/Os80_IIb_42_cal.png": "ad4596b1008a37b03f1afeda1c96280c23eefafa2f0a068db8578ed7a13673e6",
+  "A/Os80_IIb_42_p05.png": "fdd1bf49a0fb2122de3455ec81ba2d9b4622065c081e566c89e3579786912d42",
+  "A/Os80_IIb_42_prob.png": "ed17763432d1d991d38230765be3072ac46765e59080cc60291aff914035b88e",
+  "A/Os80_IIb_43_cal.png": "fc656ce75e2700100c55eebfaa26a477be87f1baf49db91eb49dd88da33b3f8c",
+  "A/Os80_IIb_43_p05.png": "f3fe6c497f63296d1dbe4a63818efbeb61e261c10e186988a151e47d268f1725",
+  "A/Os80_IIb_43_prob.png": "27811eaaa50d5093fcc350cf91127c319cb691c99567eb683034dc3ed6c0c03e",
+  "A/Os80_IIb_45_cal.png": "4140193b6d62547526548aa2c3d659eee97a64a8ff29e814b40d29901ac9b5cf",
+  "A/Os80_IIb_45_p05.png": "5c583c45bc1dcc6b6e907c97b510f04a391d08164153210a15414c3c045127f9",
+  "A/Os80_IIb_45_prob.png": "ccb5c9af52df4d73750dd892ceeb2ebb6ae723aacdf7b87fc07e7849e2a80979",
+  "B/03_Image_sequence_sorted_Hackathon0025_cal.png": "f376b490a2e6e7fe4e5c6ba4295fa414a7b6fd42c43ff64bb0eeb71ba9b1f299",
+  "B/03_Image_sequence_sorted_Hackathon0025_p05.png": "afa339a1ad77176a356a18fe81b6172969ec8ec7270e7ce18f1361cf80eb1701",
+  "B/03_Image_sequence_sorted_Hackathon0025_prob.png": "e5370940c9f52edca01c6c0331cb82bebe4813883d1d677e69d002531a5ad2c4",
+  "B/03_Image_sequence_sorted_Hackathon0025_prop.png": "ef8c952d4ed4904cd892b2c7e88b672535582abe86278bf4df3e23fb45f9db18",
+  "B/03_Image_sequence_sorted_Hackathon0026_cal.png": "ef6d705baff79a3e100b107db34c80dc695c6f500b8340d285389f7849a5d021",
+  "B/03_Image_sequence_sorted_Hackathon0026_p05.png": "f13f618fd0ea5c4917815739f875f8541fbb68adff3663f83c78c9f5afec059c",
+  "B/03_Image_sequence_sorted_Hackathon0026_prob.png": "9092a0b8ccf70b4aa7f1f670800d9ea1afa15ff8407d0992d99e051461a92ff7",
+  "B/03_Image_sequence_sorted_Hackathon0026_prop.png": "52d24c88adace2539288d2107ab1da71223f900da6fac3abeb5e7d7909708be2",
+  "B/03_Image_sequence_sorted_Hackathon0027_cal.png": "32ac99cf349eb6293c2913316e32dc8d9ce71e482b29cb52702428f259fa8ad1",
+  "B/03_Image_sequence_sorted_Hackathon0027_p05.png": "1980996203c840b90364dff2efe00fd136ecca578444dee93af26ace6e862e58",
+  "B/03_Image_sequence_sorted_Hackathon0027_prob.png": "885fcd88c53bd5ed7bcf4807f780d80cc216740d51818e3c534e2833763e6389",
+  "B/03_Image_sequence_sorted_Hackathon0027_prop.png": "ab32fa41f767f44ce7b58a60440786ac1d2c465f1676a4845a912fb1d26f5577",
+  "B/03_Image_sequence_sorted_Hackathon0028_cal.png": "5a4906bc773d968a4eaf1270899fa74f40179c6aa9bd4ff47d003f43a6bc9a3f",
+  "B/03_Image_sequence_sorted_Hackathon0028_p05.png": "b62a0cf0744de130962757322e552e7841e56b25fe92ea347dfa5c3e3554fac3",
+  "B/03_Image_sequence_sorted_Hackathon0028_prob.png": "a208f760f786c323a2e186fd6771c069909b0589d4b7d248c23675a69cbf0f94",
+  "B/03_Image_sequence_sorted_Hackathon0028_prop.png": "05b76a8b399fe50d582f70ce9e4cb9e7ca2d1c1baca8e1305d836c157e7079d4",
+  "B/03_Image_sequence_sorted_Hackathon0029_cal.png": "d43ed29f1a3f031327110591630b61372ecc0b25401cd55f3da25eb3a54c29bd",
+  "B/03_Image_sequence_sorted_Hackathon0029_p05.png": "d7096306c6a0bdad83b32f2c343140d71c7fd753207702e9434082e74f83822f",
+  "B/03_Image_sequence_sorted_Hackathon0029_prob.png": "82c924689efab2ca207bad5b36f5f1337b9f8eb025c8d7d5246b226242e9ad29",
+  "B/03_Image_sequence_sorted_Hackathon0029_prop.png": "dcfada12432a1d536dc9e66b782ea376ebc2e5d3e20e98777f194c04271937ad",
+  "B/03_Image_sequence_sorted_Hackathon0030_cal.png": "083cd45e353e3cfb2ce3e805baadb48e4d50547e0e52c933eb1fb04f70a0ac8b",
+  "B/03_Image_sequence_sorted_Hackathon0030_p05.png": "4600674d389096b7ae6fc96245bad46f125ec67239d5ab9e255e4ef5ac56a0b0",
+  "B/03_Image_sequence_sorted_Hackathon0030_prob.png": "8b9f959415be45821c405560d27d6e6086b4e34c98a8b8c821cfd838fc1bcebf",
+  "B/03_Image_sequence_sorted_Hackathon0030_prop.png": "a47ef217edcdef3510d1bed6b731c565b3e6e14da7ff6291e7201399d2a2b471",
+  "B/Os80_IIb_01_cal.png": "709a582fedfa353911fe79a96e3008f130a4225807aa0e6a16eb79981ca4cf34",
+  "B/Os80_IIb_01_p05.png": "637f3e4974794ff180b8be9ad0e9a29245c5ac1cde24b0075921fe730b14c385",
+  "B/Os80_IIb_01_prob.png": "d94e15bd3f0bd6a9d6366c037dd1fcbd9987ae6fa48853833b47aced88d7ecef",
+  "B/Os80_IIb_02_cal.png": "18f8a5a16e95a6ff1cb8801eb725052407ccc3ca70774b53e6d0666a0620d9bd",
+  "B/Os80_IIb_02_p05.png": "b9ac39f5d57899fb4076a38c91294481feac0cb96ea6a637eb9c19d87779c112",
+  "B/Os80_IIb_02_prob.png": "b23fa42588cbd4a35c99caf2c8cda1654bb17d36f111b6138c82fb44375ff4dd",
+  "B/Os80_IIb_06_cal.png": "fb97976d3bad4f3474055de29beebfaf7068a2bb55602bb2ba03ff08ac52378d",
+  "B/Os80_IIb_06_p05.png": "da6dbb2dbe4d6e5f0ea221232495346f5c73d3378fae33748c60ed1435d9a82a",
+  "B/Os80_IIb_06_prob.png": "091abc526c0029445e70c1ac0ed1d9cd278fb24598b45889b21dd3a4f51bb895",
+  "B/Os80_IIb_07_cal.png": "51c5f6be7060e87b568d8c6033280ad95ac1bd564402ad1c958e901424c2623b",
+  "B/Os80_IIb_07_p05.png": "98ba13ce4292ad8d350bd551ca4fe1814823ed3be77ff967e7bd531e389ac45b",
+  "B/Os80_IIb_07_prob.png": "1976bf89a3cf6a5cd568eac5c20c9251e62af9209035cc501c4de3a520b41516",
+  "B/Os80_IIb_08_cal.png": "74499619828d5bad55e0136a0aafce291606ae7384a283d2646a10b269977c90",
+  "B/Os80_IIb_08_p05.png": "6162950a79f79efce43ce53dd7ae6a038cb709195b06d66725176e61e59aaea6",
+  "B/Os80_IIb_08_prob.png": "db981051b238bdeae31975c92ab902601afefe653ca13144d13f5e97e1d7ed6e",
+  "B/Os80_IIb_10_cal.png": "8572690cf46b5486244cf5927a322fdc4cf72104eddd728ba104e056bc482dd0",
+  "B/Os80_IIb_10_p05.png": "9afdd3d61466b086bbd146c6bbc880d2a1ecd1871809ea842384020c3fadc524",
+  "B/Os80_IIb_10_prob.png": "022ec681733377011dadb63ad357c7535681c56d2d9f1d08de7e3734cd77c535",
+  "B/Os80_IIb_12_cal.png": "cd065de3eedeb657bbce6adf41bfa194293647df7c37ad8bfa1dc7a7376512c7",
+  "B/Os80_IIb_12_p05.png": "8bbb4a9862cae923d160324d54e77d897f4a8942f6bdc0d6c706178aed448f30",
+  "B/Os80_IIb_12_prob.png": "f75ac46ff08fc5d1414ae748ee16741d3a76160ebea5edd60f23c0e0e07bc65a",
+  "B/Os80_IIb_13_cal.png": "487b2f3cbe7879e9b4f98bac16a3b62ca0ac0ab2c80474b864b390eab3d5d766",
+  "B/Os80_IIb_13_p05.png": "fb7764abf2d39f69f61fe91084032cf4da0ff55605559fcb6cc789e9220e56fd",
+  "B/Os80_IIb_13_prob.png": "4e348d8f43ab1d036e9965e2208ef24770be818bdfb7fa8bf991d8990d161751",
+  "B/Os80_IIb_14_cal.png": "fa362b3626e414ce7bee704b98d251f29aa32700b397a73d441361dc16571903",
+  "B/Os80_IIb_14_p05.png": "b605f445d565221ac07b92927b5df0531102229860d8f9a27466955baa71f182",
+  "B/Os80_IIb_14_prob.png": "365f70689c2f897945965c7be0f3003bb351a11c67d82721b7af3503a8684a1b",
+  "B/Os80_IIb_15_cal.png": "6da722cbd8f045102efd30c44795ef850fa90fdb8889d5220de79160e29244d9",
+  "B/Os80_IIb_15_p05.png": "a994699e92d9d30809314e7a5d677429702324c1c5fc96fdf9f78b2462d20758",
+  "B/Os80_IIb_15_prob.png": "28829a857c7301f360348791b8cc3b6a6c6a86ea3d98c7ebc7a52fb329ca1467",
+  "B/Os80_IIb_16_cal.png": "9b96f7aa99600c3d9504f5e46cea3591427c7cacf44bccbd88f301a8e0b8e3b3",
+  "B/Os80_IIb_16_p05.png": "44034152460327d4f111800885b13aceaff0be4504e4e5f753e49c2b3ecef61c",
+  "B/Os80_IIb_16_prob.png": "bb78172ca716b94a356d4e2654bb28dcf824a7edfcbc7506cd8e3a577a4b2096",
+  "B/Os80_IIb_18_cal.png": "46a4184cfd5f5a55fa381ae1e5fb021b8f56c584bececd2f7bbb6fc517da9abc",
+  "B/Os80_IIb_18_p05.png": "7535242d403e072d4616770b76f970c188df5a3f33c9eaa6e5e9eb10c9193db0",
+  "B/Os80_IIb_18_prob.png": "aadc0cf2e62695e682ea2a02ba77ce81dce719da646636e728a8f487d81497b2",
+  "B/Os80_IIb_21_cal.png": "25b80eeae5dd1a3bb2afd1807c6fd527cc3cc87f230d94deb38a555b1d9203e2",
+  "B/Os80_IIb_21_p05.png": "8e52e428c92a69638567377103c84053a8dd871c701dc7da9ee9160957884214",
+  "B/Os80_IIb_21_prob.png": "7283e0cd8c3c8f4f95e8461b0542595b2457b3ce888cab4a8b9f77e343e2a713",
+  "B/Os80_IIb_22_cal.png": "292bff121845651abfd5a8a5aa03518d166d22e611d50f9241b2f19d9ddcbff2",
+  "B/Os80_IIb_22_p05.png": "880edcb4eee4d9ae632a5531713ac25b301fc046e2352bfc660c889705ecb16b",
+  "B/Os80_IIb_22_prob.png": "473e7143b05d72d8733b70226a89b6da6902d234d633b962fafc5421c4e1a75b",
+  "B/Os80_IIb_23_cal.png": "0981cdff671fa835130e9e2266f4a3c5ab92092a4a7650e78f1f71f7c99e6128",
+  "B/Os80_IIb_23_p05.png": "a179efae1b66850de2364f68b6bbc187490bd0456f3773a317fff7c470ef8de4",
+  "B/Os80_IIb_23_prob.png": "a2d78ef339719f860e9a6e39272b8c4978a8014d74bf0c9d3ee08a58d01ab143",
+  "B/Os80_IIb_24_cal.png": "ac0f11c109e6184f8b3a3720259071ef830c9618bbefbdbdcb62aca67d56aa14",
+  "B/Os80_IIb_24_p05.png": "47faa01fb9839bcea1df8a8a1653063fb96bb6c35e7e2cd91ec9f34fc78dbbea",
+  "B/Os80_IIb_24_prob.png": "ffa11537af4c5017100619e1968ada32447db46b01b074373af2146511aef689",
+  "B/Os80_IIb_29_cal.png": "30c6431307e34654e73e253c25fb6d2dc7556c14b97dea49c3fd7ca2192a98fa",
+  "B/Os80_IIb_29_p05.png": "95de4725b8d3a72a55945b09b02fa33bc9fdef1d1fdf4d6d6e3445dfdb708c34",
+  "B/Os80_IIb_29_prob.png": "a9c89ee649d1f340b4f2ca664fd82882b6c713d56d4cdda71497ccc6493b2f2f",
+  "B/Os80_IIb_31_cal.png": "f822e81f7464271c663e08cb1219c898534969e6b0127c7195e28d727be229a9",
+  "B/Os80_IIb_31_p05.png": "95e9f0a7fab5ebe70fb36b4bec3194752053f94d9d41981313e432846439f65d",
+  "B/Os80_IIb_31_prob.png": "4e598e4ffd8667be6d8ead72ef22773a58cc24063d5990fb9c39e3ffae604e99",
+  "B/Os80_IIb_32_cal.png": "90b15465c6cfbeb52a9ec1fd56160e9d8b54fe6babc19e04b1699076b18d2b04",
+  "B/Os80_IIb_32_p05.png": "77c593b125bc353daca9f62b47a0d7ec6a70fafdcb89616817d5e420bd69d467",
+  "B/Os80_IIb_32_prob.png": "55c85b9cd8b8513e2c0a81e3c6489c56a48d528466e8be04c9b853478be0606c",
+  "B/Os80_IIb_33_cal.png": "184a81a70604408142ecf20be4804afdba3ded95236f25a3a05063c59bae4d37",
+  "B/Os80_IIb_33_p05.png": "6bd6a50ee29bd7af99663566cc0de035e637e95c88758df9360f8bc55b1c43f5",
+  "B/Os80_IIb_33_prob.png": "ab8dade103ccf5a654586b0e35a6470560dd7ec44e997afd88b08ef756484195",
+  "B/Os80_IIb_35_cal.png": "d75d33e7c2db21e2d0cb0f37c2f7cd5325503e16b6a5bec5f9a3d90f649b955d",
+  "B/Os80_IIb_35_p05.png": "d99fe5d49991e578c1fcba6995d0ca0226caeaf7031ec1ab186d1e24908643ff",
+  "B/Os80_IIb_35_prob.png": "e2ab678eb6d145aaa649c1bf83ef8aa12dfddab6d534e297649fac9c336ca1a1",
+  "B/Os80_IIb_40_cal.png": "26ccfbe1d56ebd1f27adc4f4d3e16dc3c66cb4dcf55abf0a0b37b2c93dc69391",
+  "B/Os80_IIb_40_p05.png": "418b3301d9139add2ed19d922a9eba35ff28d39ac863fd5fcc7ec63918c2954c",
+  "B/Os80_IIb_40_prob.png": "4bebc674a08be3ff02af44c0d6ca2e02f27e4d2660a8ad424601d26e78ac7c7a",
+  "B/Os80_IIb_41_cal.png": "be8f04e57e0149a31097a2881bb930e1c1dba9809d249cab33d6d49c85ea8a50",
+  "B/Os80_IIb_41_p05.png": "cfb8e86a1ec2cd795206247f4a5409367935ec4000bd18b547c46d2992c9f5ae",
+  "B/Os80_IIb_41_prob.png": "1ae977b8ae085f296c5bf5a109debcb2651c0850ef13025e648819f5690c2935",
+  "B/Os80_IIb_42_cal.png": "6d9eca7bb21d5dd581e9198641a5e9076fe27e409dc4426830e301759e583c45",
+  "B/Os80_IIb_42_p05.png": "d8257ad003f75aecb95b6823778255a361be62ae160661a6ebbe91b03d730ee1",
+  "B/Os80_IIb_42_prob.png": "2ff9f49044afab7b08bc4444d767f914984ab4f35224e6bd50e3e6758b1ecbe3",
+  "B/Os80_IIb_43_cal.png": "b4443154989f5f75cff8458f245458c87e64ca39a899d1807e9bc1add54e1be7",
+  "B/Os80_IIb_43_p05.png": "be3407197f6c1eecedf2a6da54bb2c551781f12b33021d2d55580b0cfe3c94f8",
+  "B/Os80_IIb_43_prob.png": "3075a9f09638e2873bae2441135bf2a3fa34508e1fc009fc26c64902a8e022b5",
+  "B/Os80_IIb_45_cal.png": "734100ab42671eca483de566cb43e69012b2ce0754a4862c1e8756edda482d8d",
+  "B/Os80_IIb_45_p05.png": "0a833c527f73944f4499ac2f5e18b20193057770879e52a776e52f0bbb9182d9",
+  "B/Os80_IIb_45_prob.png": "418e916a146bcc0121f05974cdc4e2827138bc139dbf2604b4cc63da3c3edfa5",
+  "base/03_Image_sequence_sorted_Hackathon0025.png": "7f113c53253d6b7593d79c45c5e8d36615b5bcf78c22f467b40f79c450851ac5",
+  "base/03_Image_sequence_sorted_Hackathon0026.png": "fa8d3c84c086a159f9c4026f593a36ade1d6597fb0ebfa5e9b63e4c1db297f88",
+  "base/03_Image_sequence_sorted_Hackathon0027.png": "1cef518815be27886968813df9d149ce247bebdba9026ec03c32bcdffc83698a",
+  "base/03_Image_sequence_sorted_Hackathon0028.png": "51ea8291395918e82996853ee2fcb609ced86d3c54e040834785cb380cdc5045",
+  "base/03_Image_sequence_sorted_Hackathon0029.png": "51278dde0783adcb3f9176565d96681104b31e817e823d0c20753a6036e17008",
+  "base/03_Image_sequence_sorted_Hackathon0030.png": "c6abe1aa3f682ce7be04bdaf9a326ea33412e3632600fbcf863d7c366e910bdf",
+  "base/Os80_IIb_01.png": "c5747d917f3ba5348660fa71ce4c1c96631a8c447c9c2f6f7a6644bade7b504e",
+  "base/Os80_IIb_02.png": "aeacc6fb1d95524df05a366bdd92bc188053197260ca9d4c01fecda21daec186",
+  "base/Os80_IIb_06.png": "2c9fc9f643d600d10809e3c9cc6126023dcd4548246c4c3d9be0087e2fe075c9",
+  "base/Os80_IIb_07.png": "7436341df9da32af36303d2a3b34711775402b18c297091ece29c73a50b0c2c4",
+  "base/Os80_IIb_08.png": "da706a04bcc6dfec183783d775dff87600cbb41d4f790334b423e22b8912d9a2",
+  "base/Os80_IIb_10.png": "529836839d7a2ab2cf78e22265e3024fd7bfadf7f270318bf7acf2dea3d142fd",
+  "base/Os80_IIb_12.png": "a6884a5e5e62208f8abee3f367ff516ce77cbed782d82b92fc829c76ec787607",
+  "base/Os80_IIb_13.png": "94d6eba1efa32954777060b3fb3738398fb08f87fad0595d84824c5de0b38764",
+  "base/Os80_IIb_14.png": "3e73698330348b124d3521493c396b13930e57197d685c99dee7fca7ea6f24a2",
+  "base/Os80_IIb_15.png": "f37f090a5af6190831ef9e6629b9afa458a7bdfcd4458a42c275d55970b452b9",
+  "base/Os80_IIb_16.png": "553357cafbb322492051fdc2e0943550eec845779561df84c5bbc904482f5197",
+  "base/Os80_IIb_18.png": "aa31f6dc93a40cfd9a9f0b2e1de03ed3c01301f3b91af4acfa62e5173e000178",
+  "base/Os80_IIb_21.png": "99fbb11f830b91a1fa41e142aad4a4ac37d40182f184c84ab6d758d877b6490e",
+  "base/Os80_IIb_22.png": "82f1989090438ef9a9708752f7840bcd187e3c3a69ad01ef4806e36b8fa99e82",
+  "base/Os80_IIb_23.png": "52ea30a0cd363f9bbf2c09f1ea2986b7e861eed047836f16c444bb8cc5f62cd6",
+  "base/Os80_IIb_24.png": "e5c123065d7c3672cd5337b0b118bef555e1627507e77a449ef61275d47616a0",
+  "base/Os80_IIb_29.png": "a2decfd9204df8bc993666b089128643d4b158be09e594f37d885f4f79881827",
+  "base/Os80_IIb_31.png": "7ce4d6d6720cbab20cc0f37668e53567125cca672c8968b38621537e235beed8",
+  "base/Os80_IIb_32.png": "cdaa8a59c964e4ba2b842bd267af2a4e5dc1e8575eb8f0fb22d2a7b32b4ef0c1",
+  "base/Os80_IIb_33.png": "3709853724a74e724ce4d1f0819b46c04e005acfb25baf135f0722375efbb21f",
+  "base/Os80_IIb_35.png": "f79ba0ca1938de0a74f275c6131e641e06ee0bee671e4eac388110c619f6d0c9",
+  "base/Os80_IIb_40.png": "6834797cfd3383576415dfae24ee68697463e64ea897bd93c2caadad936cc198",
+  "base/Os80_IIb_41.png": "9aba88e3e9fabab1118f5fb75d651eb5b39cd1e82349874c2f6eb0504d1a1b76",
+  "base/Os80_IIb_42.png": "406fff41f2a6a1598f736f8330017dd586c33b72afb25662080ee3613d181021",
+  "base/Os80_IIb_43.png": "e0d6acb7cdd04c08acfaacd8d00abbf6593467c592fe37a9844adc49fbc80974",
+  "base/Os80_IIb_45.png": "10c1567f8ab0188dfa40adb7c0d0433cba10f002bb024bda67018127857cd9fa",
+  "predictions_firewall.json": "17786fdff6f6149dd5ac2596865ae30470a40793d0b7ae56ae3f5f3fe54de44b"
+ }
+}

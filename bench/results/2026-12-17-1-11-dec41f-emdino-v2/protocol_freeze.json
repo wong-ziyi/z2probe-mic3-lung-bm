@@ -1,0 +1,411 @@
+{
+  "decision_id": "DEC-41f",
+  "date": "2026-12-17",
+  "schema_version": "dec41f_protocol_freeze/v1",
+  "pre_registration_status": "FROZEN_BEFORE_F1_F2_F3",
+  "source_brief": "knowledge/strategy_1_11/DEC_41F_EMDINO_V2_UPGRADE_BRIEF.md",
+  "authorization": "Member #2, 2026-12-17 (MIT licence, 0/8 sealed reserved firewall, frozen v1.0.0 and DEC-41e receipts immutable, dual-family execution and audit)",
+  "audit_inputs": [
+    "runs/1_11_rd/wheel_controller/audits/eval_20261217_1136_gpt63.md",
+    "runs/1_11_rd/wheel_controller/audits/eval_20261217_1136_fable52.md",
+    "submission/challenge_1_11/BIOMEDICAL_DISCOVERY_RD_M5.md"
+  ],
+  "freeze_evidence_caveat": "This file's SHA-256 and its local commit timestamp are the contemporaneous freeze evidence; neither alone proves zero sealed reads or unchanged inputs, which stage outputs must re-verify against upstream_sha256 and a read ledger (Audit #19, B-2/B-7).",
+  "evidence_split": "dev only; no held-out or fresh data are touched by DEC-41f",
+  "firewall": {
+    "source": "bench/results/2026-12-15-1-11-rd-m0/split_1_11_v1.json",
+    "reserved_frames": [
+      "Os80_IIb_03",
+      "Os80_IIb_04",
+      "Os80_IIb_09",
+      "Os80_IIb_25",
+      "Os80_IIb_27",
+      "Os80_IIb_30",
+      "Os80_IIb_34",
+      "Os80_IIb_36"
+    ],
+    "n_reserved_frames": 8,
+    "reserved_read_policy": 0,
+    "fold_locked_frames": [
+      "Os80_IIb_19",
+      "Os80_IIb_20",
+      "Os80_IIb_37"
+    ],
+    "n_fold_locked_frames": 3,
+    "fold_locked_read_policy": 0,
+    "cv_folds": {
+      "F0": [
+        "Os80_IIb_17",
+        "Os80_IIb_39"
+      ],
+      "F1": [
+        "Os80_IIb_26",
+        "Os80_IIb_11"
+      ],
+      "F2": [
+        "Os80_IIb_44",
+        "Os80_IIb_28"
+      ],
+      "F3": [
+        "Os80_IIb_46",
+        "Os80_IIb_38"
+      ]
+    },
+    "n_cv_labelled_frames": 8,
+    "det05_stress_frame": "Os80_IIb_05",
+    "det05_stress_note": "Os80_IIb_05 is 15.61 nm/px: cross-magnification detection stress only, never thickness",
+    "unlabelled_tem_pool": {
+      "source_key": "rd_m2_unlabelled_pool",
+      "n_frames": 26,
+      "frames": [
+        "Os80_IIb_01",
+        "Os80_IIb_02",
+        "Os80_IIb_06",
+        "Os80_IIb_07",
+        "Os80_IIb_08",
+        "Os80_IIb_10",
+        "Os80_IIb_12",
+        "Os80_IIb_13",
+        "Os80_IIb_14",
+        "Os80_IIb_15",
+        "Os80_IIb_16",
+        "Os80_IIb_18",
+        "Os80_IIb_21",
+        "Os80_IIb_22",
+        "Os80_IIb_23",
+        "Os80_IIb_24",
+        "Os80_IIb_29",
+        "Os80_IIb_31",
+        "Os80_IIb_32",
+        "Os80_IIb_33",
+        "Os80_IIb_35",
+        "Os80_IIb_40",
+        "Os80_IIb_41",
+        "Os80_IIb_42",
+        "Os80_IIb_43",
+        "Os80_IIb_45"
+      ]
+    },
+    "sbfsem_stack": {
+      "slices": [
+        "03_Image_sequence_sorted_Hackathon0025",
+        "03_Image_sequence_sorted_Hackathon0026",
+        "03_Image_sequence_sorted_Hackathon0027",
+        "03_Image_sequence_sorted_Hackathon0028",
+        "03_Image_sequence_sorted_Hackathon0029",
+        "03_Image_sequence_sorted_Hackathon0030",
+        "03_Image_sequence_sorted_Hackathon0031"
+      ],
+      "n_slices": 7,
+      "pixel_size_nm": 7.0,
+      "labelled_slice": "03_Image_sequence_sorted_Hackathon0031",
+      "z_pitch_nm_candidates": [
+        50.0,
+        70.0
+      ],
+      "z_pitch_status": "UNRESOLVED",
+      "specimen_caveat": "single specimen Os80_IIb; 7 slices of one stack"
+    },
+    "required_ledger_fields": {
+      "n_reserved_frames_read": 0,
+      "n_fold_locked_read": 0
+    }
+  },
+  "upstream_sha256": [
+    {
+      "path": "bench/results/2026-12-15-1-11-rd-m0/split_1_11_v1.json",
+      "sha256": "60fdefc23a67c4e15e173d6be2bfd850afaf82b2ef903f4d68ac60eb46c3b182"
+    },
+    {
+      "path": "bench/results/2026-12-16-1-11-rd-m2b-dec41a/summary_m2b.json",
+      "sha256": "39113e27de82579a7a556229b2b163b6fd615e8e4ea2ed27fe92e4001ae071fb"
+    },
+    {
+      "path": "bench/results/2026-12-16-1-11-rd-m3-sbfsem/summary_m3.json",
+      "sha256": "84510187cd6aa64f31c35cb27e956f03ddcc57b81a40f6bd1516b50811424869"
+    },
+    {
+      "path": "bench/results/2026-12-16-1-11-rd-m4-morph/summary_m4.json",
+      "sha256": "2ea52e8dcf1d71ec45e6a84a6719c6f2530390aaccc679a3eea2b9b1ac28478b"
+    },
+    {
+      "path": "bench/results/2026-12-16-1-11-rd-m4-morph/dev_grazing_diagnostic.json",
+      "sha256": "daac2d857bbc8dec1602b0155e33150b29e60d8669c1a75e67de658e86eac3d9"
+    },
+    {
+      "path": "bench/results/2026-12-17-1-11-dec41e-atlas-r2/atlas_summary.json",
+      "sha256": "55ff1a7dbcec50a731c526680270cf530c86fae9ea94fe2cceda4da093d91cbf"
+    },
+    {
+      "path": "bench/results/2026-12-17-1-11-dec41e-atlas-r2/atlas_frames.csv",
+      "sha256": "9b7bea1c06024620b1eaee729abf8afcc254c8470549dc42258401c08d5b5c09"
+    },
+    {
+      "path": "bench/results/2026-12-17-1-11-dec41e-atlas-r2/eigenmodes_m5b.json",
+      "sha256": "35f88f23c04e7254833c0b8c916fc896e995e23ed841a8a1fbdea5321b69d1cb"
+    },
+    {
+      "path": "bench/results/2026-12-17-1-11-dec41e-atlas-r2/irregularity_catalogue.json",
+      "sha256": "3b5f3d6f1b5e0a3aaf1fa21323095dbaac8bd9ef707c67212c98e13a04db5e19"
+    },
+    {
+      "path": "bench/results/2026-12-17-1-11-dec41e-ext/summary_e3.json",
+      "sha256": "983bdbfa5171a7835d75029836a49701354abdda4542aa8789701a3ba3222621"
+    },
+    {
+      "path": "bench/results/2026-12-17-1-11-dec41e-ext/summary_e4_sam2.json",
+      "sha256": "de1ea529417d2cd1693fa0985543357aa09a7151bde4329e5050585a648c207b"
+    },
+    {
+      "path": "runs/1_11_rd/gpu_budget_ledger.json",
+      "sha256": "742ef649e724c1eabff54aee4aac257035c45d2ea25d26d40eb2b8c5f0921503"
+    },
+    {
+      "key": "external_backbone_emdino_v1_pt",
+      "source_ref": "external_ssd_read_only:backbone_emdino_v1.pt",
+      "sha256": "a3ceefa01f289aebabdb4fce08ae4ee36fea9c019a6fa4fa7008aeb3a24eb68d",
+      "expected_sha256": "a3ceefa01f289aebabdb4fce08ae4ee36fea9c019a6fa4fa7008aeb3a24eb68d",
+      "match": true,
+      "note": "upstream EM-DINO base weights (omniem MIT); hashed read-only, never committed, uploaded or redistributed"
+    },
+    {
+      "key": "external_unlabeled_firewall_audit_json",
+      "source_ref": "external_ssd_read_only:firewall_audit.json",
+      "sha256": "56ce6bd024534e320d48b9102f7666b59dba00f43f441d11c3c9575f74b0b6a9",
+      "expected_sha256": "56ce6bd024534e320d48b9102f7666b59dba00f43f441d11c3c9575f74b0b6a9",
+      "match": true,
+      "note": "Member #1 26-frame unlabelled TEM inference firewall audit (n_reserved_frames_read = 0, n_fold_locked_read = 0); hashed read-only"
+    }
+  ],
+  "upstream_immutability": "All bench/results/2026-12-15..17-1-11-* receipts, runs/1_11_rd/gpu_budget_ledger.json, submission/challenge_1_11/*, scripts/claim_lint_1_11.py and tests/test_claim_lint_1_11.py stay byte-identical; DEC-41f writes only new files under bench/results/2026-12-17-1-11-dec41f-emdino-v2/.",
+  "stage_f1_custody_parity": {
+    "backbone_license": "MIT",
+    "backbone_source": "omniem-30df5c9 (pku-maleilab/omniem-package, MIT)",
+    "loader": "src/mic_agent/bm_1_11/emdino_mit_loader.py (original clean-room MIT)",
+    "loader_constraints": {
+      "imports_or_code_from_PFM_Segmentation_main": 0,
+      "base_weight_bytes_redistributed": 0
+    },
+    "adapter_inventory": {
+      "tem": {
+        "arm": "emdino_lora_a1_cnull",
+        "folds": [
+          "F0",
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "seeds": [
+          0,
+          1,
+          42
+        ],
+        "n": 12
+      },
+      "sbfsem": {
+        "arm": "part_b_nnpu",
+        "seeds": [
+          0,
+          1,
+          42
+        ],
+        "n": 3
+      },
+      "n_total": 15,
+      "required": "non_lora_pfm_keys == [] on 15/15 adapter .pt files"
+    },
+    "gpu_parity_gate": {
+      "device": "RTX 3090",
+      "frame": "Os80_IIb_17",
+      "checkpoint": "F0_s42",
+      "reference": "saved float32 Os80_IIb_17_logit.npy",
+      "metric": "max_abs_diff",
+      "pass_if": "< 1e-4"
+    },
+    "same_yardstick": {
+      "scorer": "src/mic_agent/bm_1_11/eval_metrics.py (frozen)",
+      "arms": [
+        "emdino_lora_a1_cnull",
+        "emdino_lora_nnpu",
+        "phase_d_sbfsem_part_a",
+        "phase_d_sbfsem_part_b",
+        "emdino_sam2_chained_q015"
+      ],
+      "frozen_comparators": [
+        "C2_dinov2b_lora_nnPU",
+        "C3_dense0_ablation",
+        "VFM_nnPU_L8",
+        "B5_SAM2_chained_VFM0031",
+        "frangi_dark_ridge"
+      ],
+      "simple_baseline_always_shown": "frangi_dark_ridge"
+    }
+  },
+  "stage_f2_sbfsem_and_atlas": {
+    "primary_threshold": "q_full@0.015",
+    "primary_threshold_matches": [
+      "emdino_sam2_chained_q015",
+      "DINOv2-base VFM_nnPU_L8 q_full@0.015"
+    ],
+    "secondary_threshold": "q_full@0.010",
+    "secondary_threshold_matches": [
+      "phase_d_sbfsem"
+    ],
+    "threshold_rule": "primary locked before F2; both reported side by side; never swapped post hoc",
+    "atlas_scope": {
+      "n_images": 41,
+      "labelled_tem_oof": 8,
+      "unlabelled_tem": 26,
+      "sbfsem_slices": 7,
+      "backbones": [
+        "EM-DINO",
+        "DINOv2-base"
+      ],
+      "dinov2_reference_frames": "runs/1_11_rd/dec41e_e2/r2/frames/",
+      "identical_code": "morphometry_cli",
+      "measurable_pitch_guard": {
+        "function": "is_measurable_pitch",
+        "tem_sub_lamina_max_nm_per_px": 10.0
+      },
+      "sbfsem_z_pitch_nm": [
+        50,
+        70
+      ],
+      "concordance_metrics": [
+        "per-frame paired median bias",
+        "MAD/IQR",
+        "Spearman r",
+        "0031 raw-brush concordance",
+        "3D-normal width agreement"
+      ]
+    }
+  },
+  "stage_f3_audit19_remediated_patterns": {
+    "zero_torch_runner": "scripts/bm_1_11_biomedical_patterns.py",
+    "zero_torch_rule": "0 torch and 0 omniem imports",
+    "outputs": [
+      "summary_f1_f2_atlas.json",
+      "summary_f3_patterns.json",
+      "NOTES.md"
+    ],
+    "tests": "non-skipping; load tracked JSON and compare field values (Audit #19 B1)",
+    "falsifiers": {
+      "F1": "pixel-tier invariance",
+      "F2": "cross-frame stability",
+      "F3": "contrast invariance",
+      "F7": "ensemble-SD / nuisance CV R2 < 0.10",
+      "F8": "dual-backbone replication EM-DINO vs DINOv2-base"
+    },
+    "B2_scale_resolution": {
+      "falsifiers": [
+        "F1",
+        "F8"
+      ],
+      "tem_tiers_nm_per_px": [
+        2.55,
+        3.38,
+        4.19,
+        5.51
+      ],
+      "sbfsem_nm_per_px": 7.0,
+      "report_both": [
+        "xi_50",
+        "xi_1/e"
+      ],
+      "every_row": true,
+      "axial_test": "exact cyclic / order-preserving slice-level lag test over 7 ordered slices 0025..0031 (|dz| = 1, 2, 3+), plus matched-count control and slice-pair bootstrap CIs",
+      "forbidden_test": "21-pair label permutation (pairs share slices, not exchangeable)",
+      "candid_reporting": [
+        "tau_densa r_adj ~ r_far (no adjacency effect, not decorrelation)",
+        "lamina_rara vs core_contrast persistence contradiction"
+      ],
+      "forbidden_claims": [
+        "Nyquist law",
+        "decorrelates completely"
+      ],
+      "replication": "F8 DINOv2-base vs EM-DINO (and EM-DINO+SAM 2.1)"
+    },
+    "B3_latent_modes": {
+      "falsifiers": [
+        "F7",
+        "F8"
+      ],
+      "F7_gate": {
+        "threshold": 0.1,
+        "applies_to": [
+          "TEM",
+          "SBF-SEM"
+        ],
+        "strict": true
+      },
+      "null": {
+        "type": "feature-permuted",
+        "B": 500,
+        "statistics": [
+          "2D subspace principal-angle cosines",
+          "Tucker congruence |phi|"
+        ]
+      },
+      "disclosures": [
+        "50% window overlap",
+        "non-overlapping-window sensitivity check",
+        "missing-site bias",
+        "contour-coupling (geometry-feature) ablation"
+      ],
+      "cross_backbone": "F8 EM-DINO vs DINOv2-base mode alignment",
+      "rank_locked_gate_note": "a missed rank-locked gate stays a miss; any 2D-subspace result is exploratory"
+    },
+    "B4_discontinuity_triage": {
+      "bulk_curvature_plus_ensemble_std": "QC uncertainty triage",
+      "bulk_disclosures": [
+        "circular-shift endpoint bias"
+      ],
+      "emdino_sam2_openings": {
+        "n_candidates": 230,
+        "framing": "exploratory 3D-bounded candidate openings",
+        "forbidden_framing": [
+          "confirmed pores"
+        ],
+        "disclosures": [
+          "z+-1 flank selection",
+          "contour coupling"
+        ]
+      },
+      "crops": "metadata-stripped zoomed PNG crops; public_export.check_png clean"
+    },
+    "B5_ultrastructural_taxonomy": {
+      "falsifiers": [
+        "F2",
+        "F3"
+      ],
+      "denominators_reconciled": {
+        "tem_frames": [
+          26,
+          34
+        ],
+        "pitch_scopes": [
+          "high-mag <= 7.35 nm/px",
+          "<= 10.0 nm/px",
+          "all 41"
+        ]
+      },
+      "tests": [
+        "mixed-effects / pooled",
+        "within-frame"
+      ],
+      "within_frame_null_framing": "did not replicate within-frame (statistical power disclosed)",
+      "forbidden_claims": [
+        "Simpson's paradox"
+      ]
+    },
+    "honesty_disclosure": {
+      "specimen": "single specimen Os80_IIb (B-8) across all goals",
+      "also_disclose": [
+        "apparent-width ceiling",
+        "dual {50, 70} nm SBF-SEM Z-pitch",
+        "H1-2b UNRESOLVED (0/8 reserved)",
+        "every negative or inconclusive falsifier"
+      ]
+    }
+  }
+}

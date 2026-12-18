@@ -1,0 +1,191 @@
+{
+ "schema": "mic111_morphology_evidence/v1",
+ "scope": "One human lung specimen, development data only. Post-hoc exploratory aggregates selected from committed tables; nothing was re-run, re-scored or re-annotated. Agreement between models or localization methods is not physical accuracy.",
+ "source_commit": "7b5ca54117d7e311dd446de6dc91efa84d6ff54e",
+ "sources": {
+  "local": {
+   "path": "results/cross_em_20261218/local_comparison.csv",
+   "sha256": "d879f205084798897db8b2bf687c077017b23bebb744aba22bcf62e76702ad81"
+  },
+  "manual": {
+   "path": "results/cross_em_20261218/manual_comparison.csv",
+   "sha256": "12407be8877418f881f1f3de15228770d5c5d5452aa7329f79c8fb6a3b4107f1"
+  },
+  "paired": {
+   "path": "results/sbf_manual_20261218/paired_0031.csv",
+   "sha256": "3b92b2a184b6069325a3d6913d6952190bc0e73654ff5c69ed6db327591c520a"
+  },
+  "gaps": {
+   "path": "results/gap_pattern_discovery_20261217/sbfsem_3d_pattern_stats.json",
+   "sha256": "9344cd0fd69f0c31e4d4080b246e9acd1e571788240f81cb99decc06a13104d0"
+  },
+  "tem_gaps": {
+   "path": "results/gap_pattern_discovery_20261217/tem28_pattern_stats.json",
+   "sha256": "98060c3898d34f867e9a86ebbd285de79a89b329e23b18273ecab6b2c2eccb3c"
+  },
+  "agree": {
+   "path": "results/density_geometry_20261218/density_agreement.csv",
+   "sha256": "72be6dcad023685bd4fbea212a776d8610c853968bf154db82079ecda96d0dd3"
+  },
+  "frames": {
+   "path": "results/density_geometry_20261218/density_tem_frames.csv",
+   "sha256": "d27535c4774e4d8ab246f350cc534cf3b700509b261cc9d6d639d20dcc252b99"
+  },
+  "site_pairs": {
+   "path": "results/parameter_links_20261218/site_pairs.csv",
+   "sha256": "3e6a5e40fc0567ac891ccce0a7687570b85f36cb42d0df7c1640e27a1e084d4f"
+  }
+ },
+ "models": {
+  "model_a": "EM-DINO backbone with MIT LoRA adapters; the external base-weight file has unverified weight terms and 0 bytes of it are bundled",
+  "model_b": "DINOv2-base (Apache-2.0) with MIT LoRA adapters and an nnPU loss; fully permissive",
+  "human_brush": "human brush-stroke centreline, used for location only"
+ },
+ "definitions": {
+  "outer_peak_spacing": "tau_rail_nm: distance between the two outer intensity crests of the raw grayscale profile read along the predicted (or brush) midline normal",
+  "bright_shoulder_contrast": "lamina_rara_contrast: prominence of the bright shoulder next to the dark band relative to the outer background, from the same profile",
+  "association": "Spearman rho between the two measures within each image over sampled sites (at most 1,500 per image, +-80 nm window), then the median over 24 TEM field clusters or over the 7 SBF-SEM slices; each model localizes on its own",
+  "manual_localization": "same measures at sites matched to the human brush centreline (mutual nearest neighbours within 50 nm, normals within 30 degrees); brush strokes give location only, grey levels come from the same raw image",
+  "segment_500nm": "500 nm non-overlapping segment medians on the labelled SBF-SEM slice, segment centres matched within 200 nm; mid = width at the segment centre site, fixed = segment median, both on the same 48 of 53 matched segments",
+  "single_slice_track": "candidate gap track seen in exactly one of seven SBF-SEM slices; denominators are the candidate tracks of each method on the same volume",
+  "retention": "raw-pixel dark-band profiles that passed quality gates over all sampled centreline sites, 28 high-magnification TEM images, +-80 nm window"
+ },
+ "peak_spacing_vs_bright_shoulder": {
+  "model_localized": {
+   "model_a": {
+    "tem_clusters": 24,
+    "tem_rho_median": -0.373,
+    "tem_clusters_positive": 0,
+    "sbf_slices": 7,
+    "sbf_rho_median": -0.434,
+    "sbf_rho_min": -0.459,
+    "sbf_rho_max": -0.422,
+    "sbf_slices_negative": 7,
+    "sbf_slices_positive": 0,
+    "sbf_rho_median_without_labelled_slice": -0.433,
+    "tem_rho_max": -0.275,
+    "tem_rho_min": -0.578
+   },
+   "model_b": {
+    "tem_clusters": 24,
+    "tem_rho_median": -0.359,
+    "tem_clusters_positive": 0,
+    "sbf_slices": 7,
+    "sbf_rho_median": -0.434,
+    "sbf_rho_min": -0.487,
+    "sbf_rho_max": -0.403,
+    "sbf_slices_negative": 7,
+    "sbf_slices_positive": 0,
+    "sbf_rho_median_without_labelled_slice": -0.426,
+    "tem_rho_max": -0.16,
+    "tem_rho_min": -0.528
+   }
+  },
+  "brush_localized_50nm": {
+   "human_brush": {
+    "tem_rho_max": -0.173,
+    "tem_images": 8,
+    "tem_rho_median": -0.318,
+    "tem_images_positive": 0,
+    "labelled_sbf_slice_matched_sites": 257,
+    "labelled_sbf_slice_rho": -0.354
+   },
+   "model_a": {
+    "tem_rho_max": -0.186,
+    "tem_images": 8,
+    "tem_rho_median": -0.35,
+    "tem_images_positive": 0,
+    "labelled_sbf_slice_matched_sites": 257,
+    "labelled_sbf_slice_rho": -0.373
+   },
+   "model_b": {
+    "tem_rho_max": -0.2,
+    "tem_images": 8,
+    "tem_rho_median": -0.324,
+    "tem_images_positive": 0,
+    "labelled_sbf_slice_matched_sites": 257,
+    "labelled_sbf_slice_rho": -0.45
+   }
+  }
+ },
+ "single_slice_candidate_gap_tracks": {
+  "sam2_1_propagation": {
+   "single_slice": 81,
+   "tracks": 115,
+   "share_pct": 70.4
+  },
+  "model_a_slicewise": {
+   "single_slice": 168,
+   "tracks": 208,
+   "share_pct": 80.8
+  }
+ },
+ "tem_interior_gap_subtypes": {
+  "tem_images": 28,
+  "paired_interior_gaps": 147,
+  "subtypes": {
+   "sharp_clean_opening": {
+    "n": 24,
+    "median_length_nm": 477.6
+   },
+   "grazing_attenuated_fade": {
+    "n": 104,
+    "median_length_nm": 144.7
+   },
+   "junction_adjacent": {
+    "n": 19,
+    "median_length_nm": 111.7
+   }
+  }
+ },
+ "segment_500nm_labelled_slice": {
+  "fwhm": {
+   "n": 53,
+   "model_a_median_abs_diff_nm": 5.3,
+   "model_b_median_abs_diff_nm": 3.96,
+   "model_a_rank_rho": 0.427,
+   "model_b_rank_rho": 0.507
+  },
+  "fwhm_fixed": {
+   "n": 48,
+   "model_a_median_abs_diff_nm": 5.26,
+   "model_b_median_abs_diff_nm": 3.93,
+   "model_a_rank_rho": 0.433,
+   "model_b_rank_rho": 0.516
+  },
+  "fwhm_mid": {
+   "n": 48,
+   "model_a_median_abs_diff_nm": 13.32,
+   "model_b_median_abs_diff_nm": 10.88,
+   "model_a_rank_rho": 0.252,
+   "model_b_rank_rho": 0.421
+  }
+ },
+ "tem_width_agreement_ccc": {
+  "mask_width_nm_80nm": 0.023,
+  "mask_width_nm_60nm": 0.023,
+  "band_fwhm_nm_80nm": 0.88,
+  "band_fwhm_nm_60nm": 0.582
+ },
+ "tem_profile_retention": {
+  "model_a": {
+   "tem_images": 28,
+   "profiles_kept": 13640,
+   "profiles_sampled": 32163,
+   "retention_pct": 42.4
+  },
+  "model_b": {
+   "tem_images": 28,
+   "profiles_kept": 10622,
+   "profiles_sampled": 25912,
+   "retention_pct": 41.0
+  }
+ },
+ "guardrails": [
+  "Both measures come from the same grayscale profile, so their association may partly reflect how they are measured; no biological mechanism is established.",
+  "All 24 TEM clusters and all 7 SBF-SEM slices come from one specimen; the pattern was found after screening many parameter pairs.",
+  "One slice alone cannot tell us whether a gap is an artefact or a real break; methods are reported separately and are not independent replicates.",
+  "Segment and manual comparisons describe localization differences, not thickness error against ground truth.",
+  "Expert correction loop: prototype only; no multi-round expert use has been tested."
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "architecture_selection_disclosure": {
+  "chronology_jst": {
+   "f1_commit_2a974b4_first_tracked_loader_and_runner": "2026-12-17 15:46:55",
+   "f2_commit_94259f7": "2026-12-17 16:05:42",
+   "f3_commit_0598fb1": "2026-12-17 16:31:16",
+   "protocol_freeze_commit_5562dd4": "2026-12-17 15:04:07"
+  },
+  "chronology_note": "the ledger logs only the final verification run; the parity search is in no tracked code and its GPU time and timing are not recorded, so whether it ran before or after the freeze commit is UNVERIFIED; the loader and runner were first tracked in the F1 commit (after the freeze commit), and how much of their code was authored before the freeze is not established from tracked history",
+  "decoder_align_corners": true,
+  "decoder_scales": [
+   2.0,
+   2.0,
+   2.0,
+   1.75
+  ],
+  "gpu_ledger": {
+   "entries": [
+    {
+     "gpu_hours": 0.000706,
+     "gpu_wall_s": 2.54,
+     "task": "1-frame GPU parity (Os80_IIb_17, F0_s42, bf16 + fp32)",
+     "updated_jst": "2026-12-17 15:21:13"
+    }
+   ],
+   "n_entries": 1,
+   "path": "runs/1_11_rd/dec41f_gpu_ledger.json",
+   "total_gpu_hours": 0.000706
+  },
+  "how_fixed_r1_verbatim": "candidate decoder scale orders {(2,2,2,2)+resize, (2,2,2,1.75), (1.75,2,2,2)} x align_corners {True, False} x back-map {torch / PIL / cv2 bilinear, align_corners} x blend denominator {none, +eps, max(eps)} compared on the tile-(0,0) corner of the reference; (2,2,2,1.75) + align_corners=True + max(den, 1e-8) removes every structured residual (corner error 0.58 -> 9e-4)",
+  "same_frame_as_gate": true,
+  "search_code_tracked": false,
+  "search_gpu_time_metered": false,
+  "tuned_on_frame": "Os80_IIb_17"
+ },
+ "attestations": {
+  "adapter_custody": "receipt-verified key names / counts / shapes (f1_custody_parity.json); the .pt binaries were not independently deserialised in DEC-41f.1",
+  "loader_imports_or_code_from_PFM_Segmentation_main": {
+   "basis": "attested: a literal written by the F1 runner, not a measurement; the Round-1 Claude reviewer spot-checked 2 reference files only",
+   "value": 0
+  }
+ },
+ "checkpoint": "F0_s42",
+ "date_jst": "2026-12-17",
+ "decision_id": "DEC-41f.1",
+ "evidence_split": "dev only (single specimen Os80_IIb); 1 TEM frame, 1 adapter",
+ "f1_custody_parity_sha256": "b9c239d48d14aedef825baa37e792623e61836a3740736112fd65b257855d827",
+ "f1_custody_parity_unchanged": true,
+ "fold_cal_threshold_disclosure": {
+  "f0_per_fold_rule_logit": 2.19722,
+  "f0_per_fold_rule_p": 0.9,
+  "note": "fold_cal_mask_iou is tested at the pooled p = 0.8875; the F0 per-fold calibration rule is p = 0.9 (summary_f1_f2_atlas.json thresholds.tem_fold_cal_ens3.F0)",
+  "parity_mask_logit": 2.06546,
+  "parity_mask_p": 0.8875
+ },
+ "frame": "Os80_IIb_17",
+ "gate": {
+  "historical_r1_status": "FAIL_NUMERIC_ONLY",
+  "metric": "max_abs_diff",
+  "note": "plain gate status; the Round-1 label FAIL_NUMERIC_ONLY folded an interpretation into the status and is preserved verbatim in f1_custody_parity.json only",
+  "pass_if": "< 0.0001",
+  "status": "FAIL"
+ },
+ "gpu_hours_r2": 0.0,
+ "interpretation": {
+  "r1_interpretation_superseded": "Gate max_abs_diff < 1e-4 is NOT met in either mode. The residual is consistent with cross-GPU / cross-torch bfloat16 kernel rounding, not an architectural mismatch: Pearson r >= 0.99997, the bf16 residual is spatially uniform (no tile-seam or edge structure), and it is smaller than this GPU's own fp32-vs-bf16 envelope of the same loader. Reported candidly (R-5 / B-3); the gate is not loosened.",
+  "r2": "Cross-device bf16 rounding is a plausible contributor (spatially uniform residual, Pearson r >= 0.999966), but architectural equivalence remains independently unverified: the decoder scale order (2, 2, 2, 1.75) and align_corners = True were tuned against the same reference frame Os80_IIb_17 that the gate uses, so the parity check does not exclude an architectural mismatch."
+ },
+ "loader_execution_scope": {
+  "loader_runs": {
+   "adapter": "F0_s42",
+   "frame": "Os80_IIb_17",
+   "n_adapters": 1,
+   "n_adapters_total": 15,
+   "n_frames": 1
+  },
+  "n_sbfsem_adapters": 3,
+  "n_sbfsem_adapters_run_through_loader": 0,
+  "n_tem_adapters": 12,
+  "n_tem_adapters_never_run_through_loader": 11,
+  "result_path": "all F1 scores and all F2 / F3 numbers come from Member #1's saved logits, probabilities and masks, NOT from running emdino_mit_loader.py",
+  "sbfsem_resample_recipe": "SBF-SEM 7.0 nm/px -> target_pitch_nm = 5.51 recipe in MODEL_CARD_v2.md: untested in this loader",
+  "statement": "0/3 SBF-SEM adapters and 11/12 TEM adapters have never been run through emdino_mit_loader.py"
+ },
+ "max_abs_diff_over_gate": {
+  "bf16": 2074.82,
+  "fp32": 2387.29
+ },
+ "model_card_v2": {
+  "note": "git-ignored; only MODEL_CARD_v2.md was rewritten (no .pt, no SHA256SUMS.txt)",
+  "path": "runs/1_11_rd/emdino_v2/release_adapters/MODEL_CARD_v2.md",
+  "r1_sha256": "eac6647b545cc80f581c712270a1af0a46809dd0396bafd5891b994d3d1a7189",
+  "r2_sha256": "40fb0af4d5c1c3ab21f6af3ce91132e2e5fc73c05d7e76f9c046be6d3f1842f9",
+  "regenerated_by": "scripts/bm_1_11_emdino_f1_f2.py --stage card",
+  "sha256sums_txt_unchanged": true
+ },
+ "observed": {
+  "bf16": {
+   "fold_cal_mask_iou": 0.99656,
+   "max_abs_diff": 0.207482,
+   "mean_abs_diff": 0.00342155,
+   "p05_mask_iou": 0.997284,
+   "p999_abs_diff": 0.0399573,
+   "p99_abs_diff": 0.0146951,
+   "pearson_r": 0.999976
+  },
+  "fp32": {
+   "fold_cal_mask_iou": 0.99431,
+   "max_abs_diff": 0.238729,
+   "mean_abs_diff": 0.00357984,
+   "p05_mask_iou": 0.995406,
+   "p999_abs_diff": 0.0615575,
+   "p99_abs_diff": 0.0229779,
+   "pearson_r": 0.999966
+  }
+ },
+ "pearson_bound": {
+  "corrected_text": "r >= 0.999966",
+  "min_over_modes": 0.999966,
+  "note": "the Round-1 bound holds for bf16 (0.999976) but not for fp32 (0.999966)",
+  "r1_text": "Pearson r >= 0.99997"
+ },
+ "schema_version": "dec41f_f1_parity_addendum/v1_r2",
+ "self_envelope": {
+  "bounds_bf16": true,
+  "bounds_fp32": false,
+  "fp32_vs_bf16_on_this_gpu_max_abs_diff": 0.235854,
+  "statement": "the local fp32-vs-bf16 envelope 0.235854 bounds the bf16 residual 0.207482 only, NOT the fp32 residual 0.238729"
+ },
+ "stage": "F1 parity addendum (R2)"
+}

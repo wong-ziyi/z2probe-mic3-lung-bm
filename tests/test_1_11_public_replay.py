@@ -17,8 +17,10 @@ REPO = Path(__file__).resolve().parents[1]
 RESULTS = REPO / 'bench' / 'results'
 RELEASE_DIRS = ('2026-12-15-1-11-rd-m0', '2026-12-15-1-11-rd-m1', '2026-12-15-1-11-rd-m2',
                 '2026-12-16-1-11-rd-m2b-dec41a', '2026-12-16-1-11-rd-m3-sbfsem', '2026-12-16-1-11-rd-m4-morph',
-                '2026-12-16-1-11-rd-m4d-bio-morph')
-N_CHECKS = 19
+                '2026-12-16-1-11-rd-m4d-bio-morph', '2026-12-17-1-11-dec41f-emdino-v2',
+                '2026-12-17-1-11-dec41g-discrepancy', '2026-12-17-1-11-m1-closeout-receipts',
+                '2026-12-18-1-11-m1-density-physics-receipts')
+N_CHECKS = 32                     # 19 v1.0 + 5 DEC-41f + 4 DEC-41g + 2 DEC-41h + 2 DEC-41i M1 receipt checks
 
 
 def _run(args, **kw):
@@ -618,3 +620,318 @@ def test_dec41e_exported_receipts_and_zero_torch_imports(tmp_path):
         assert record['claim_ceiling'].startswith('DEC-39') and 'apparent 2D width' in record['claim_ceiling']
     lines = (out / 'sites.csv').read_text(encoding='utf-8').splitlines()
     assert len(lines) == m['sites']['n_sites'] + 1 > 1 and lines[0].split(',') == m['sites']['csv_columns']
+
+
+DEC41F = '2026-12-17-1-11-dec41f-emdino-v2'
+DEC41F_CHECKS = ('artifact/dec41f_sidecars', 'artifact/dec41f_freeze_parity', 'artifact/dec41f_f1_custody_parity',
+                 'artifact/dec41f_f2_atlas', 'artifact/dec41f_f3_patterns')
+DEC41F_BLOCKED = ('torch', 'transformers', 'omniem', 'monai', 'timm')
+
+
+def test_dec41f_replay_fails_closed_on_missing_or_corrupt_receipt(tmp_path):
+    """DEC-41f receipts are never skipped: deleting or corrupting one fails the replay in strict AND --allow-partial
+    mode (non-zero ``n_failed``, 0 skipped for it), and the restored stripped tree passes again."""
+    res = tmp_path / 'bench' / 'results'
+    for name in RELEASE_DIRS:
+        assert (RESULTS / name).is_dir(), f'bench/results/{name} missing'
+        shutil.copytree(RESULTS / name, res / name)
+    root = ['--root', str(tmp_path)]
+    rc, rep = _replay(*root)
+    assert rc == 0 and rep['all_ok'] is True and rep['n_skipped'] == 0, _failed(rep)
+    assert [c['check'] for c in rep['checks'][-13:-8]] == list(DEC41F_CHECKS)
+
+    target = res / DEC41F / 'summary_f3_patterns_r2.json'      # full CLI, both modes, on a deleted R2 summary
+    data = target.read_bytes()
+    target.unlink()
+    try:
+        for mode in ((), ('--allow-partial',)):
+            rc, rep = _replay(*root, *mode)
+            assert rc != 0 and rep['all_ok'] is False and rep['n_failed'] >= 1, (mode, 'missing receipt accepted')
+            failed = dict(_failed(rep))
+            assert 'artifact/dec41f_sidecars' in failed and 'artifact/dec41f_f3_patterns' in failed, (mode, failed)
+            assert not [c for c in rep['checks'] if c['check'] in DEC41F_CHECKS and 'skipped' in c], mode
+    finally:
+        target.write_bytes(data)
+
+    spec = importlib.util.spec_from_file_location('bm_1_11_replay_dec41f', REPO / 'scripts' / 'bm_1_11_replay.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.CHECKS = [c for c in mod.CHECKS if c[0] in DEC41F_CHECKS]
+    for name in ('summary_f3_patterns_r2.json', 'f1_parity_addendum_r2.json', 'NOTES.md', 'NOTES.sha256'):
+        p = res / DEC41F / name
+        data = p.read_bytes()
+        for how in ('delete', 'corrupt'):
+            if how == 'delete':
+                p.unlink()
+            else:
+                p.write_bytes(data + b' ')
+            try:
+                for partial in (False, True):
+                    rep = mod.run(tmp_path, allow_partial=partial)
+                    tag = (name, how, partial)
+                    assert rep['all_ok'] is False and rep['n_failed'] >= 1 and rep['n_skipped'] == 0, tag
+                    assert 'artifact/dec41f_sidecars' in dict(_failed(rep)), (tag, _failed(rep))
+            finally:
+                p.write_bytes(data)
+    for partial in (False, True):
+        rep = mod.run(tmp_path, allow_partial=partial)
+        assert rep['all_ok'] is True and rep['n_failed'] == 0 and rep['n_skipped'] == 0, (partial, _failed(rep))
+
+
+def test_dec41f_zero_heavy_imports_loader_patterns_and_replay():
+    """The MIT EM-DINO loader module, the F3 pattern runner (imported, not run) and the full strict replay make zero
+    torch / transformers / omniem / monai / timm import attempts; the replay passes with 0 skipped in under 5 s."""
+    code = textwrap.dedent('''
+        import importlib
+        import importlib.util
+        import json
+        import sys
+
+        BLOCKED = tuple(sys.argv[2].split(','))
+        ATTEMPTS = []
+
+        class _Blocker:
+            def find_spec(self, fullname, path=None, target=None):
+                if fullname.split('.')[0] in BLOCKED:
+                    ATTEMPTS.append(fullname)
+                    raise ImportError(f'blocked import attempt: {fullname}')
+                return None
+
+        sys.meta_path.insert(0, _Blocker())
+        repo = sys.argv[1]
+        sys.path.insert(0, repo + '/src')
+        preloaded = sorted(m for m in sys.modules if m.split('.')[0] in BLOCKED)
+        loader = importlib.import_module('mic_agent.bm_1_11.emdino_mit_loader')
+        mods = {'emdino_mit_loader': loader}
+        for name, rel in (('bm_1_11_biomedical_patterns', '/scripts/bm_1_11_biomedical_patterns.py'),
+                          ('bm_1_11_replay', '/scripts/bm_1_11_replay.py')):
+            spec = importlib.util.spec_from_file_location(name + '_under_test', repo + rel)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            mods[name] = mod
+        bound = sorted(f'{n}.{b}' for n, m in mods.items() for b in BLOCKED if b in vars(m))
+        rep = mods['bm_1_11_replay'].run()
+        loaded = sorted(m for m in sys.modules if m.split('.')[0] in BLOCKED)
+        print(json.dumps({'attempts': ATTEMPTS, 'preloaded': preloaded, 'bound': bound, 'loaded': loaded,
+                          'rep': rep}, default=str))
+    ''')
+    proc = _run(['-c', code, str(REPO), ','.join(DEC41F_BLOCKED)])
+    assert proc.returncode == 0, proc.stderr or proc.stdout
+    out = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert out['attempts'] == [] and out['preloaded'] == [] and out['bound'] == [] and out['loaded'] == [], out
+    rep = out['rep']
+    assert rep['all_ok'] is True and rep['n_failed'] == 0, _failed(rep)
+    assert rep['n_skipped'] == 0 and rep['n_passed'] == rep['n_checks'] == N_CHECKS
+    assert rep['seconds_total'] < 5.0, rep['seconds_total']
+    assert {c['check'] for c in rep['checks']} >= set(DEC41F_CHECKS)
+
+
+DEC41G = '2026-12-17-1-11-dec41g-discrepancy'
+DEC41G_CHECKS = ('artifact/dec41g_sidecars', 'artifact/dec41g_freeze_r1_preservation', 'artifact/dec41g_custody',
+                 'artifact/dec41g_statistics')
+DEC41G_BLOCKED = ('torch', 'transformers', 'omniem', 'monai', 'timm', 'PIL', 'matplotlib')
+
+
+def test_dec41g_replay_fails_closed_on_missing_or_corrupt_receipt(tmp_path):
+    """DEC-41g receipts are never skipped: deleting or corrupting the R2 summary / ledger, NOTES.md or the protocol
+    freeze in a stripped tree fails the replay in strict AND --allow-partial mode (non-zero ``n_failed``, 0 skipped),
+    a semantic tamper (a p-value key planted in the descriptive SBF-SEM block) fails even with a re-signed sidecar, and
+    the restored tree passes again."""
+    res = tmp_path / 'bench' / 'results'
+    for name in RELEASE_DIRS:
+        assert (RESULTS / name).is_dir(), f'bench/results/{name} missing'
+        shutil.copytree(RESULTS / name, res / name)
+    root = ['--root', str(tmp_path)]
+    rc, rep = _replay(*root)
+    assert rc == 0 and rep['all_ok'] is True and rep['n_skipped'] == 0, _failed(rep)
+    assert rep['n_checks'] == N_CHECKS and [c['check'] for c in rep['checks'][-8:-4]] == list(DEC41G_CHECKS)
+
+    target = res / DEC41G / 'summary_dec41g_r2.json'           # full CLI, both modes, on a deleted R2 summary
+    data = target.read_bytes()
+    target.unlink()
+    try:
+        for mode in ((), ('--allow-partial',)):
+            rc, rep = _replay(*root, *mode)
+            assert rc != 0 and rep['all_ok'] is False and rep['n_failed'] >= 1, (mode, 'missing receipt accepted')
+            assert rep['n_skipped'] == 0, (mode, [c for c in rep['checks'] if 'skipped' in c])
+            failed = dict(_failed(rep))
+            assert set(DEC41G_CHECKS) <= set(failed), (mode, failed)
+    finally:
+        target.write_bytes(data)
+
+    spec = importlib.util.spec_from_file_location('bm_1_11_replay_dec41g', REPO / 'scripts' / 'bm_1_11_replay.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.CHECKS = [c for c in mod.CHECKS if c[0] in DEC41G_CHECKS]
+    for name in ('summary_dec41g_r2.json', 'read_ledger_dec41g_r2.json', 'NOTES.md', 'NOTES.sha256',
+                 'protocol_freeze_dec41g.json', 'summary_dec41g.json', 'read_ledger_dec41g.json'):
+        p = res / DEC41G / name
+        data = p.read_bytes()
+        for how in ('delete', 'corrupt'):
+            if how == 'delete':
+                p.unlink()
+            else:
+                p.write_bytes(data + b' ')
+            try:
+                for partial in (False, True):
+                    rep = mod.run(tmp_path, allow_partial=partial)
+                    tag = (name, how, partial)
+                    assert rep['all_ok'] is False and rep['n_failed'] >= 1 and rep['n_skipped'] == 0, tag
+                    assert 'artifact/dec41g_sidecars' in dict(_failed(rep)), (tag, _failed(rep))
+            finally:
+                p.write_bytes(data)
+
+    # semantic tamper with a matching re-signed sidecar: only the content checks can catch it
+    js, sc = res / DEC41G / 'summary_dec41g_r2.json', res / DEC41G / 'summary_dec41g_r2.sha256'
+    js_bytes, sc_bytes = js.read_bytes(), sc.read_bytes()
+    for label, mutate, check in (
+            ('sbfsem_p_value', lambda d: d['sbfsem_0031']['block'].update(primary_p=0.5), 'artifact/dec41g_statistics'),
+            ('n_frames_eligible', lambda d: d['tem']['families']['A'].update(n_frames_eligible=8),
+             'artifact/dec41g_statistics'),
+            ('holm_drift', lambda d: d['tem']['families']['B']['primary_features']['tau_densa_nm'].update(holm_p=0.01),
+             'artifact/dec41g_freeze_r1_preservation'),
+            ('reserved_read', lambda d: d['custody'].update(n_reserved_frames_read=1), 'artifact/dec41g_custody')):
+        doc = json.loads(js_bytes)
+        mutate(doc)
+        new = json.dumps(doc).encode('utf-8')
+        js.write_bytes(new)
+        sc.write_text(f'{hashlib.sha256(new).hexdigest()}  summary_dec41g_r2.json\n', encoding='utf-8')
+        try:
+            for partial in (False, True):
+                rep = mod.run(tmp_path, allow_partial=partial)
+                tag = (label, partial)
+                assert rep['all_ok'] is False and rep['n_skipped'] == 0, tag
+                assert check in dict(_failed(rep)), (tag, _failed(rep))
+        finally:
+            js.write_bytes(js_bytes)
+            sc.write_bytes(sc_bytes)
+    for partial in (False, True):
+        rep = mod.run(tmp_path, allow_partial=partial)
+        assert rep['all_ok'] is True and rep['n_failed'] == 0 and rep['n_skipped'] == 0, (partial, _failed(rep))
+
+
+def test_dec41g_zero_heavy_imports_runner_and_replay():
+    """Importing the DEC-41g runner ``scripts/bm_1_11_human_ai_discrepancy.py`` (and running its ``--help``) plus the
+    full strict replay make zero torch / transformers / omniem / monai / timm / PIL / matplotlib import attempts."""
+    code = textwrap.dedent('''
+        import contextlib
+        import importlib.util
+        import io
+        import json
+        import sys
+
+        BLOCKED = tuple(sys.argv[2].split(','))
+        ATTEMPTS = []
+
+        class _Blocker:
+            def find_spec(self, fullname, path=None, target=None):
+                if fullname.split('.')[0] in BLOCKED:
+                    ATTEMPTS.append(fullname)
+                    raise ImportError(f'blocked import attempt: {fullname}')
+                return None
+
+        sys.meta_path.insert(0, _Blocker())
+        repo = sys.argv[1]
+        sys.path.insert(0, repo + '/src')
+        preloaded = sorted(m for m in sys.modules if m.split('.')[0] in BLOCKED)
+        mods = {}
+        for name, rel in (('bm_1_11_human_ai_discrepancy', '/scripts/bm_1_11_human_ai_discrepancy.py'),
+                          ('bm_1_11_replay', '/scripts/bm_1_11_replay.py')):
+            spec = importlib.util.spec_from_file_location(name + '_under_test', repo + rel)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            mods[name] = mod
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                mods['bm_1_11_human_ai_discrepancy'].main(['--help'])
+            help_exit = 'no SystemExit raised'
+        except SystemExit as exc:
+            help_exit = exc.code
+        bound = sorted(f'{n}.{b}' for n, m in mods.items() for b in BLOCKED if b in vars(m))
+        rep = mods['bm_1_11_replay'].run()
+        loaded = sorted(m for m in sys.modules if m.split('.')[0] in BLOCKED)
+        print(json.dumps({'attempts': ATTEMPTS, 'preloaded': preloaded, 'bound': bound, 'loaded': loaded,
+                          'help_exit': help_exit, 'help_has_usage': 'usage:' in buf.getvalue(), 'rep': rep},
+                         default=str))
+    ''')
+    proc = _run(['-c', code, str(REPO), ','.join(DEC41G_BLOCKED)])
+    assert proc.returncode == 0, proc.stderr or proc.stdout
+    out = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert out['attempts'] == [] and out['preloaded'] == [] and out['bound'] == [] and out['loaded'] == [], out
+    assert out['help_exit'] == 0 and out['help_has_usage'] is True, out['help_exit']
+    rep = out['rep']
+    assert rep['all_ok'] is True and rep['n_failed'] == 0, _failed(rep)
+    assert rep['n_skipped'] == 0 and rep['n_passed'] == rep['n_checks'] == N_CHECKS
+    assert rep['seconds_total'] < 5.0, rep['seconds_total']
+    assert {c['check'] for c in rep['checks']} >= set(DEC41G_CHECKS)
+
+
+M1_CLOSEOUT = '2026-12-17-1-11-m1-closeout-receipts'
+M1_CLOSEOUT_CHECKS = ('artifact/m1_closeout_sha256_and_firewall', 'artifact/m1_closeout_key_metrics')
+M1_DENSITY_PHYSICS = '2026-12-18-1-11-m1-density-physics-receipts'
+M1_DENSITY_PHYSICS_CHECKS = ('artifact/m1_density_physics_sha256_and_firewall',
+                             'artifact/m1_density_physics_key_metrics')
+
+
+def _assert_m1_receipts_fail_closed(tmp_path: Path, subdir: str, tail_slice: slice,
+                                    checks: tuple[str, ...], rel_paths: tuple[str, ...],
+                                    tag_prefix: str) -> None:
+    """Verify deleting, appending whitespace to, or hex-tampering SHA256SUMS receipts fails strict and --allow-partial."""
+    res = tmp_path / 'bench' / 'results'
+    for name in RELEASE_DIRS:
+        assert (RESULTS / name).is_dir(), f'bench/results/{name} missing'
+        shutil.copytree(RESULTS / name, res / name)
+    rc, rep = _replay('--root', str(tmp_path))
+    assert rc == 0 and rep['all_ok'] is True and rep['n_skipped'] == 0, _failed(rep)
+    assert rep['n_checks'] == N_CHECKS and [c['check'] for c in rep['checks'][tail_slice]] == list(checks)
+
+    spec = importlib.util.spec_from_file_location(f'bm_1_11_replay_{tag_prefix}', REPO / 'scripts' / 'bm_1_11_replay.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.CHECKS = [c for c in mod.CHECKS if c[0] in checks]
+    for rel in rel_paths:
+        p = res / subdir / rel
+        data = p.read_bytes()
+        modes = ('delete', 'corrupt', 'tamper_hex') if rel == 'SHA256SUMS.txt' else ('delete', 'corrupt')
+        for how in modes:
+            if how == 'delete':
+                p.unlink()
+            elif how == 'corrupt':
+                p.write_bytes(data + b' ')
+            else:
+                p.write_bytes((b'0' if data[:1] != b'0' else b'1') + data[1:])
+            try:
+                for partial in (False, True):
+                    rep = mod.run(tmp_path, allow_partial=partial)
+                    tag = (rel, how, partial)
+                    assert rep['all_ok'] is False and rep['n_failed'] >= 1 and rep['n_skipped'] == 0, tag
+            finally:
+                p.write_bytes(data)
+    for partial in (False, True):
+        rep = mod.run(tmp_path, allow_partial=partial)
+        assert rep['all_ok'] is True and rep['n_failed'] == 0 and rep['n_skipped'] == 0, (partial, _failed(rep))
+
+
+def test_m1_closeout_replay_fails_closed_on_missing_or_corrupt_receipt(tmp_path):
+    """DEC-41h mirrored Member #1 receipts are never skipped: deleting or corrupting SHA256SUMS, JSON/CSV receipts, or
+    firewall ledgers fails strict AND --allow-partial replay (``all_ok is False``, ``n_skipped == 0``)."""
+    _assert_m1_receipts_fail_closed(
+        tmp_path, M1_CLOSEOUT, slice(-4, -2), M1_CLOSEOUT_CHECKS,
+        ('SHA256SUMS.txt', 'dual_model_robustness/dual_model_cluster_summary.json',
+         'cavity_bracketed_proto/cavity_bracketed_summary.json',
+         'gap_pattern_discovery/tem28_pattern_stats.json', 'dual_model_robustness/firewall_audit.json'),
+        'm1c',
+    )
+
+
+def test_m1_density_physics_replay_fails_closed_on_missing_or_corrupt_receipt(tmp_path):
+    """DEC-41i mirrored density-physics / SAM2 cycle receipts are never skipped: deleting, corrupting, or hex-tampering
+    fails strict AND --allow-partial replay (``all_ok is False``, ``n_skipped == 0``)."""
+    _assert_m1_receipts_fail_closed(
+        tmp_path, M1_DENSITY_PHYSICS, slice(-2, None), M1_DENSITY_PHYSICS_CHECKS,
+        ('SHA256SUMS.txt', 'density_geometry/firewall_audit.json', 'density_geometry/density_agreement.csv',
+         'bm_followup/gaussian_phantom.csv', 'bm_followup/emdino_lora_a1_cnull_summary.csv',
+         'bm_followup/sam2_cycle_metrics.csv'),
+        'm1dp',
+    )

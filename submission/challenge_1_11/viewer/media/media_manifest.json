@@ -1,0 +1,338 @@
+{
+ "files": {
+  "gal_sbf": {
+   "bytes": 195384,
+   "height": 426,
+   "path": "media/gal_sbf.webp",
+   "sha256": "93a62cd4ed8fa369debe42e580cb7fc873164e43cb4287e673cc9935f041f874",
+   "source": "assets/dec41g_sbfsem_gallery.png",
+   "source_sha256": "f8221736ee49facb83fd75681d8c0928c8917875896f67747d4207e26b794506",
+   "width": 1578
+  },
+  "gal_tem": {
+   "bytes": 212458,
+   "height": 828,
+   "path": "media/gal_tem.webp",
+   "sha256": "85ac334a3a5f1ef6276cad165a8d0eb6f5748677e8afa6b94debdb09cb441e66",
+   "source": "assets/dec41g_tem_gallery.png",
+   "source_sha256": "68d51e31ec8527fba6e8ae0319fa53eeb53fe00d174214cd7ad0ac0513f4e231",
+   "width": 1578
+  },
+  "re_xz_50": {
+   "bytes": 31252,
+   "height": 280,
+   "path": "media/re_xz_50.webp",
+   "sha256": "562a4a272ef3954931c869c033b56a0ddfc17b42a8d1d791e42d7eab07cad76e",
+   "source": "assets/sbfsem_xz_reslice_50nm.png",
+   "source_sha256": "6a14db3a91b125be2cb7587e47fc3f9bb9e6928755ef16b65b48c862bdfc7a67",
+   "width": 1108
+  },
+  "re_xz_70": {
+   "bytes": 22230,
+   "height": 360,
+   "path": "media/re_xz_70.webp",
+   "sha256": "130e5f3b827cf4febdaf8af8251894fc56e502f06c74d6b2f2f929753df30e0f",
+   "source": "assets/sbfsem_xz_reslice_70nm.png",
+   "source_sha256": "b84b593566f27a2dfe7ef4cae3caf5c1cbf4f2bd484660d1f495317772404dc5",
+   "width": 1108
+  },
+  "re_yz_50": {
+   "bytes": 29932,
+   "height": 280,
+   "path": "media/re_yz_50.webp",
+   "sha256": "7c779c46def84d573e93b6a894a38a9faf7eb4ec036b786074e8af9ba8a78574",
+   "source": "assets/sbfsem_yz_reslice_50nm.png",
+   "source_sha256": "94c86e6e856f331ef1090e11c013938a42568805bb5ab7ee84a58a867d583266",
+   "width": 1108
+  },
+  "re_yz_70": {
+   "bytes": 21864,
+   "height": 360,
+   "path": "media/re_yz_70.webp",
+   "sha256": "3dd51c0ff0216d546626a6b9dcf8d7e145643e3d80bf8d89cb198a40ce76a55e",
+   "source": "assets/sbfsem_yz_reslice_70nm.png",
+   "source_sha256": "a5f928fac8e709ec22f3a3edcb14fcec1da85cacce4d4bd0b78a93893f2416fb",
+   "width": 1108
+  },
+  "sbf_raw_0025": {
+   "bytes": 103290,
+   "height": 512,
+   "path": "media/sbf_raw_0025.webp",
+   "sha256": "1dd000d12aa7cfebfd4e9e018d6c51d3208c7d48ea6ce97c0fc1473365bc38b3",
+   "source": "assets/sbfsem_z0_0025_raw.png",
+   "source_sha256": "89e8c69bd7aa103ceb12a1c6f4f0e85e91e3ab6c4382394162c77babecad272f",
+   "width": 512
+  },
+  "sbf_raw_0026": {
+   "bytes": 112272,
+   "height": 512,
+   "path": "media/sbf_raw_0026.webp",
+   "sha256": "f8bff5a49f49299804707fdfc4207f6e786eed2ffd818c442b91a4eae9c4d76c",
+   "source": "assets/sbfsem_z1_0026_raw.png",
+   "source_sha256": "2464865560bf897750229858f72df6a400fcbc97638f9a3b855224837b6ce216",
+   "width": 512
+  },
+  "sbf_raw_0027": {
+   "bytes": 85252,
+   "height": 512,
+   "path": "media/sbf_raw_0027.webp",
+   "sha256": "9e241120121698ea005d5c4e4c5771e9ddbb86d0a9b49639903e90451f8dc62f",
+   "source": "assets/sbfsem_z2_0027_raw.png",
+   "source_sha256": "0ac566f5984f2e8c660944bc13dd25f0c8a7e13d7ba414b3a5f245cfbb67d809",
+   "width": 512
+  },
+  "sbf_raw_0028": {
+   "bytes": 92092,
+   "height": 512,
+   "path": "media/sbf_raw_0028.webp",
+   "sha256": "6c79934f9d24c680aba2d48c547b2095167cb18c82f4bea163032d8adf64b8b5",
+   "source": "assets/sbfsem_z3_0028_raw.png",
+   "source_sha256": "4951190ba1a1fba3789b42a4bd21f66ac95fd50db26ca9393cebc4dda709a9be",
+   "width": 512
+  },
+  "sbf_raw_0029": {
+   "bytes": 99842,
+   "height": 512,
+   "path": "media/sbf_raw_0029.webp",
+   "sha256": "6ec1eb278fe443dd6b26d86f0e7fdeafd995e66f2c35e645b36ffb2b29578323",
+   "source": "assets/sbfsem_z4_0029_raw.png",
+   "source_sha256": "4cd0f403e9a60fda032c38e637c65ab7797d41d3ce103d348d1b9438c4e96012",
+   "width": 512
+  },
+  "sbf_raw_0030": {
+   "bytes": 99962,
+   "height": 512,
+   "path": "media/sbf_raw_0030.webp",
+   "sha256": "d26c81de17aabad18af97373602e80db3f689b9e96d0946976dd67eb83f60534",
+   "source": "assets/sbfsem_z5_0030_raw.png",
+   "source_sha256": "de036d155d5c60c2fbceb78af3a8f86a14da223df70ec6f88edf00ba06f0c249",
+   "width": 512
+  },
+  "sbf_raw_0031": {
+   "bytes": 117004,
+   "height": 512,
+   "path": "media/sbf_raw_0031.webp",
+   "sha256": "901d0a13156aa66467f1f52d0e319aa62a12bfdeb1387ccea456968f5fe259da",
+   "source": "assets/sbfsem_z6_0031_raw.png",
+   "source_sha256": "046456c5f95702360992de6b976c6c49e14d21304325a1c632864a8fbf607e92",
+   "width": 512
+  },
+  "tem_26_A1": {
+   "bytes": 44234,
+   "height": 640,
+   "path": "media/tem_26_A1.webp",
+   "sha256": "204fd7c4f513ee1f6649d2edc93d33b7a60d63918293e8fe6e7e1eeb26a5efd5",
+   "source": "assets/tem_26_A1.png",
+   "source_sha256": "c5adeaa986fdb5809f7565c988fde0b628f1e666b9327976186f9025c80b512d",
+   "width": 640
+  },
+  "tem_26_C2": {
+   "bytes": 77650,
+   "height": 640,
+   "path": "media/tem_26_C2.webp",
+   "sha256": "969f4290fe3692d21f653415358488d175702d6b98032c897b63154ede5dd420",
+   "source": "assets/tem_26_C2_fold_cal.png",
+   "source_sha256": "1e206a0fedfd2e550ab936e18c99a18978d65cdc9748a4d51b7414397f109b73",
+   "width": 640
+  },
+  "tem_26_C3": {
+   "bytes": 77428,
+   "height": 640,
+   "path": "media/tem_26_C3.webp",
+   "sha256": "62b9809ad1f2bfce9d3fa386716ca7bd75b26231e757c7dd87d0d16a9e74dd11",
+   "source": "assets/tem_26_C3_fold_cal.png",
+   "source_sha256": "6d491bb97485e482869f93e62f258bebb5451eb1af436a620fa6aac17da5a244",
+   "width": 640
+  },
+  "tem_26_gap_C2": {
+   "bytes": 52148,
+   "height": 512,
+   "path": "media/tem_26_gap_C2.webp",
+   "sha256": "8ae94836a9d013bdcd032c8da92dedc32ed367894bab0d63a2ac87b4b7118346",
+   "source": "assets/tem_26_gap_C2_post.png",
+   "source_sha256": "425269fa5d3653d01d3a29e886b75cedf0bec5e488988c4c8967cffcd76ce0a7",
+   "width": 512
+  },
+  "tem_26_gap_C3": {
+   "bytes": 51956,
+   "height": 512,
+   "path": "media/tem_26_gap_C3.webp",
+   "sha256": "913df8b523a227fd66434d30b3f0f653e9015837735f66c99b51d617cdce3e1f",
+   "source": "assets/tem_26_gap_C3_post.png",
+   "source_sha256": "03a3a7c0db71e3809f3a5c006dc13890bbd4d0dc1e9fd49a7928ff5f305d6e42",
+   "width": 512
+  },
+  "tem_26_gap_post": {
+   "bytes": 47222,
+   "height": 512,
+   "path": "media/tem_26_gap_post.webp",
+   "sha256": "828a65305c6cf88c11d8d14de7099145328675e18aade76727960641c8e41461",
+   "source": "assets/tem_26_gap_post_img.png",
+   "source_sha256": "dd829dc3a1bd9dd3b3ca0d7d2697c3277f49b7605db7f2b089e4e621d4f2d1b9",
+   "width": 512
+  },
+  "tem_26_gap_pre": {
+   "bytes": 48152,
+   "height": 512,
+   "path": "media/tem_26_gap_pre.webp",
+   "sha256": "ce97ba342dfd8947e676887a63236986b798dfa6d7bcb605ce6bce0163944929",
+   "source": "assets/tem_26_gap_pre_img.png",
+   "source_sha256": "fc4169c7a52b8fb0fb3e1d272125b74461e564010048ae3106b7817f2e71a3f9",
+   "width": 512
+  },
+  "tem_26_raw": {
+   "bytes": 65904,
+   "height": 640,
+   "path": "media/tem_26_raw.webp",
+   "sha256": "34737760aa9f4033b3bb355fe567f44d03a39dff44ad2352ca8592a6b700714e",
+   "source": "assets/tem_26_raw.png",
+   "source_sha256": "6e17d6186c4bc56ecaa1e28f9412cc13362d2f2b51c916a5fb906d24a1d38460",
+   "width": 640
+  },
+  "tem_39_A1": {
+   "bytes": 41484,
+   "height": 640,
+   "path": "media/tem_39_A1.webp",
+   "sha256": "d6b30a56d82155999b1b7ca863780ed77402836404722edcac325627b1b2cdcb",
+   "source": "assets/tem_39_A1.png",
+   "source_sha256": "00a5b593fb3e242dbdc5dd221cdcf52572198332e8d7257da98c0a4585b0114e",
+   "width": 640
+  },
+  "tem_39_C2": {
+   "bytes": 68140,
+   "height": 640,
+   "path": "media/tem_39_C2.webp",
+   "sha256": "371f673af1317bd78f99bb4fe723322b8819856e7e1701da09c3db8a222c37c0",
+   "source": "assets/tem_39_C2_fold_cal.png",
+   "source_sha256": "fb5036f5d0ec26ef59a34f9c832da661ec9d2e6b97949cdcdeac5e50ba7d6252",
+   "width": 640
+  },
+  "tem_39_C3": {
+   "bytes": 68178,
+   "height": 640,
+   "path": "media/tem_39_C3.webp",
+   "sha256": "2536e5653e3d145ec00a7278a7f36dea8c2471eaad9f578fc0b4f4ba095de176",
+   "source": "assets/tem_39_C3_fold_cal.png",
+   "source_sha256": "e1406314e0e123b1c8aca3cb80ae60dea0b2de74aadd544e094a2db801176356",
+   "width": 640
+  },
+  "tem_39_gap_C2": {
+   "bytes": 45036,
+   "height": 512,
+   "path": "media/tem_39_gap_C2.webp",
+   "sha256": "36d662981ccdd039d850af4b8499dcf4beab400c244143a2c1cd46b608ee43d4",
+   "source": "assets/tem_39_gap_C2_post.png",
+   "source_sha256": "1b346a085be9067fb8d8a7290459bff7dfc86fe068bd95f765b54e4914fe5372",
+   "width": 512
+  },
+  "tem_39_gap_C3": {
+   "bytes": 44454,
+   "height": 512,
+   "path": "media/tem_39_gap_C3.webp",
+   "sha256": "da7085be1ee58154aef7cc293ef4fb284b8ad6daa0138281a720e58d042859e3",
+   "source": "assets/tem_39_gap_C3_post.png",
+   "source_sha256": "77d8186ddd980b8191a74e24a5977e7f0a0a9c02991ec83046eae202d59953f7",
+   "width": 512
+  },
+  "tem_39_gap_post": {
+   "bytes": 39454,
+   "height": 512,
+   "path": "media/tem_39_gap_post.webp",
+   "sha256": "09808e2ad553d16ce6d86a3117ba41aca73ef1bcd82e1d8592ce59960f9964f3",
+   "source": "assets/tem_39_gap_post_img.png",
+   "source_sha256": "001c626bbade93ff62f60efbb0d3a645bd791b22a7ce3f5eaadf955f569971a2",
+   "width": 512
+  },
+  "tem_39_gap_pre": {
+   "bytes": 39348,
+   "height": 512,
+   "path": "media/tem_39_gap_pre.webp",
+   "sha256": "657f68e1432c689f7eee5311e71f23563b12b995e08c31bbc60ea17320be9117",
+   "source": "assets/tem_39_gap_pre_img.png",
+   "source_sha256": "919218e2922bf7755e963ec53edc540a1d05e1a4b65810da26a6132da0d3160b",
+   "width": 512
+  },
+  "tem_39_raw": {
+   "bytes": 55212,
+   "height": 640,
+   "path": "media/tem_39_raw.webp",
+   "sha256": "c374ca9624e12b1e4c76709815ea349062f982e44414395f51a7c8ffae6e3276",
+   "source": "assets/tem_39_raw.png",
+   "source_sha256": "5325e3909958da83fd0ddcfc246266c6768da48a9239278c3c1e2b917ac43b32",
+   "width": 640
+  },
+  "trip_1": {
+   "bytes": 49388,
+   "height": 192,
+   "path": "media/trip_1.webp",
+   "sha256": "997be4c4b7d34c851c848e555beb89a964c88200d6829be51b140f06ea9069ce",
+   "source": "assets/dec41f_opening_01.png",
+   "source_sha256": "3f141822d395f8d6fc47e1f91dc91fe8c1595441714f05ec339e00109a378d8d",
+   "width": 584
+  },
+  "trip_2": {
+   "bytes": 47884,
+   "height": 192,
+   "path": "media/trip_2.webp",
+   "sha256": "ceed9d279787e0c8b16336c56c4a327bd15b631f927461d8967ff192f37bd7a7",
+   "source": "assets/dec41f_opening_02.png",
+   "source_sha256": "034e6da45e962d8eb409fa6b7bbc00cb66d34ccb4bcf610d80b94d80ed063b35",
+   "width": 584
+  },
+  "trip_3": {
+   "bytes": 49034,
+   "height": 192,
+   "path": "media/trip_3.webp",
+   "sha256": "a2bd09334444f4aeac954f80c60402ec166d32e2953ff7c01a5fc63b62427e62",
+   "source": "assets/dec41f_opening_03.png",
+   "source_sha256": "9d4d7a82697b1d4fed3fdd26c143e6dd74be85d4fa5e410d6895a7b3ba25ce5e",
+   "width": 584
+  },
+  "trip_4": {
+   "bytes": 47962,
+   "height": 192,
+   "path": "media/trip_4.webp",
+   "sha256": "1af4a2af79ba417b541c070767e7a782936fc67f3672c86ec48f23648a0eadbf",
+   "source": "assets/dec41f_opening_04.png",
+   "source_sha256": "1ec60574303cac690ca4fa5017e352e8d58a7d1b6a11203ddadb829b58e9280c",
+   "width": 584
+  },
+  "trip_5": {
+   "bytes": 49020,
+   "height": 192,
+   "path": "media/trip_5.webp",
+   "sha256": "4377f8963d37b889d3775fa058eeaeb7308458b70f9b6b47812e72647f66894c",
+   "source": "assets/dec41f_opening_05.png",
+   "source_sha256": "3b3977f9bec1190aa1066a8689bfb5d42915d66125ae781e15b57b12ab80894c",
+   "width": 584
+  },
+  "trip_6": {
+   "bytes": 48488,
+   "height": 192,
+   "path": "media/trip_6.webp",
+   "sha256": "0db611612aa8cb77d9add70d4391a388c2b434babafca73c332843c0d9f4885d",
+   "source": "assets/dec41f_opening_06.png",
+   "source_sha256": "bfa1e0205e583c401fbaec5f8f12c3ab5fbf268d70ee3558dd158a4b2fc349e8",
+   "width": 584
+  },
+  "trip_7": {
+   "bytes": 49886,
+   "height": 192,
+   "path": "media/trip_7.webp",
+   "sha256": "d23f14cf6009b5fa0f1f22d6363c3ef8912bd5ec97d2a1b857a3cd4f34e2adbe",
+   "source": "assets/dec41f_opening_07.png",
+   "source_sha256": "b2b1b750b2e2b7bbb6f059cf2c4e602f1161fbe3ae427d17b42b061a7f0a5ee7",
+   "width": 584
+  },
+  "trip_8": {
+   "bytes": 48792,
+   "height": 192,
+   "path": "media/trip_8.webp",
+   "sha256": "9125ec0055c9020fc96548f87ef34a5c07c72d993cc6fc2f660bdcb7efde6e8a",
+   "source": "assets/dec41f_opening_08.png",
+   "source_sha256": "47513252f0ae90bb05d45650ed9b15dae944519d7b85382cfe1a41196d4585dc",
+   "width": 584
+  }
+ },
+ "note": "Metadata-free WebP re-encodes of viewer/assets PNGs; originals unchanged. Micrographs: Os80_IIb, Charite and HU Berlin via NOMAD, CC BY 4.0."
+}

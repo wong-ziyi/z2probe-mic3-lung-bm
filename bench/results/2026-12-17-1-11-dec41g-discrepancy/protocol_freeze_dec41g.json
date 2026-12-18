@@ -1,0 +1,1296 @@
+{
+ "schema_version": "dec41g_protocol_freeze/v1",
+ "decision_id": "DEC-41g",
+ "parent_decision": "DEC-41f",
+ "date_jst": "2026-12-17",
+ "pre_registration_status": "FROZEN before any DEC-41g analysis (B-2/W-5); no mask, site, stratum, feature or p-value computed at freeze time",
+ "source_brief": "knowledge/strategy_1_11/DEC_41G_HUMAN_AI_DISCREPANCY_ATLAS_BRIEF.md",
+ "authorization": "Member #2, 2026-12-17 17:37 JST, after unanimous CONDITIONAL GO of blind dual-family critiques (gpt-6.3-astra + claude-fable-5-2)",
+ "compute_budget_gpu_h": 0.0,
+ "hard_stop_jst": "2026-12-17 19:45 JST",
+ "abort_rule": "if blocked or over budget at the hard stop, abort cleanly; ship DEC-41f.1 and v1.0.0 unchanged",
+ "evidence_split": "dev only (single specimen Os80_IIb)",
+ "claim_scope": "candidate, hypothesis-generating, single-specimen audit; never held-out, never a generalization claim",
+ "target_framing": "Beyond segmentation, we use human–AI disagreement to quantify basement membrane morphologies systematically underrepresented in manual annotations and expose complementary failure modes of automated recognition (candidate, hypothesis-generating, single-specimen audit).",
+ "firewall": {
+  "reserved_frames": [
+   "Os80_IIb_03",
+   "Os80_IIb_04",
+   "Os80_IIb_09",
+   "Os80_IIb_25",
+   "Os80_IIb_27",
+   "Os80_IIb_30",
+   "Os80_IIb_34",
+   "Os80_IIb_36"
+  ],
+  "reserved_frames_source": "split_1_11_v1.json reserved_prospective_pool.frames",
+  "fold_locked_frames": [
+   "Os80_IIb_19",
+   "Os80_IIb_20",
+   "Os80_IIb_37"
+  ],
+  "fold_locked_frames_source": "split_1_11_v1.json fold_locked_unlabelled",
+  "detection_stress_frame": "Os80_IIb_05",
+  "requirements": {
+   "n_reserved_frames_read": 0,
+   "n_fold_locked_read": 0,
+   "os80_iib_05_read": false,
+   "base_weights_touched": false,
+   "ssd_writes": 0,
+   "training_runs": 0,
+   "inference_runs": 0
+  },
+  "freeze_time_custody_check": {
+   "files_opened": 63,
+   "forbidden_files_opened": 0,
+   "note": "explicit per-frame paths only; no directory glob over any reserved, fold-locked or Os80_IIb_05 file"
+  }
+ },
+ "upstream_sha256": [
+  {
+   "path": "bench/results/2026-12-15-1-11-rd-m0/split_1_11_v1.json",
+   "sha256": "60fdefc23a67c4e15e173d6be2bfd850afaf82b2ef903f4d68ac60eb46c3b182"
+  },
+  {
+   "path": "bench/results/2026-12-16-1-11-rd-m2b-dec41a/summary_m2b.json",
+   "sha256": "39113e27de82579a7a556229b2b163b6fd615e8e4ea2ed27fe92e4001ae071fb"
+  },
+  {
+   "path": "bench/results/2026-12-16-1-11-rd-m3-sbfsem/summary_m3.json",
+   "sha256": "84510187cd6aa64f31c35cb27e956f03ddcc57b81a40f6bd1516b50811424869"
+  },
+  {
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/f1_custody_parity.json",
+   "sha256": "b9c239d48d14aedef825baa37e792623e61836a3740736112fd65b257855d827"
+  },
+  {
+   "path": "bench/results/2026-12-17-1-11-dec41f-emdino-v2/protocol_freeze.json",
+   "sha256": "3ef97d3fa81737be6637660a64983cbaba27a9db0e0130493dd8e5a6a0a01e25"
+  },
+  {
+   "path": "data/challenges_2026/1.11/index/manifest_mic_1_11.csv",
+   "sha256": "c7e91276d016928b10864e6bc87b9e98f0774b945816f6844f40e5bc1547f659"
+  },
+  {
+   "path": "runs/1_11_rd/m2b/eval/C2_dinov2b_lora_nnPU.json",
+   "sha256": "b1e4d6722430ed5ae37b7f5b3ebdea7405cbfa7922baa87f78576150a8942da1"
+  }
+ ],
+ "upstream_sha256_notes": {
+  "runs/1_11_rd/m2b/eval/C2_dinov2b_lora_nnPU.json": "git-ignored; source of the per-seed C2 fold_cal rules whose per-fold mean logit is locked below (same check as bm_1_11_e2_atlas.verify_fold_cal)",
+  "bench/results/2026-12-17-1-11-dec41f-emdino-v2/protocol_freeze.json": "matches its own .sha256 sidecar and the DEC-41f row (3ef97d3f...)",
+  "bench/results/2026-12-17-1-11-dec41f-emdino-v2/f1_custody_parity.json": "matches the DEC-41f.1 row (b9c239d4...)"
+ },
+ "tem_inputs": {
+  "n_frames": 8,
+  "folds": {
+   "F0": {
+    "val": [
+     "Os80_IIb_17",
+     "Os80_IIb_39"
+    ],
+    "overlap_neighbors": []
+   },
+   "F1": {
+    "val": [
+     "Os80_IIb_26",
+     "Os80_IIb_11"
+    ],
+    "overlap_neighbors": [
+     "Os80_IIb_19",
+     "Os80_IIb_20"
+    ]
+   },
+   "F2": {
+    "val": [
+     "Os80_IIb_44",
+     "Os80_IIb_28"
+    ],
+    "overlap_neighbors": []
+   },
+   "F3": {
+    "val": [
+     "Os80_IIb_46",
+     "Os80_IIb_38"
+    ],
+    "overlap_neighbors": [
+     "Os80_IIb_37"
+    ]
+   }
+  },
+  "tiers_nm_per_px": {
+   "high_mag": 3.37705,
+   "low_mag": 5.510343
+  },
+  "tiers_note": "split_1_11_v1.json lists 5.51034; the manifest pixel_size_nm 5.510343 is used for all physical units",
+  "frames": [
+   {
+    "frame_id": "Os80_IIb_17",
+    "fold": "F0",
+    "px_nm_manifest": 3.37705,
+    "manifest_image_sha256_match": true,
+    "image": {
+     "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_17.png",
+     "sha256": "bc15987adfcc7808f3ca826e8d615a21629495284977a18bc1d68fcf16047401",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8"
+    },
+    "human_mask": {
+     "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_17_mask.png",
+     "sha256": "4d1e9f0cc8ded472ee4442baf566c3df98422d2cff2e9fa17aae3df827f4c7a8",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8",
+     "unique": [
+      0,
+      1
+     ],
+     "n_raw_brush_px": 45318,
+     "n_eroded_rim_255_px": 24850
+    },
+    "dinov2_base_c2_oof": {
+     "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_17.npz",
+     "sha256": "dac46e980a2cda87ff5df57e4aa3dcc5b36d485a3cff450b03cb1b05670636bf",
+     "arrays": {
+      "logit_s42": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s137": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s2026": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      }
+     }
+    },
+    "emdino_oof_rel_subpaths": [
+     "emdino_lora_a1_cnull/F0_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_17_logit.npy",
+     "emdino_lora_a1_cnull/F0_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_17_logit.npy",
+     "emdino_lora_a1_cnull/F0_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_17_logit.npy"
+    ]
+   },
+   {
+    "frame_id": "Os80_IIb_39",
+    "fold": "F0",
+    "px_nm_manifest": 5.510343,
+    "manifest_image_sha256_match": true,
+    "image": {
+     "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_39.png",
+     "sha256": "22b9a70885adfb63dac588d90f67b76cc5333b29028b291be1c8597d90d772b4",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8"
+    },
+    "human_mask": {
+     "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_39_mask.png",
+     "sha256": "8582bfce03885d510a4ac096398e3ae223f9970cf6162fbbc69408a9d25b225d",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8",
+     "unique": [
+      0,
+      1
+     ],
+     "n_raw_brush_px": 55943,
+     "n_eroded_rim_255_px": 18616
+    },
+    "dinov2_base_c2_oof": {
+     "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_39.npz",
+     "sha256": "7f9e273094cb8d1999630c3c829ee61d06db522e6859971474d090674ffcb055",
+     "arrays": {
+      "logit_s42": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s137": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s2026": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      }
+     }
+    },
+    "emdino_oof_rel_subpaths": [
+     "emdino_lora_a1_cnull/F0_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_39_logit.npy",
+     "emdino_lora_a1_cnull/F0_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_39_logit.npy",
+     "emdino_lora_a1_cnull/F0_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_39_logit.npy"
+    ]
+   },
+   {
+    "frame_id": "Os80_IIb_26",
+    "fold": "F1",
+    "px_nm_manifest": 3.37705,
+    "manifest_image_sha256_match": true,
+    "image": {
+     "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_26.png",
+     "sha256": "732d72cbd0cb28011500af3a78cbb98f358b93ffe9853b318b7c902aa6738143",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8"
+    },
+    "human_mask": {
+     "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_26_mask.png",
+     "sha256": "30b6a6098d74c4b0760f7019d7d49abef7985516206bea0309901c89a685b296",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8",
+     "unique": [
+      0,
+      1
+     ],
+     "n_raw_brush_px": 136871,
+     "n_eroded_rim_255_px": 41782
+    },
+    "dinov2_base_c2_oof": {
+     "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_26.npz",
+     "sha256": "4185f63420441d07fe9c81373212335b7c7b15f1d5e7ff86be9e2ba7d2df8970",
+     "arrays": {
+      "logit_s42": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s137": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s2026": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      }
+     }
+    },
+    "emdino_oof_rel_subpaths": [
+     "emdino_lora_a1_cnull/F1_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_26_logit.npy",
+     "emdino_lora_a1_cnull/F1_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_26_logit.npy",
+     "emdino_lora_a1_cnull/F1_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_26_logit.npy"
+    ]
+   },
+   {
+    "frame_id": "Os80_IIb_11",
+    "fold": "F1",
+    "px_nm_manifest": 5.510343,
+    "manifest_image_sha256_match": true,
+    "image": {
+     "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_11.png",
+     "sha256": "bbec739a28cd1ca29ca3273f2a00674ebdcb204311f1781e90fa5ab26d93a325",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8"
+    },
+    "human_mask": {
+     "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_11_mask.png",
+     "sha256": "2996f70fb2d0d206f4eaf3c7a0199514a04e07951a811724b373532c11ed9a94",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8",
+     "unique": [
+      0,
+      1
+     ],
+     "n_raw_brush_px": 63571,
+     "n_eroded_rim_255_px": 20850
+    },
+    "dinov2_base_c2_oof": {
+     "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_11.npz",
+     "sha256": "d31cea25b9056bbdd28e204fd04d98bc24729c4cfb156a0511d7aeaa9db0d936",
+     "arrays": {
+      "logit_s42": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s137": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s2026": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      }
+     }
+    },
+    "emdino_oof_rel_subpaths": [
+     "emdino_lora_a1_cnull/F1_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_11_logit.npy",
+     "emdino_lora_a1_cnull/F1_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_11_logit.npy",
+     "emdino_lora_a1_cnull/F1_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_11_logit.npy"
+    ]
+   },
+   {
+    "frame_id": "Os80_IIb_44",
+    "fold": "F2",
+    "px_nm_manifest": 3.37705,
+    "manifest_image_sha256_match": true,
+    "image": {
+     "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_44.png",
+     "sha256": "e33123e538b9751087d8e1e915036ac61733bd610280b1201faa2db1c58c9501",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8"
+    },
+    "human_mask": {
+     "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_44_mask.png",
+     "sha256": "078a737c5daf9fb5388c621bcf26b60af72d60f9e84f38aed43a0aa45ecccb64",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8",
+     "unique": [
+      0,
+      1
+     ],
+     "n_raw_brush_px": 174224,
+     "n_eroded_rim_255_px": 47187
+    },
+    "dinov2_base_c2_oof": {
+     "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_44.npz",
+     "sha256": "183bb2f3e42f5829f531bf3bdfb66e0cac38454d29b667383720ebfbcb3b9763",
+     "arrays": {
+      "logit_s42": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s137": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s2026": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      }
+     }
+    },
+    "emdino_oof_rel_subpaths": [
+     "emdino_lora_a1_cnull/F2_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_44_logit.npy",
+     "emdino_lora_a1_cnull/F2_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_44_logit.npy",
+     "emdino_lora_a1_cnull/F2_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_44_logit.npy"
+    ]
+   },
+   {
+    "frame_id": "Os80_IIb_28",
+    "fold": "F2",
+    "px_nm_manifest": 5.510343,
+    "manifest_image_sha256_match": true,
+    "image": {
+     "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_28.png",
+     "sha256": "d71afac0c7198100f3261c7a38bdd45f3c464f54f0ac71e9afee34f3a8bc1752",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8"
+    },
+    "human_mask": {
+     "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_28_mask.png",
+     "sha256": "74c364bad1cbfcdbe37fa229d100e68f3633b0ae5e16f93a8caa72a57e5813ff",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8",
+     "unique": [
+      0,
+      1
+     ],
+     "n_raw_brush_px": 168338,
+     "n_eroded_rim_255_px": 23735
+    },
+    "dinov2_base_c2_oof": {
+     "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_28.npz",
+     "sha256": "40e4e5cd6eae3978e70627f4523c06400a0310b286df8fea12b2c4d65de51c88",
+     "arrays": {
+      "logit_s42": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s137": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s2026": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      }
+     }
+    },
+    "emdino_oof_rel_subpaths": [
+     "emdino_lora_a1_cnull/F2_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_28_logit.npy",
+     "emdino_lora_a1_cnull/F2_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_28_logit.npy",
+     "emdino_lora_a1_cnull/F2_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_28_logit.npy"
+    ]
+   },
+   {
+    "frame_id": "Os80_IIb_46",
+    "fold": "F3",
+    "px_nm_manifest": 3.37705,
+    "manifest_image_sha256_match": true,
+    "image": {
+     "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_46.png",
+     "sha256": "9efd3169381cbdca0f1232ab04c31d7d5c4f4d38b4b632d8e98bde7797775d86",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8"
+    },
+    "human_mask": {
+     "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_46_mask.png",
+     "sha256": "33eec0fa572b7a77433830f8513e0658c585bd705de0bce2f881ed86dea00fbd",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8",
+     "unique": [
+      0,
+      1
+     ],
+     "n_raw_brush_px": 103547,
+     "n_eroded_rim_255_px": 26461
+    },
+    "dinov2_base_c2_oof": {
+     "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_46.npz",
+     "sha256": "e3c8f5c882c3a5e1c02ccece08774d9cbeb4caf027bc32d9c2421d696272fb1c",
+     "arrays": {
+      "logit_s42": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s137": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s2026": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      }
+     }
+    },
+    "emdino_oof_rel_subpaths": [
+     "emdino_lora_a1_cnull/F3_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_46_logit.npy",
+     "emdino_lora_a1_cnull/F3_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_46_logit.npy",
+     "emdino_lora_a1_cnull/F3_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_46_logit.npy"
+    ]
+   },
+   {
+    "frame_id": "Os80_IIb_38",
+    "fold": "F3",
+    "px_nm_manifest": 5.510343,
+    "manifest_image_sha256_match": true,
+    "image": {
+     "path": "data/challenges_2026/1.11/preprocessed/images_gray/Os80_IIb_38.png",
+     "sha256": "6075812deb77e3f4fb2f73b38d6140a66a97f0d2ac4d1294957705304523322c",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8"
+    },
+    "human_mask": {
+     "path": "data/challenges_2026/1.11/annotations/masks_trinary/Os80_IIb_38_mask.png",
+     "sha256": "d39d1b158b84d4f6720cdf9e2644e856e9082ac7223d1b7db8c06886e4b136f1",
+     "shape": [
+      2048,
+      2048
+     ],
+     "dtype": "uint8",
+     "unique": [
+      0,
+      1
+     ],
+     "n_raw_brush_px": 36682,
+     "n_eroded_rim_255_px": 12057
+    },
+    "dinov2_base_c2_oof": {
+     "path": "runs/1_11_rd/m2b/oof/C2_dinov2b_lora_nnPU/Os80_IIb_38.npz",
+     "sha256": "ff5797d214569b3d476d00db42a60843d158a4422a6893527a866df1eb1b04fe",
+     "arrays": {
+      "logit_s42": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s137": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      },
+      "logit_s2026": {
+       "shape": [
+        2048,
+        2048
+       ],
+       "dtype": "float32"
+      }
+     }
+    },
+    "emdino_oof_rel_subpaths": [
+     "emdino_lora_a1_cnull/F3_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_38_logit.npy",
+     "emdino_lora_a1_cnull/F3_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_38_logit.npy",
+     "emdino_lora_a1_cnull/F3_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_38_logit.npy"
+    ]
+   }
+  ]
+ },
+ "sbfsem_inputs": {
+  "frame_id": "03_Image_sequence_sorted_Hackathon0031",
+  "px_nm": 7.0,
+  "manifest_image_sha256_match": true,
+  "image": {
+   "path": "data/challenges_2026/1.11/preprocessed/images_gray/03_Image_sequence_sorted_Hackathon0031.png",
+   "sha256": "a8a35f62af6ba45982eae7f8a515dde69f1e6d724cc5c51e7dedc8ea6074effe",
+   "shape": [
+    4068,
+    4638
+   ],
+   "dtype": "uint8",
+   "val_half_shape": [
+    4068,
+    2247
+   ]
+  },
+  "human_mask": {
+   "path": "data/challenges_2026/1.11/annotations/masks_trinary/03_Image_sequence_sorted_Hackathon0031_mask.png",
+   "sha256": "00a588143d72ce43fb95af40a07ac61c020df283703fbc2a3805a5bc807407af",
+   "shape": [
+    4068,
+    4638
+   ],
+   "dtype": "uint8",
+   "unique": [
+    0,
+    1
+   ],
+   "unique_val_half": [
+    0,
+    1
+   ],
+   "n_raw_brush_px_val_half": 84443,
+   "n_eroded_rim_255_px_val_half": 38903
+  },
+  "val_half_cols": [
+   2391,
+   4638
+  ],
+  "val_half_shape": [
+   4068,
+   2247
+  ],
+  "val_half_registration": "0031 is the alignment reference slice; its val half is the unshifted native crop [:, 2391:4638] (sbfsem_3d.val_half_from_native), matching the Part A val logits",
+  "n_raw_brush_px_val_half_cross_check": "equals split_1_11_v1.json sbfsem_0031_spatial_split.foreground_px.val_fg_px = 84443",
+  "dinov2_base_vfm_nnpu_l8_part_a_val": [
+   {
+    "path": "runs/1_11_rd/m3/part_a/logits/VFM_nnPU_L8/s42_val.npy",
+    "sha256": "243bb8911b118ddb479b4ca7bc6e00096f60f377e75f19ab378f2080aaeb0d45",
+    "shape": [
+     4068,
+     2247
+    ],
+    "dtype": "float32",
+    "finite": true
+   },
+   {
+    "path": "runs/1_11_rd/m3/part_a/logits/VFM_nnPU_L8/s137_val.npy",
+    "sha256": "c2117911968dda78b8d8dedd6102be2d1177d2727d40288c18101b403040d004",
+    "shape": [
+     4068,
+     2247
+    ],
+    "dtype": "float32",
+    "finite": true
+   },
+   {
+    "path": "runs/1_11_rd/m3/part_a/logits/VFM_nnPU_L8/s2026_val.npy",
+    "sha256": "23cc45257571f2380d9983a6ce181789386286f91365d303c999b80ecfdfda25",
+    "shape": [
+     4068,
+     2247
+    ],
+    "dtype": "float32",
+    "finite": true
+   }
+  ]
+ },
+ "external_ssd_oof_inputs": {
+  "ssd_run_id": "20261217-1.11-local5080-4fold-nnpu-sbfsem",
+  "access": "read-only",
+  "path_convention": "rel_subpath is relative to the run root of ssd_run_id; no absolute path is stored",
+  "n_files": 27,
+  "files": [
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F0_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_17_logit.npy",
+    "sha256": "27bc7ffa98dc449bc84550925fc6df68c814a4ad8d918e84de08c51365a2dd5d",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F0_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_17_logit.npy",
+    "sha256": "d6e8698a66e9b8e4355f08107b036fa3e413dfcfc4696568e24b9289fe84ee05",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F0_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_17_logit.npy",
+    "sha256": "a593b410c834d0ec9866c42b69317a5a25da092516b6a94d9e60b3c4c119c30a",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F0_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_39_logit.npy",
+    "sha256": "234aa549b7716f69d87968fcdb2caeb5ab9f4fec422bb725da03935187583c74",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F0_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_39_logit.npy",
+    "sha256": "967ed284426a000c80bcb32fad089f40ef07b7bd5b99327b8cb0e3b697afdc19",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F0_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f0_Os80_IIb_39_logit.npy",
+    "sha256": "31a3758aa164c5d8311c75325bc9683f84698f83dbabe45db68d43c492c422ff",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F1_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_26_logit.npy",
+    "sha256": "6125586db32a7bef305dfc5e116a52f52faf8638db72daf0e61edb9d67ad3f17",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F1_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_26_logit.npy",
+    "sha256": "7c1a137806c6c4f869816a8fe99a5c2d2746e06d9e8b19874bde6e3d63e44fa1",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F1_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_26_logit.npy",
+    "sha256": "a7b00d6ebfa9090d661614bfd581b1c6ce04becee2bb137599c366417f5bb74d",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F1_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_11_logit.npy",
+    "sha256": "d78a2511baeaa18ef6cc25e4b3af5cc58a700b7dd063510ae7187ade0f20092e",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F1_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_11_logit.npy",
+    "sha256": "933e83c900ff35ccdf851105f215fe4feda6d36f5e763e895c55bef2821952d6",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F1_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f1_Os80_IIb_11_logit.npy",
+    "sha256": "4b006abccbad4036886df830c7d27aa59d47805ab870de901c88b60b8580d173",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F2_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_44_logit.npy",
+    "sha256": "030c9c961e2c81137053360b927f89b5f6d06746819739ba9317ab29f1c6ed7b",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F2_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_44_logit.npy",
+    "sha256": "bedaa3ccfe2b58bc9f090a3db55e6ab6a1c9a48f2f62224cde0c8e42b6e4299e",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F2_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_44_logit.npy",
+    "sha256": "e7cffdb4b4943194801b59c0ad4f5981b3c6087c6a6a5c16db24b2dd4f93e3a9",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F2_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_28_logit.npy",
+    "sha256": "6387753a66047fb11b4df3160ddce01b853288d1a025380076bb5d9213801cf8",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F2_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_28_logit.npy",
+    "sha256": "cb4c59d4594885426a11fa8b353a7ac881d4616b6542499588a0b677b5b7a024",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F2_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f2_Os80_IIb_28_logit.npy",
+    "sha256": "f597fb6e8dcf97b31cad1a2229fe34d3ff48f6cf2a1cb50ad121c1c285bb55b7",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F3_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_46_logit.npy",
+    "sha256": "ed3bb52864c724bb6659f81cd2aa9ec165a8f9dd83558d9a06a6eeba7034f188",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F3_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_46_logit.npy",
+    "sha256": "b397878981ddfaa1cf85716e1fd429f0587cc38fe3a9bf89c1ea745a26739ce4",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F3_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_46_logit.npy",
+    "sha256": "c24416d17f91f19eb7c5f62a53c2c7dfea4691e60e9ffc8f1ab2cb78705f0709",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F3_s0/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_38_logit.npy",
+    "sha256": "1dfd22712cf20e2381d1569d5fa556db2f409a881d97e6a0f4395f7b4e0995ca",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F3_s1/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_38_logit.npy",
+    "sha256": "b17ec6ec6b71958ea56f37d76d7b3ae9800c80869a34dcc25aa9d6d579ca20b8",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "emdino_lora_a1_cnull/F3_s42/emdino_lora_D0_L1_erf_limited_5p51nm_lb24_deg0p5_cnull0p1_f3_Os80_IIb_38_logit.npy",
+    "sha256": "19616230f33c4ffcc5d9e8b027fea2930036d3af98e9957dc66abe44d8b26bb7",
+    "shape": [
+     2048,
+     2048
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "phase_d_sbfsem/part_a_nnpu_s0/val_logit.npy",
+    "sha256": "7a9a4e34a360511252a79d54459cb1640fc8c3eb3048e14a6cd5258a795880f7",
+    "shape": [
+     4068,
+     2247
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "phase_d_sbfsem/part_a_nnpu_s1/val_logit.npy",
+    "sha256": "6a319e51000fa703cb6a2f5edffa613d6b3c2e17908f4bbb2245e053221b28a8",
+    "shape": [
+     4068,
+     2247
+    ],
+    "dtype": "float32"
+   },
+   {
+    "rel_subpath": "phase_d_sbfsem/part_a_nnpu_s42/val_logit.npy",
+    "sha256": "91d8de08f7f09c254a1233cd32b03730225f5650e748f2f42dbd047c70108cd8",
+    "shape": [
+     4068,
+     2247
+    ],
+    "dtype": "float32"
+   }
+  ],
+  "all_finite_at_freeze": true
+ },
+ "thresholds": {
+  "rule": "mask = ens3 >= cutoff, where ens3 is the float32 mean of the 3 seed logits; global@p cutoff = log(p / (1 - p)) (bm_1_11_m3_sbfsem.rule_threshold)",
+  "emdino_tem_fold_cal_ens3": {
+   "source": "f1_custody_parity.json tem_same_yardstick.arms.emdino_lora_a1_cnull.ens3.fold_cal_rules.ens3 (zero-leakage, chosen on each fold model own 6 training frames)",
+   "seeds": [
+    0,
+    1,
+    42
+   ],
+   "per_fold": {
+    "F0": {
+     "rule": "global@0.9",
+     "logit_cutoff": 2.1972245773362196
+    },
+    "F1": {
+     "rule": "global@0.9",
+     "logit_cutoff": 2.1972245773362196
+    },
+    "F2": {
+     "rule": "global@0.9",
+     "logit_cutoff": 2.1972245773362196
+    },
+    "F3": {
+     "rule": "global@0.85",
+     "logit_cutoff": 1.7346010553881064
+    }
+   },
+   "brief_value_note": "the dispatch brief quoted F3 = 1.7346010558250622; the locked value is the exact log(0.85 / 0.15) = 1.7346010553881064 (difference 4.4e-10, no mask-level effect expected; bm_1_11_emdino_f1_f2.EXPECTED_FOLD_LOGIT F3 = 1.7346011 within 1e-6)"
+  },
+  "dinov2_base_tem_fold_cal_ens3": {
+   "source": "runs/1_11_rd/m2b/eval/C2_dinov2b_lora_nnPU.json calibration.per_seed (summary_m2b.json arm C2); per-fold mean of the 3 per-seed global@p logit cutoffs, identical to bm_1_11_e2_atlas.FOLD_CAL_MEAN_LOGIT",
+   "seeds": [
+    42,
+    137,
+    2026
+   ],
+   "npz_keys": [
+    "logit_s42",
+    "logit_s137",
+    "logit_s2026"
+   ],
+   "per_fold": {
+    "F0": {
+     "rules": [
+      "global@0.97",
+      "global@0.99",
+      "global@0.99"
+     ],
+     "logit_cutoff": 4.2221128
+    },
+    "F1": {
+     "rules": [
+      "global@0.98",
+      "global@0.99",
+      "global@0.99"
+     ],
+     "logit_cutoff": 4.3606867
+    },
+    "F2": {
+     "rules": [
+      "global@0.98",
+      "global@0.99",
+      "global@0.99"
+     ],
+     "logit_cutoff": 4.3606867
+    },
+    "F3": {
+     "rules": [
+      "global@0.98",
+      "global@0.99",
+      "global@0.99"
+     ],
+     "logit_cutoff": 4.3606867
+    }
+   },
+   "freeze_time_recomputation": {
+    "F0": 4.2221127967014835,
+    "F1": 4.360686666126601,
+    "F2": 4.360686666126601,
+    "F3": 4.360686666126601,
+    "tolerance": 1e-06
+   }
+  },
+  "emdino_sbfsem_0031_val_half_train_half_cal_ens3": {
+   "source": "f1_custody_parity.json sbfsem_same_yardstick.part_a.reps.ens3.train_half_cal (rule q_full@0.0075 chosen on the train half)",
+   "seeds": [
+    0,
+    1,
+    42
+   ],
+   "rule": "q_full@0.0075",
+   "logit_cutoff": 7.110254
+  },
+  "dinov2_base_sbfsem_0031_val_half_train_half_cal_ens3": {
+   "source": "summary_m3.json part_a.arms.VFM_nnPU_L8.train_half_cal.per_seed thresholds (42: 3.820803 q_full@0.01, 137: 4.415967 q_full@0.0075, 2026: 4.59512 global@0.99)",
+   "seeds": [
+    42,
+    137,
+    2026
+   ],
+   "per_seed_cutoffs": {
+    "42": 3.820803,
+    "137": 4.415967,
+    "2026": 4.59512
+   },
+   "logit_cutoff": 4.2772966666666665,
+   "logit_cutoff_formula": "(3.820803 + 4.415967 + 4.59512) / 3",
+   "disclosure": "mean of per-seed cutoffs applied to the mean logit; same convention as the C2 TEM per-fold mean (never re-tuned)"
+  },
+  "human_mask_encoding": {
+   "raw_brush": "a == 1 on masks_trinary/{fid}_mask.png (unique values {0, 1} verified on all 9 labelled inputs)",
+   "eroded_rim_255": "targets.erode_brush_core(raw_brush, px_nm) (core_half_nm and ridge window at their frozen defaults)",
+   "sbfsem": "raw_brush and eroded_rim_255 computed on the val-half crop mask[:, 2391:4638] at 7.0 nm/px"
+  }
+ },
+ "decomposition_and_morphometry": {
+  "masks": {
+   "mask_emdino": "emdino ens3 >= emdino cutoff",
+   "mask_dinov2": "dinov2_base ens3 >= dinov2 cutoff",
+   "dual_ai_mask": "mask_emdino & mask_dinov2",
+   "human_raw_brush": "a == 1",
+   "human_eroded_rim_255": "erode_brush_core(raw_brush, px_nm)"
+  },
+  "tolerance_nm": 50.0,
+  "distance_rule": "d(X) at a site = scipy.ndimage.distance_transform_edt(~X, sampling=(px_nm, px_nm)) at the site pixel (int(round(r_px)), int(round(c_px))); within tolerance iff d <= 50.0 nm; an empty X gives d = inf",
+  "measurement_engine": "src/mic_agent/bm_1_11/morphometry_cli.py:analyze_frame on raw greyscale pixels (images_gray PNG; SBF-SEM val-half crop)",
+  "engine_input_convention": "every one of the 5 masks enters analyze_frame as a binary prediction {logit: float32 where(mask, 1, -1), prob: float32 mask, ensemble_std: None} with threshold 0.0, so the analysed mask is exactly the frozen mask and geometry is identical across mask sources",
+  "max_sites": {
+   "tem": 5000,
+   "sbfsem": 20000
+  },
+  "site_spacing_guard": "CA.ARC_STEP_NM = 10 nm; effective spacing = 10 * n_candidate / n_kept. The runner records n_candidate, n_kept and spacing per (frame, mask); if spacing > 50 nm (CURVATURE_MAX_EDGE_NM), curvature_rad_per_um for that (frame, mask) is set to NaN and disclosed; max_sites is never changed post hoc",
+  "analyzed_masks": [
+   "dual_ai_mask",
+   "human_raw_brush",
+   "human_eroded_rim_255",
+   "mask_emdino",
+   "mask_dinov2"
+  ],
+  "sbfsem_val_half_crop": {
+   "slice": "[:, 2391:4638]",
+   "shape": [
+    4068,
+    2247
+   ],
+   "px_nm": 7.0,
+   "left_edge": "crop col 0 = native col 2391; sites within the X_FOV edge distance of any crop edge are classified X_fov by the engine and excluded, never re-included via the guard band"
+  },
+  "strata": {
+   "Human_intersect_DualAI": {
+    "source_mask": "dual_ai_mask",
+    "rule": "d(human_raw_brush) <= 50.0 nm"
+   },
+   "human_raw_brush_matched": {
+    "source_mask": "human_raw_brush",
+    "rule": "d(dual_ai_mask) <= 50.0 nm",
+    "role": "matched centerline-convention comparator of Human_intersect_DualAI; reference arm of Family B"
+   },
+   "human_eroded_rim_matched": {
+    "source_mask": "human_eroded_rim_255",
+    "rule": "d(dual_ai_mask) <= 50.0 nm",
+    "role": "matched comparator (descriptive)"
+   },
+   "DualAI_minus_Human": {
+    "source_mask": "dual_ai_mask",
+    "rule": "d(human_raw_brush) > 50.0 nm"
+   },
+   "Human_minus_DualAI": {
+    "source_mask": "human_raw_brush",
+    "rule": "d(mask_emdino) > 50.0 nm AND d(mask_dinov2) > 50.0 nm"
+   },
+   "Human_minus_DualAI_eroded_rim": {
+    "source_mask": "human_eroded_rim_255",
+    "rule": "d(mask_emdino) > 50.0 nm AND d(mask_dinov2) > 50.0 nm",
+    "role": "comparator (descriptive)"
+   },
+   "SingleAI_only_EMDINO": {
+    "source_mask": "mask_emdino",
+    "rule": "d(human_raw_brush) > 50.0 nm AND d(mask_dinov2) > 50.0 nm"
+   },
+   "SingleAI_only_DINOv2": {
+    "source_mask": "mask_dinov2",
+    "rule": "d(human_raw_brush) > 50.0 nm AND d(mask_emdino) > 50.0 nm"
+   },
+   "SingleAI_only_note": "uncertainty stratum: descriptive only, never pooled into consensus, never in a Holm family"
+  }
+ },
+ "site_eligibility": {
+  "measurable_site_classes": [
+   "M_dual",
+   "M_single",
+   "M_grazing"
+  ],
+  "excluded_site_classes": [
+   "X_tier",
+   "X_fov",
+   "X_collagen",
+   "M_low_contrast_or_unmeasurable"
+  ],
+  "engine_behaviour_verified_at_freeze": "morphometry_cli.build_site_records copies tau_densa_nm from CA.measure_mask_morphometry for EVERY site class (it is NOT set to None/NaN for X_fov, X_collagen or M_low_contrast_or_unmeasurable; it is NaN only when the profile measurement fails or above 10 nm/px). The site-class filter is therefore applied explicitly by the DEC-41g runner",
+  "per_site_value_rule": "a site contributes to a continuous feature iff qa_covariates.site_class in measurable_site_classes AND the value in physical_features is a finite float (None and NaN are dropped)",
+  "tem_and_sbfsem_pitch": "all inputs are <= 7.35 nm/px, so lamina_rara_contrast and ultrastructure_class are populated by the engine"
+ },
+ "primary_features": [
+  "tau_densa_nm",
+  "lamina_rara_contrast",
+  "flank_asymmetry_nm",
+  "curvature_rad_per_um",
+  "split_paired_frac",
+  "trilaminar_vs_compact_frac"
+ ],
+ "primary_feature_definitions": {
+  "tau_densa_nm": "frame-stratum median of finite physical_features.tau_densa_nm over measurable-class sites",
+  "lamina_rara_contrast": "frame-stratum median of finite physical_features.lamina_rara_contrast over measurable-class sites",
+  "flank_asymmetry_nm": "frame-stratum median of finite physical_features.flank_asymmetry_nm (|w_L - w_R|, fallback |ramp_L - ramp_R|) over measurable-class sites",
+  "curvature_rad_per_um": "frame-stratum median of finite physical_features.curvature_rad_per_um over measurable-class sites (subject to the site_spacing_guard)",
+  "split_paired_frac": "n(measurable-class stratum sites with bool(biological_tags.is_paired_interstitial) == True) / n(measurable-class stratum sites); None counts as False",
+  "trilaminar_vs_compact_frac": "n(classic_trilaminar) / (n(classic_trilaminar) + n(single_compact_dark_band)) over biological_tags.ultrastructure_class of the stratum sites; NaN if the denominator == 0",
+  "class_label_note": "the engine label is classic_trilaminar (ULTRA_ACTIVE_CLASSES[0]); the brief shorthand trilaminar_classic refers to it"
+ },
+ "exploratory_secondary_quarantined": {
+  "features": [
+   "normalized_contrast",
+   "broad_grazing_frac",
+   "tau_rail_nm",
+   "qa_ensemble_std"
+  ],
+  "definitions": {
+   "normalized_contrast": "median of finite physical_features.normalized_contrast (measurable-class sites)",
+   "broad_grazing_frac": "n(broad_oblique_grazing_ramp) / n(measurable-class stratum sites)",
+   "tau_rail_nm": "median of finite physical_features.tau_rail_nm (measurable-class sites)",
+   "qa_ensemble_std": "for dual_ai_mask sites: |sigmoid(emdino ens3) - sigmoid(dinov2 ens3)| at the site pixel (inter-backbone probability spread); for other masks: descriptive only"
+  },
+  "rule": "never in a Holm family; reported with descriptive statistics and uncorrected values labelled exploratory"
+ },
+ "statistical_plan": {
+  "unit": "frame (independent unit); 0 site-level p-values",
+  "min_sites_per_stratum_per_frame": 20,
+  "eligibility_rule": "a frame is eligible for a family iff both arms have >= 20 measurable-class sites; a frame drops from one feature test iff either arm value is non-finite; n_frames_eligible is recorded per family and per feature",
+  "underpowered_for_holm_threshold": 6,
+  "underpowered_rule": "n_frames_eligible < 6 sets underpowered_for_holm = True (exact two-sided floor 2 / 2^n > 0.0156 cannot pass Holm at alpha 0.05 across 6 features)",
+  "delta_definition": "Delta_f = value(test arm) - value(reference arm) within frame f",
+  "families": {
+   "A": {
+    "test_arm": "DualAI_minus_Human",
+    "reference_arm": "Human_intersect_DualAI",
+    "features": [
+     "tau_densa_nm",
+     "lamina_rara_contrast",
+     "flank_asymmetry_nm",
+     "curvature_rad_per_um",
+     "split_paired_frac",
+     "trilaminar_vs_compact_frac"
+    ],
+    "note": "both arms from the dual_ai_mask analysis: pure region contrast at fixed mask source"
+   },
+   "B": {
+    "test_arm": "Human_minus_DualAI",
+    "reference_arm": "human_raw_brush_matched",
+    "features": [
+     "tau_densa_nm",
+     "lamina_rara_contrast",
+     "flank_asymmetry_nm",
+     "curvature_rad_per_um",
+     "split_paired_frac",
+     "trilaminar_vs_compact_frac"
+    ],
+    "note": "reference is the Human_intersect_DualAI region measured on human_raw_brush (its matched comparator), so both arms come from the same mask source; the cross-source contrast Human_minus_DualAI vs dual_ai_mask Human_intersect_DualAI is reported as a labelled sensitivity outside Holm"
+   }
+  },
+  "tests": {
+   "primary_p": "scipy.stats.wilcoxon(delta, alternative=\"two-sided\", zero_method=\"wilcox\", method=\"exact\"); if scipy refuses exact (zeros/ties), the exact sign-flip p is used for that feature and the substitution is disclosed",
+   "co_test": "exact two-sided paired sign-flip permutation over all 2^n sign vectors, statistic |mean(Delta_f)|, p = n(|T*| >= |T_obs| - 1e-12) / 2^n",
+   "multiplicity": "Holm-Bonferroni across the 6 primary features within each family (alpha 0.05), applied to primary_p; the sign-flip p gets its own Holm adjustment as a robustness column",
+   "p_min_n8": 0.0078125,
+   "effect_reporting": [
+    "median Delta_f",
+    "mean Delta_f",
+    "frame-bootstrap 95% percentile CI of median Delta_f (B = 10000, numpy default_rng(seed = 2026), frames resampled with replacement)",
+    "same-sign count k/n"
+   ],
+   "sensitivity": [
+    "magnification-tier split (3.37705 vs 5.510343 nm/px, n = 4 each, descriptive)",
+    "leave-one-fold-out over F0..F3 (median Delta_f and k/n)",
+    "drop-overlap-group (exclude F1, overlap_neighbors Os80_IIb_19 and Os80_IIb_20; exclude F3, overlap_neighbor Os80_IIb_37)"
+   ]
+  },
+  "sbfsem_0031": {
+   "descriptive_only": true,
+   "zero_p_values": true,
+   "reported": "per-stratum site counts, medians, IQRs and proportions for all primary and exploratory features"
+  },
+  "null_result_rule": "R-5: report every null, contradictory and underpowered result prominently; if Family A shows no shift, state it positively as support that consensus unpainted AI detections match the human-labelled BM distribution rather than systematic artefacts"
+ },
+ "visual_gallery_plan": {
+  "seed": 2026,
+  "selection": "stratified random sampling, zero manual picking",
+  "tem": {
+   "strata": [
+    "Human_intersect_DualAI",
+    "DualAI_minus_Human",
+    "Human_minus_DualAI"
+   ],
+   "crops_per_stratum": 12,
+   "frames": 8,
+   "allocation": "per stratum, 12 crops allocated round-robin over the 8 frames in a seed-2026 random frame order (frames with no stratum sites are skipped), one uniformly random measurable-class site per draw without replacement"
+  },
+  "sbfsem_0031_val_half": {
+   "strata": [
+    "Human_intersect_DualAI",
+    "DualAI_minus_Human",
+    "Human_minus_DualAI"
+   ],
+   "crops_per_stratum": 6
+  },
+  "crop": "256 x 256 px centred on the site (clipped at the image border), paired raw | overlay",
+  "export": "clean metadata-stripped PNGs (IHDR/IDAT/IEND only, public_export.check_png clean) under runs/1_11_rd/dec41g_discrepancy/figures/ (tem_discrepancy_gallery.png, sbfsem_0031_discrepancy_gallery.png, per-crop PNGs with coordinates and local feature readouts in a JSON index)"
+ },
+ "planned_deliverables": {
+  "runner": "scripts/bm_1_11_human_ai_discrepancy.py (zero-torch, CPU only)",
+  "tests": "tests/test_1_11_dec41g.py (non-skipping unit and receipt tests)",
+  "receipts": [
+   "bench/results/2026-12-17-1-11-dec41g-discrepancy/protocol_freeze_dec41g.json",
+   "bench/results/2026-12-17-1-11-dec41g-discrepancy/protocol_freeze_dec41g.sha256",
+   "bench/results/2026-12-17-1-11-dec41g-discrepancy/summary_dec41g.json",
+   "bench/results/2026-12-17-1-11-dec41g-discrepancy/summary_dec41g.sha256",
+   "bench/results/2026-12-17-1-11-dec41g-discrepancy/read_ledger_dec41g.json",
+   "bench/results/2026-12-17-1-11-dec41g-discrepancy/read_ledger_dec41g.sha256",
+   "bench/results/2026-12-17-1-11-dec41g-discrepancy/NOTES.md",
+   "bench/results/2026-12-17-1-11-dec41g-discrepancy/NOTES.sha256"
+  ],
+  "notes_must_disclose": [
+   "single-specimen scope",
+   "apparent-width ceiling",
+   "H1-2b UNRESOLVED",
+   "DEC-41f F1 GPU parity FAIL"
+  ],
+  "runner_must_verify_before_use": "every upstream_sha256, tem_inputs and sbfsem_inputs digest and every external_ssd_oof_inputs digest, shape and dtype listed here; any mismatch is a hard stop"
+ },
+ "immutability": "v1.0.0, all bench/results/2026-12-15-*, 2026-12-16-*, DEC-41e and DEC-41f receipts stay byte-identical"
+}

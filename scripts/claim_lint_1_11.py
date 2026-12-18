@@ -12,7 +12,8 @@ Input is Markdown or plain text, and optionally JSON summaries. Exit 0: clean. E
 Rules
   fg-dice-headline   rough-brush foreground Dice outside an ablation or caveat context
   disclosure         a 1.11 result without the single-specimen, dev-split and brush-reference disclosures
-  unlicensed-model   EM-DINO / PFM D0 not tagged as an external comparator, or claimed as our model
+  unlicensed-model   PFM D0 / PFM_Segmentation claimed as ours, EM-DINO base weights claimed as MIT or bundled,
+                     or EM-DINO reported without external-comparator or dual-backbone unverified-weight disclosure
   prompted-method    a brush-seeded detector (or its 0.652 score) without a prompted/seeded disclosure
   private-data       credentials, LAN addresses, private local paths, Drive ids, e-mail addresses, titled names
   placeholder        malformed {{TBD}} slots always; every open slot under --strict
@@ -74,6 +75,7 @@ RESULT = re.compile(r'\bOs80_IIb|(?:\bF1\b|F1@\d+|clDice|msDice|\bAUC|\bROC|\bFB
                     r'.{0,60}?\d\.\d', I)
 
 MODEL = r'(?:EM-?DINO(?:v?\d)?|omniem|PFM[ _-]?(?:D0|Segmentation))'
+PFM_UNLICENSED = re.compile(r'(?<![A-Za-z])PFM[ _-]?(?:D0|Segmentation)', I)
 UNLICENSED = re.compile(rf'(?<![A-Za-z]){MODEL}', I)
 EXTERNAL = re.compile(r'\b(?:external\w*|comparator|unlicen[sc]ed|unverified|not (?:shipped|used|bundled|loaded)|'
                       r'excluded|skipped\w*)', I)
@@ -84,6 +86,16 @@ MODEL_CLAIM = re.compile(
     rf'\(?{MODEL}'
     rf'|\b(?:we|repo(?:sitory)?|release|kit|submission)\b(?: \w+){{0,2}}? (?:bundles?|ships?|vendors?|redistributes?|'
     rf'includes?|contains?)\b[^.;:]{{0,40}}{MODEL}', I)
+BUNDLE_BASE_CLAIM = re.compile(
+    r'\b(?:we|repo(?:sitory)?|release|kit|submission|package)\b(?: \w+){{0,3}}? '
+    r'(?:bundles?|ships?|vendors?|redistributes?)\b[^.;:]{0,50}(?:EM-?DINO|backbone_emdino)', I)
+BASE_WEIGHT_MIT_CLAIM = re.compile(
+    r'(?:backbone_emdino_v1\.pt|EM-?DINO(?: base| pretrained)? weights?)\b[^.;:]{0,40}?'
+    r'\b(?:is|are|under|licensed(?: under| as)?)\b[^.;:]{0,20}\bMIT\b'
+    r'|\bMIT[- ]licensed (?:EM-?DINO(?: base)? weights?|backbone_emdino_v1\.pt)\b', I)
+DUAL_BACKBONE_UNVERIFIED = re.compile(r'\bunverified\b[^.\n]{0,80}\bweight|\bweight[^.\n]{0,40}\bunverified\b', I)
+DUAL_BACKBONE_ZERO_BYTES = re.compile(r'\b(?:0|zero)\b[^.\n]{0,30}\bbytes?\b|\bnever\b[^.\n]{0,30}\b(?:bundle|redistribut)', I)
+DUAL_BACKBONE_PERMISSIVE = re.compile(r'Apache-2\.0[^.\n]{0,40}DINOv2|DINOv2[^.\n]{0,40}Apache-2\.0', I)
 
 SEEDED_NAME = re.compile(r'dual_rail_dp|biophysical_combo|member1_erf_refiner', I)
 SEEDED_SCORE = re.compile(r'(?<![\d.])0\.652(?!\d)')
@@ -239,6 +251,12 @@ def _asserted(pattern: re.Pattern[str], text: str) -> bool:
 
 def claim_findings(units: list[Unit], path: str, is_json: bool = False) -> list[Finding]:
     found: list[Finding] = []
+    whole = '\n'.join(u.text for u in units)
+    has_dual_backbone_disclosure = bool(
+        DUAL_BACKBONE_UNVERIFIED.search(whole)
+        and DUAL_BACKBONE_ZERO_BYTES.search(whole)
+        and DUAL_BACKBONE_PERMISSIVE.search(whole)
+    )
 
     def add(unit: Unit, rule: str, message: str) -> None:
         found.append(Finding(path, unit.line, rule, message, unit.text[:160]))
@@ -249,11 +267,22 @@ def claim_findings(units: list[Unit], path: str, is_json: bool = False) -> list[
             if _asserted(FG_DICE_PROMOTED, text) or not FG_DICE_CAVEAT.search(around):
                 add(unit, 'fg-dice-headline', 'brush foreground Dice needs an ablation or caveat label in the same '
                                               'sentence and is never a headline metric')
+        if _asserted(BASE_WEIGHT_MIT_CLAIM, text):
+            add(unit, 'unlicensed-model', 'backbone_emdino_v1.pt / EM-DINO base weights carry unverified weight terms; '
+                                          'never call the base weight file MIT')
         if UNLICENSED.search(text):
-            if _asserted(MODEL_CLAIM, text):
-                add(unit, 'unlicensed-model', 'EM-DINO / PFM D0 claimed as our model; its weights have no verified licence')
-            elif not EXTERNAL.search(around):
-                add(unit, 'unlicensed-model', 'tag EM-DINO / PFM D0 as an external comparator')
+            if _asserted(BUNDLE_BASE_CLAIM, text):
+                add(unit, 'unlicensed-model', 'never claim the release bundles or redistributes EM-DINO base weights')
+            elif PFM_UNLICENSED.search(text):
+                if _asserted(MODEL_CLAIM, text):
+                    add(unit, 'unlicensed-model', 'PFM D0 / PFM_Segmentation claimed as our model; repo has no licence')
+                elif not EXTERNAL.search(around):
+                    add(unit, 'unlicensed-model', 'tag PFM D0 / PFM_Segmentation as an external comparator')
+            elif not has_dual_backbone_disclosure:
+                if _asserted(MODEL_CLAIM, text):
+                    add(unit, 'unlicensed-model', 'EM-DINO / PFM D0 claimed as our model; its weights have no verified licence')
+                elif not EXTERNAL.search(around):
+                    add(unit, 'unlicensed-model', 'tag EM-DINO / PFM D0 as an external comparator')
         # Large JSON summaries contain unrelated 0.652 values, so there only the method names are checked.
         if SEEDED_NAME.search(text) or (not is_json and SEEDED_SCORE.search(text)):
             if _asserted(SEEDED_AS_AUTONOMOUS, text) or not SEEDED_TAG.search(around):
